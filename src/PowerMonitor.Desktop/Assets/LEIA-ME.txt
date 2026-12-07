@@ -1,0 +1,9 @@
+Imagens do PowerMonitor.
+
+  PowerMonitor_Escuro.ico   ícone do executável (PowerMonitor.exe): 16, 24, 32, 48, 64, 128 e 256 px
+  PowerMonitor_Claro.ico    versão clara do ícone (guardada para uso futuro)
+  logo-dark.png             logo do painel no tema escuro (256 px, fundo preto)
+  logo-light.png            logo do painel no tema claro (256 px, fundo branco)
+
+Para trocar o logo do painel, substitua os dois PNG mantendo os nomes e compile de novo.
+Para trocar o ícone do executável, altere <ApplicationIcon> em PowerMonitor.Desktop.csproj.

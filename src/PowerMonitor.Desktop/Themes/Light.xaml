@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="BgOuter" Color="#F1EFE8"/>
+  <SolidColorBrush x:Key="BgCard" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="BgSub" Color="#F5F4EE"/>
+  <SolidColorBrush x:Key="TextPrimary" Color="#1F1E1D"/>
+  <SolidColorBrush x:Key="TextSecondary" Color="#5F5E5A"/>
+  <SolidColorBrush x:Key="TextMuted" Color="#888780"/>
+  <SolidColorBrush x:Key="Line" Color="#1F000000"/>
+  <SolidColorBrush x:Key="AccentBg" Color="#E6F1FB"/>
+  <SolidColorBrush x:Key="AccentText" Color="#0C447C"/>
+  <SolidColorBrush x:Key="WarnBg" Color="#FAEEDA"/>
+  <SolidColorBrush x:Key="WarnText" Color="#633806"/>
+  <SolidColorBrush x:Key="InputBg" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="ErrBg" Color="#FCEBEB"/>
+  <SolidColorBrush x:Key="ErrText" Color="#791F1F"/>
+  <SolidColorBrush x:Key="OkBg" Color="#E1F5EE"/>
+  <SolidColorBrush x:Key="OkText" Color="#085041"/>
+  <SolidColorBrush x:Key="HybridBg" Color="#EEEDFE"/>
+  <SolidColorBrush x:Key="HybridText" Color="#3C3489"/>
+  <SolidColorBrush x:Key="BarEst" Color="#BA7517"/>
+  <SolidColorBrush x:Key="BarMea" Color="#1D9E75"/>
+  <SolidColorBrush x:Key="BarRec" Color="#1B6FC4"/>
+  <SolidColorBrush x:Key="CycleBg" Color="#DCE8F7"/>
+  <SolidColorBrush x:Key="CycleBg2" Color="#E9DEF5"/>
+  <SolidColorBrush x:Key="DotNoneFill" Color="#55544F"/>
+  <SolidColorBrush x:Key="DotNoneStroke" Color="#55544F"/>
+</ResourceDictionary>

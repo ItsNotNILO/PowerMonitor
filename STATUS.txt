@@ -1,0 +1,985 @@
+﻿POWERMONITOR - STATUS (atualizado em 07/12/2026 - versao 13.16: atualizador automatico (GitHub Releases); o repositorio no GitHub ainda nao existe (GitHubOwner ja e ItsNotNILO; falta criar o repositorio PowerMonitor); a 13.15 Corrigido3 foi validada no desktop 934/934)
+==================================================
+
+Este arquivo acompanha cada entrega: diz o que foi feito, o que falta e o que fazer a seguir.
+O detalhe de cada alteracao fica em CORRECOES-2026-11-20.txt.
+
+FASE 3: MODO NOTEBOOK (Etapas A, B e C) - em andamento
+-------------------------------------------------------
+Objetivo: o programa saber que esta num notebook e calcular de acordo (tela, bateria, carregador), em vez de tratar como desktop.
+Desenho aprovado (imagens): seletor Desktop/Notebook na tela de configuracoes; no modo notebook saem a "Potencia da fonte" e a
+"Certificacao" e entram carregador (potencia opcional e eficiencia ~85%), tamanho da tela, "estimar a tela pelo brilho" e "nao contar
+consumo na bateria"; painel com a divisao do consumo na tomada e "Na bateria" sem consumo da tomada.
+- Etapa A   diagnostico do computador (so leitura; mostra o que o notebook informa) ........ FEITA; diagnostico do notebook recebido em 04/12/2026 (NOTEBOOK-TESTE, ver "DIAGNOSTICO DO NOTEBOOK" abaixo)
+- Etapa B   seletor Desktop/Notebook, tela de configuracoes e novo calculo (tela, bateria, carga, perdas do carregador) ... FEITA NO CODIGO (versao 13.0 em desenvolvimento); falta rodar o testar-tudo no PC e no notebook e validar a olho (ver "COMO CONFIRMAR A ETAPA B")
+- Etapa C   calibracao pela bateria (aprender o consumo do resto) ... FEITA NO CODIGO (versao 13.1 em desenvolvimento); falta rodar o testar-tudo no PC e no notebook e validar a olho (ver "JANELA DE BOAS-VINDAS (13.2, 04/12/2026) - 4 passos do guia de primeiro uso, um por tela
+- Nova WelcomeWindow.xaml/.cs (padrao dos dialogos TaxDialog/FlagDialog: titulo, botoes Avancar/Voltar/Pular/Concluir,
+  caixa de erro, tema claro/escuro pelos recursos do programa, sem botao Salvar solto). Passos 2 a 5 do guia
+  (Tutorial-Primeiro-Uso.md), com as frases dele reaproveitadas: (1) como medir — tomada inteligente ou estimado
+  por software, com o aviso de que a estimativa e aproximada; (2) Desktop ou Notebook — padrao Automatico, com
+  uma frase explicando o que muda; (3) tarifa — valor do kWh, ICMS, PIS/COFINS e bandeira, com a dica de onde
+  achar cada valor na conta e o quadro "Valor usado nos calculos" (mesmos intervalos da janela Tarifa e impostos:
+  tarifa 0 a 100, ICMS 0 a 89%, PIS/COFINS 0 a 30%); (4) ciclo de leitura — datas atual e proxima (dd/mm/aaaa),
+  com a mesma validacao das configuracoes (proxima depois da atual). Cada passo pede UMA decisao so.
+- Ao concluir, salva as escolhas e marca visto; "Pular" em todos os passos salva o parcial (o que foi preenchido
+  ate ali) e marca visto; fechar no X sem concluir e tratado como pular (marca visto, nao mostra de novo, nao
+  trava o programa). Reabrir pelo botao "Primeiros passos" no painel da engrenagem nao reseta nada: os campos
+  ja vem preenchidos com as configuracoes atuais. Se o usuario escolheu tomada inteligente e concluiu, abre a
+  janela Tomadas para cadastrar.
+- Primeira abertura: mostra sozinha na primeira vez que o programa abre, depois de iniciar (flag nova
+  WelcomeSeen em AppSettings, chave welcome_seen na tabela settings; banco antigo sem a chave = mostra uma vez).
+  No modo de teste do painel (--smoke) ela NAO abre sozinha, para nao atrapalhar o autoteste — o autoteste a
+  cobre direto, com janelas de mentira.
+- CRITERIO DE "JA VISTO" (quem ja usa o programa nao ve a janela): alem da flag WelcomeSeen, conta como visto
+  qualquer configuracao salva de tarifa ou ciclo — HasSavedBillingConfig em AppSettings: tarifa > 0, ICMS > 0,
+  PIS/COFINS > 0, adicional de bandeira > 0, valor final informado, bandeira ativa, ou datas de leitura
+  (atual/proxima) ou historico de ciclos guardado. Ou seja: quem ja preencheu a tarifa ou o ciclo uma vez nao
+  ve a janela, mesmo sem a chave welcome_seen no banco. Quem so mexeu em tema, widget ou tomada continua vendo.
+- Detalhes: campo vazio no passo 3 ou 4 mantem o valor atual (o passo pode ser pulado em parte); o modo
+  "valor final do kWh" ja ativo e mantido (nao e convertido para "pelos itens" pela janela); a bandeira
+  escolhida vale na hora (verde/amarela/vermelha I ou II; "Nao sei ainda" mantem a atual). A janela tem 560 px
+  de largura e altura maxima de 680 px, com rolagem — cabe em 1366x768 (o notebook ja reprovou altura antes).
+- Testes: 15 verificacoes novas no SmokeTest do painel (primeira abertura mostra; com tarifa e ciclo nao mostra;
+  com o visto marcado nao mostra; so a tarifa salva tambem nao mostra; botao na engrenagem; cabe em 1366x768;
+  aviso de estimativa aproximada; Avancar/Voltar entre os 4 passos; passo 3 recusa tarifa invalida; passo 4
+  recusa datas invertidas; Concluir salva tarifa/ICMS/PIS/COFINS/bandeira/modo/ciclo e marca visto; Pular salva
+  o parcial; fechar no X marca visto e nao reabre; tomada escolhida pede a janela Tomadas ao concluir;
+  visto/tarifa/ciclo sobrevivem a gravar e ler o banco). Contagem esperada: 483 verificacoes
+  (468 + 15); no notebook, 483 ou 482 (a verificacao da tarefa de inicio so existe onde ha tarefa "Iniciar com o Windows").
+
+TOUR GUIADO (13.3, 05/12/2026) - destaque no elemento + balao explicativo, depois da janela de boas-vindas (histórico: o passo do monitor chegou na 13.11 — ver seção 13.11; hoje o tour tem 7 passos)
+- Nova GuidedTour.cs (Desktop): os passos como registros (Id, Titulo, Texto, Alvo); Start/Next/Back/Skip/Finish;
+  Outcome "open"/"finished"/"skipped"; IsActive; Step e TotalSteps. A lista de passos visiveis e recalculada a
+  cada navegacao: passo com alvo nulo ou escondido e pulado sozinho, sem travar. ShouldShowTour(settings) =
+  !TourSeen && !HasSavedBillingConfig — o mesmo criterio da janela de boas-vindas.
+- Overlay no MainWindow.xaml: o ScrollViewer raiz foi embrulhado num Grid e por cima ficou um Canvas
+  (TourOverlay, comecando Collapsed) com 4 retangulos de escurecimento, um retangulo transparente sobre o
+  destaque (bloqueia o clique no elemento destacado), o destaque (TourHighlight, borda de 3 px) e o cartao
+  (titulo, texto, contador "Passo X de N", botoes Voltar/Avancar/Concluir/Pular; no maximo 380 px de largura).
+  O overlay bloqueia os cliques no painel atras. Tema claro/escuro pelos recursos do programa (BgCard,
+  AccentBg, AccentText, TextPrimary, TextSecondary, Line).
+- Passos (6, nesta ordem — histórico: o passo do monitor chegou na 13.11, hoje são 7): (1) Agora — cartao "Agora" (NowCard, novo x:Name no Border da linha 0 de
+  UsageView.xaml, exposto como NowCardElement); (2) Esta hora/Hoje/Mes — SummaryCards (novo x:Name no
+  UniformGrid da linha 1, exposto como SummaryCardsElement); (3) Bandeiras — FlagRow (novo x:Name no
+  StackPanel dos icones, no rodape do Historico); (4) Historico — HistoryCard (ja existia); (5) Linha de
+  tomadas — _chipHost (so quando Visivel; sem tomadas o passo e pulado e o tour tem 5 passos); (6) Engrenagem
+  — SettingsButton (ja existia). A cada passo o programa volta para a visao Geral, rola ate o elemento
+  (BringIntoView), mede o retangulo com TransformToAncestor(TourOverlay) e posiciona o escurecimento, o
+  destaque e o cartao (embaixo se couber, senao em cima), sempre dentro da janela; retangulo vazio pula o passo.
+- Quando aparece: na primeira abertura, DEPOIS da janela de boas-vindas fechar (e depois da janela Tomadas,
+  se ela abriu). No StartAsync o criterio e capturado ANTES da janela (a janela pode mudar as configuracoes);
+  ShowWelcomeAsync ganhou o parametro showTourAfter (a engrenagem passa false). Se a janela nao aparece mas
+  o criterio vale, o tour comeca direto apos o carregamento. Nunca no modo --smoke. Pular, concluir, Esc
+  (PreviewKeyDown na Window) ou fechar a janela marcam TourSeen e escondem o overlay; ao fechar, salva as
+  configuracoes (_settings with { TourSeen = true } + SaveSettingsAsync). O tour nunca trava o programa
+  (StartTour tem try/catch e some com o overlay se algo falhar na abertura).
+- Reabrir: botao "Ver o tour de novo" no painel da engrenagem, ao lado de "Primeiros passos" (OnTourClick
+  inicia o tour a qualquer momento, sem resetar nada).
+- Persistencia: TourSeen em AppSettings + chave tour_seen na tabela settings (mesmo padrao de welcome_seen).
+  Banco antigo sem a chave = ainda nao visto.
+- Testes: 14 verificacoes novas no SmokeTest do painel (primeira abertura mostra; com o visto marcado nao
+  mostra; com tarifa e ciclo nao mostra; nao abre sozinho no --smoke; botao na engrenagem; StartTour mostra
+  o overlay e o passo 1 destaca o Agora; Avancar/Voltar entre os passos 1 e 2; Pular marca visto e esconde o
+  overlay; no ultimo passo aparece Concluir sobre a engrenagem e Concluir marca visto; sem tomadas o passo
+  da linha e pulado (5 passos); com uma tomada de mentira o passo aparece (6 passos) e o destaque fica nela;
+  o cartao fica dentro da janela em 1366x768; Esc marca visto e esconde o overlay; o visto sobrevive a
+  gravar e ler o banco). Contagem esperada: 497 verificacoes (483 + 14); no notebook, 497 ou 496.
+
+- CORRECAO 05/12/2026 (serie do banco apos renomear a tomada): o testar-tudo da 13.3 deu 497/498 com 1
+  falha, 'Banco do painel tem linhas separadas por tomada (Computador e Monitor) e do PC estimado'.
+  Nao e bug do programa: o autoteste renomeia a tomada 'Computador' para 'PC do escritorio' no meio
+  da execucao, e cada amostra guarda o nome da tomada na hora da gravacao — nesta corrida nenhuma
+  amostra caiu antes da renomeacao, entao a serie aparece como 'PC do escritorio' (o comportamento
+  e correto por desenho: renomear nao reescreve o historico; a identidade e pelo Id da tomada).
+  Em 13.2 passou por sorte de fase do temporizador. Corrigido no testar-tudo.ps1: o check aceita a
+  serie com o nome antigo ou o novo, sem afrouxar nada (continua exigindo uma serie medida por
+  tomada + o PC estimado). O total 497 (e nao 498) tambem se explica: a tarefa 'Iniciar com o
+  Windows' nao existe mais nesta maquina, entao o check do ambiente que depende dela nem roda.
+  Zip regenerado (TourGuiado-Corrigido3); contagem esperada 498 (497 sem a tarefa de inicio).
+
+- CORRECAO 05/12/2026 (letra preta na janela de boas-vindas): os rotulos dos RadioButton (Automático,
+  Desktop, Notebook e os dois do passo 1) saiam pretos no modo escuro, quase ilegíveis — medido no
+  print do usuário (luminância ~12, contra ~135 dos textos normais). Causa: o estilo padrão do WPF
+  pinta o texto do RadioButton/CheckBox com a cor do sistema (preto) e ignora a cor clara da janela.
+  Corrigido com Foreground="{DynamicResource TextPrimary}" explícito nos 5 RadioButton da
+  WelcomeWindow, nos 2 da TaxDialog e nos 2 CheckBox do painel de configurações (MainWindow), que
+  tinham o mesmo problema. +1 verificação no SmokeTest (rótulos usam a cor do tema); contagem
+  esperada agora 498 (497 + 1); no notebook, 498 ou 497. Zip regenerado (TourGuiado-Corrigido2).
+
+- CORRECAO 06/12/2026 (13.4 nao compilou — NU1103 no PdfPig): o primeiro testar-tudo da 13.4
+  falhou na compilacao (5 verificacoes, 3 falhas, 10 s): o PackageReference usava a versao flutuante
+  "0.1.*", que so resolve versoes ESTAVEIS — e o PdfPig nao tem nenhuma versao estavel publicada no
+  NuGet (so existem 0.1.9-alpha001-patch1 e 1.7.0-custom-5, confirmados na API do NuGet). Corrigido
+  fixando a versao exata 0.1.9-alpha001-patch1 em PowerMonitor.Core.csproj (versao exata restaura
+  pre-lancamento; o codigo usa so a API basica PdfDocument.Open/GetPages/page.Text, presente desde
+  529 sem a tarefa de inicio).
+- CORRECAO 06/12/2026 (segundo testar-tudo da 13.4, relatorio 224150): o NuGet resolveu e a
+  compilacao parou em CS0103 em BillImport.cs(129): NormalizationForm (System.Text) usado sem o
+  using — corrigido com "using System.Text;". A auditoria estatica achou ainda dois erros que o
+  compilador nao tinha alcancado (o Core falhou primeiro): TaxDialog.xaml.cs e WelcomeWindow.xaml.cs
+  usam BillImportFlow sem "using PowerMonitor.Core.Billing;" — corrigido nos dois. Zip regenerado
+  (ImportarContaPDF-Corrigido3); contagem inalterada (530, ou 529 sem a tarefa de inicio).
+  529 sem a tarefa de inicio).
+
+- CORRECAO 06/12/2026 (atalho ficava no Menu Iniciar apos desinstalar): o desinstalador do Inno
+  apaga so os atalhos que ele mesmo criou (todos os usuarios); mas o instalar.cmd cria o atalho no
+  Menu Iniciar do proprio usuario (%APPDATA%\Microsoft\Windows\Start Menu\Programs), fora do
+  instalador — esse ficava para tras. Corrigido com [UninstallDelete] no PowerMonitor.iss apagando
+  tambem os atalhos do proprio usuario (Menu Iniciar, tutorial e Area de Trabalho). Para limpar o
+  atalho que ja esta la agora, basta apagar o arquivo PowerMonitor.lnk dessa pasta; nas proximas
+  desinstalacoes (com o instalador novo) ele sai sozinho. Nao muda a contagem de testes (530/529);
+  a limpeza na desinstalacao precisa de conferencia manual no Windows (instalar pelo Setup.exe e
+  desinstalar). Zip regenerado (ImportarContaPDF-Corrigido2).
+
+- CORRECAO 06/12/2026 (primeiro testar-tudo da 13.5, relatorio 235127): a compilacao parou em
+  CS0173 em BillImport.cs(340) — ReadingDates fazia 'var next = dates.Count > 2 ? dates[2] : null',
+  e como a lista e de DateTime (nao anulavel) o compilador nao consegue dar tipo ao ternario.
+  Corrigido com 'DateTime? next = ...'. Os outros ternarios com null do arquivo ja tinham tipo de
+  destino (double? ou DateTime?) e estao certos. Zip regenerado
+  (ContasCemigLightEnel-Corrigido); contagem inalterada (563, ou 562 sem a tarefa de inicio).
+- CORRECAO 06/12/2026 (primeiro testar-tudo da 13.5 Corrigido, relatorio 235609): compilou (562
+  checks, 559 OK), mas 3 falhas na secao 4k — as duas que usam o PdfPig de verdade: o PDF minimo
+  do autoteste nao abria no PdfPig 0.1.9-alpha (o de texto nao extraiu nada; o vazio devolveu o
+  erro de 'nao consegui abrir' em vez do aviso de foto/escaneamento). Todos os parsers passaram
+  (51/53 checks do autoteste OK). O PDF foi validado fora do .NET (pdftotext extrai o texto; xref
+  e startxref certos) — o problema e especifico do PdfPig alpha com o formato antigo: so LF e
+  fonte sem /Encoding. Corrigido no MinimalPdf do autoteste: quebras CRLF (entradas do xref com
+  20 bytes) e fonte com /Encoding /WinAnsiEncoding, igual aos PDFs reais. O check do PDF valido
+  agora mostra a mensagem de erro como detalhe, para diagnosticar se falhar de novo. Zip
+  regenerado (ContasCemigLightEnel-Corrigido2); contagem inalterada (563, ou 562 sem a tarefa).
+- CORRECAO 06/12/2026 (segundo testar-tudo da 13.5 Corrigido2, relatorio 000811): as mesmas 3
+  falhas — o CRLF/encoding nao era a causa. Diagnostico de verdade desta vez (SDK .NET 8
+  instalado neste ambiente, ver AGENTS.md): a causa raiz e a VERSAO do PdfPig. As dependencias
+  do 0.1.9-alpha001-patch1 (Core, Tokens, Fonts, Tokenization) NAO EXISTEM nessa versao no NuGet
+  (so existe 1.7.0-custom-5); a restauracao substituia silenciosamente por 1.7.0-custom-5 e, em
+  tempo de execucao, o PdfPig 0.1.9 nao achava o Core 0.1.9.0 (FileNotFoundException) — todo PDF
+  'nao abria', e o catch generico do leitor escondia isso atras da mensagem amigavel. Alem disso,
+  o page.Text do PdfPig cola as palavras sem espaco ('ConsumokWh228,0000...') e os parsers (que
+  esperam 'TUSD - Consumo kWh 228,0000 0,59210526') nao casavam NADA na conta real. Corrigido em
+  dois pontos: (1) PdfPig fixado em 1.7.0-custom-5 (tudo na mesma versao); (2) BillPdfReader monta
+  o texto a partir de page.GetWords() com espaco entre as palavras. Validado de ponta a ponta
+  com o PDF REAL da EDP, com o codigo do projeto: distribuidora detectada (EDP SP), tarifa 1,0200
+  (TUSD 0,59210526 + TE 0,42793860), ICMS 18, PIS+COFINS 5,95, bandeira Verde com nota do trecho
+  Amarela (19/09 a 30/09, 85,5 kWh), leituras 18/09 a 20/10/2026, proxima 17/11/2026, consumo
+  228 kWh — todos os valores conferem com a conta. Zip regenerado
+  (ContasCemigLightEnel-Corrigido3); contagem inalterada (563, ou 562 sem a tarefa de inicio).
+- CORRECAO 06/12/2026 (terceiro testar-tudo da 13.5 Corrigido3, relatorio 002654): 562 checks,
+  561 OK, 1 falha — e era so o fecho do autoteste: os 53 checks da importacao passaram (os dois
+  do PdfPig incluidos) e nao havia nenhum FAIL na saida, mas o BillImportSelfTest nao imprimia
+  a linha final 'RESULTADO: TUDO OK' que o RodarAutoteste do testar-tudo.ps1 procura para dar o
+  check 'terminou sem falhas' (todos os outros autotestes imprimem). Corrigido com a mesma linha
+  final dos outros autotestes. Validado aqui com o codigo real: 53 OK, 0 FAIL, 'RESULTADO: TUDO
+  OK', codigo de saida 0. Zip regenerado (ContasCemigLightEnel-Corrigido4); contagem inalterada
+  (563, ou 562 sem a tarefa de inicio).
+
+
+
+
+IMPORTACAO DA CONTA EM PDF (13.4, 06/12/2026) - preenche tarifa, bandeira, impostos e ciclo lendo o PDF da conta
+- Botao "Importar da conta (PDF)" na janela Tarifa e impostos (TaxDialog) e no passo 3 da janela de boas-vindas.
+  Abre o seletor de arquivo (so *.pdf), le o texto do PDF e mostra uma tela de CONFERENCIA (BillImportDialog)
+  com os valores ja preenchidos e editaveis: distribuidora identificada, tarifa sem tributos, ICMS, PIS+COFINS,
+  bandeira ativa, datas de leitura e consumo (so informacao). Campo nao encontrado fica vazio com a dica
+  "nao encontrado na conta — preencha aqui" e a tarifa e obrigatoria. So salva ao confirmar; cancelar nao muda nada.
+- Leitura do PDF: UglyToad.PdfPig (NuGet, versao 0.1.*) em BillPdfReader (Core): abre os bytes em memoria e junta
+  o texto das paginas. PDF invalido ou escaneado/sem texto (imagem) avisa com mensagem clara ("não foi possível ler
+  o texto desta conta... baixe o PDF original no site/app da distribuidora") e nao trava.
+- Distribuidora: registro (DistributorModel) com nome de exibicao, sinais de identificacao (trechos de nome e/ou CNPJ)
+  e o parser correspondente; DistributorRegistry.Detect procura no texto. Deteccao confidente (um so modelo) usa ele
+  direto e a tela de conferencia mostra "Conta identificada: EDP São Paulo". Sem identificacao (ou ambigua), pergunta
+  ao usuario (BillDistributorDialog: "Qual é a distribuidora?", suportadas + "Outra distribuidora" + cancelar);
+  escolher uma distribuidora ainda sem modelo avisa que nao e suportada em vez de interpretar com o modelo errado.
+  Por enquanto so a EDP tem modelo (EdpBillParser); adicionar a proxima distribuidora e acrescentar um registro + um parser.
+- Parser EDP (Core, regexes tolerantes a espacos e quebras): TUSD e TE (valor unitario de cada linha, ex. "TUSD - Consumo
+  kWh 228,0000 0,59210526"); ICMS (aliquota nas linhas TUSD/TE); PIS e COFINS (aliquotas nas linhas proprias);
+  bandeiras com periodos ("VERDE: 01/10/2026 a 20/10/2026", "AMARELA: 19/09/2026 a 30/09/2026"); consumo kWh;
+  datas de leitura (linha com leitura anterior, leitura atual, dias e proxima leitura — validada pela logica:
+  anterior -> atual sao os dias do ciclo, e a proxima vem ~28 dias depois da atual). Numeros aceitam virgula e ponto.
+- DECISOES: (a) tarifa sem tributos = TUSD + TE (ex.: 0,5921 + 0,4279 = 1,0200 R$/kWh); (b) bandeira ativa = a bandeira
+  vigente no ULTIMO dia do ciclo (nesta conta: Verde), com uma nota na tela de conferencia quando parte do ciclo foi
+  outra bandeira ("Parte do ciclo foi Amarela (85,5 kWh) — a bandeira ativa e a do ultimo dia do ciclo (Verde)");
+  o valor do adicional da bandeira (ex. 0,02444444 na linha "Adicional Bandeira Amarela") NAO e importado: e o valor
+  da ANEEL com tributos e o programa ja guarda o valor base sem tributos (0,01885); (c) ciclo: leitura atual =
+  data da leitura atual da conta (20/10/2026) e proxima leitura = 17/11/2026 (esta na conta, na linha do cabecalho);
+  se a proxima nao for encontrada, o campo fica para o usuario — nunca se inventa data; (d) PDF escaneado/imagem:
+  aviso claro pedindo o PDF original do site/app da distribuidora; (e) o PDF nunca e guardado: lido em memoria,
+  valores extraidos e descartado — nao vai para o banco nem para a pasta do programa, e o arquivo original do
+  usuario continua intacto na pasta dele (a tela de conferencia diz isso); (f) a importacao muda RateIncludesAll
+  para false (a tarifa da conta e sem tributos) e preenche bandeira e datas junto com tarifa/impostos.
+- Lembrete de fim de ciclo: BillReminder.ShouldShow (Core) = hoje passou da NextReadingDate e ainda nao houve
+  importacao para o novo ciclo (LastReadingDate ainda e a do ciclo anterior) nem dispensa (BillReminderDismissedFor,
+  chave bill_reminder_dismissed_for, gravada no banco). O painel mostra um aviso discreto (BillBanner, mesmo estilo
+  do aviso de valores estimados) com "Importar conta (PDF)" e "Dispensar" — nunca janela que interrompe, nunca apaga
+  nem altera nada sozinho. Aparece no maximo uma vez por ciclo: depois de importar (as datas mudam) ou dispensar,
+  some ate o proximo ciclo.
+- Testes: 24 verificacoes novas no autoteste do CLI (--selftest-billimport: deteccao por nome/CNPJ/ambiguo/
+  desconhecido, parser EDP bandeira unica e mista, ordem crua do texto, COFINS ausente, bandeira vermelha,
+  leitor de PDF com PDF minimo valido, PDF invalido e sem texto, lembrete) + 8 no SmokeTest do painel (botao na
+  janela de impostos e no passo 3 das boas-vindas, tela de conferencia, seletor de distribuidora, lembrete).
+  Contagem esperada: 530 verificacoes (498 + 24 + 8); no notebook, 530 ou 529.
+- Privacidade: os testes usam texto FICTICIO no formato EDP (nome, endereco e numeros inventados); nenhum dado
+  pessoal da conta real (nome, CPF, endereco, medidor, chave de acesso, numero da conta) entra no projeto, no zip,
+  nos testes ou nos documentos — so os valores tarifarios podem ser citados.
+
+LOTE 1 DE DISTRIBUIDORAS NA IMPORTACAO DA CONTA (13.9, 06/12/2026) - a importacao em PDF passa a ler mais 5 distribuidoras
+- Novas: Neoenergia Coelba (BA), Neoenergia Pernambuco (PE), Copel (PR), CPFL Paulista (SP) e Celesc (SC).
+  Deteccao por CNPJ, como nas outras: Coelba 15.139.629/0001-94, Pernambuco 10.835.932/0001-08, Copel
+  04.368.898/0001-06, CPFL Paulista 33.050.196/0001-88, Celesc 08.336.783/0001-90. O registro passa de
+  4 para 9 modelos e o seletor da tela de revisao oferece as 9.
+- Coelba e Pernambuco usam o MESMO parser (modelo DANF3E unificado da Neoenergia): linhas "Consumo -
+  TUSD" e "Consumo - TE", tarifa sem impostos na coluna TARIFA UNIT. (8 casas). O modelo antigo
+  (pre-09/2025, rotulos "Consumo Ativo(kWh)-TUSD/TE") continua valendo como fallback, com a tarifa no
+  bloco "Tarifas Aplicadas". A linha de bandeira ("Acrescimo Bandeira AMARELA") e PROVISORIA: o modelo
+  oficial e de um mes verde e nao traz linha de bandeira; sem linha, a bandeira e Verde.
+- Copel: linhas "ENERGIA ELET CONSUMO" (TE) e "ENERGIA ELET USO SISTEMA" (TUSD), tarifa sem impostos
+  na ultima coluna (6 casas); bandeira no rodape "Periodos Band.Tarif.: COR:dd/mm-dd/mm" (vigente =
+  ultimo periodo) e na linha "ENERGIA CONS. B.VERMELHA P2". Sem PDF-modelo oficial (estrutura de
+  DANF3E reais) - validar com uma conta real.
+- CPFL Paulista: layout proprio Serie C (nao e DANF3E); linhas "0605 Energia Ativa Fornecida - TUSD"
+  e "0601 ... - TE" (a tarifa da tabela e COM tributos); a sem impostos esta no bloco "Consumo" do
+  rodape (8 casas); bandeira no rodape "Bandeiras Tarifarias (Dias)" (vigente = ultima listada) e na
+  linha "Adicional de Bandeira <COR>". Sem PDF-modelo oficial com valores - validar com uma conta real.
+- Celesc: linhas "Consumo TE" e "Consumo TUSD" (casar pela descricao, nao pelo codigo, que varia);
+  tarifa sem impostos na ultima coluna (6 casas); o ICMS tem duas faixas (12% ate 150 kWh, 17% acima)
+  e o consumo vem dividido em duas linhas de mesma descricao - o parser SOMA as linhas e usa a media
+  ponderada das aliquotas como ICMS unico. A bandeira vem em linhas proprias com a tarifa ANEEL; com
+  uma so linha nao ha ambiguidade; em ciclo misto a bandeira do ultimo dia NAO e determinavel (a ordem
+  do bloco "Etapa" nao e cronologica) e fica para confirmar na tela de revisao, que ja e editavel.
+  Sem PDF-modelo oficial (estrutura de contas reais) - validar com uma conta real.
+- Ciclo misto: na Neoenergia e na Celesc a bandeira do fim do ciclo nao e determinavel pelo layout -
+  a revisao mostra a nota e o campo fica editavel. Na Copel e na CPFL a ordem dos periodos e
+  cronologica e a vigente e a ultima listada.
+  (Histórico para a Neoenergia: a frase "Na data da leitura a bandeira em vigor é a ..." virou regra
+  preferencial na 13.10 e resolve o ciclo misto; para a Celesc continua valendo — ciclo misto fica
+  para confirmar na revisão).
+- Monitor estimado no tutorial, no tour e nas boas-vindas (mesma versao): o tutorial ganha a subsecao
+  "O monitor: medido, estimado ou sem medir" (secao 2) e a secao 6 passa a dizer que o selo Hibrido
+  tambem vale para PC medido + monitor estimado; o passo da linha de tomadas do tour explica a
+  pergunta do monitor; o passo 1 das boas-vindas avisa que, com uma tomada so medindo o PC, o
+  programa pergunta sobre o monitor. Rodape do tutorial: 13.1 para 13.9. A matriz do tutorial ganha
+  o marcador [PRINT: janela "Monitor estimado" com as 3 opcoes] (falta a foto, como as outras 4).
+- Instalador: o atalho do tutorial no Menu Iniciar foi removido (apontava direto para o .md e ficava
+  com o icone generico de pagina em branco). O guia continua indo para C:\PowerMonitor e o
+  desinstalador continua apagando o atalho nas maquinas que ja o tem.
+- Testes: 32 verificacoes novas no autoteste do CLI (--selftest-billimport passa de 56 para 88:
+  deteccao por CNPJ e por nome, tarifas, tributos, bandeiras, leituras, consumo, somatorio da
+  Celesc e fallback do modelo antigo Neoenergia) + 6 no SmokeTest do painel (revisao da Coelba,
+  revisao da Celesc em ciclo misto, seletor com as 9 distribuidoras, passo do tour e passo 1 das
+  boas-vindas). Contagem esperada: 645 verificacoes (607 + 38); no notebook, 645 ou 644.
+- Corrigido (mesmo dia, apos o primeiro testar-tudo 645/645): o build mostrou 2 avisos CS8602/CS8604
+  em MainWindow.SmokeTest.cs (385, 387), no check novo do passo do tour (o corpo do passo era lido
+  com ?. e depois sem ?.). Corrigido guardando o corpo numa variavel local com ?. e "" quando nulo.
+  Zip regenerado como PowerMonitor-13.9-Lote1Distribuidoras-Corrigido.zip; contagem esperada
+  inalterada (645). Re-rodar o testar-tudo para confirmar 0 avisos.
+- Corrigido2 (mesmo dia): o re-teste passou 645/645 mas ainda mostrou 1 aviso CS8602 (384,37) — a
+  primeira correcao tirou o aviso do argumento, mas o proprio _tour (GuidedTour?) tambem podia ser
+  nulo. Corrigido com _tour?.CurrentStep?.Body. Zip regenerado como
+  PowerMonitor-13.9-Lote1Distribuidoras-Corrigido2.zip; contagem esperada inalterada (645).
+  Re-teste: 645/645, 0 falhas, 0 avisos (relatorio 20261206-155040, 209 s) — 13.9 validada no desktop.
+LOTE 2 DE DISTRIBUIDORAS NA IMPORTACAO DA CONTA (13.10, 06/12/2026) - a importacao em PDF passa a ler mais 5 distribuidoras
+- Novas: RGE (RS), Neoenergia Elektro (SP/MS), Equatorial Pará (PA), Equatorial Maranhão (MA) e
+  Equatorial Goiás (GO). Deteccao por CNPJ, como nas outras: RGE 02.016.440/0001-62 (legado
+  02.016.439/0001-38 como fallback), Elektro 02.328.280/0001-97, Pará 04.895.728/0001-80,
+  Maranhão 06.272.793/0001-84, Goiás 01.543.032/0001-04. O registro passa de 9 para 14 modelos e
+  o seletor da tela de revisao oferece as 14.
+- Elektro usa o MESMO parser Neoenergia do lote 1 (modelo DANF3E unificado): linhas "Consumo -
+  TUSD" / "Consumo - TE", tarifa sem impostos na coluna TARIFA UNIT. (8 casas). Só mudam o CNPJ e
+  o cabeçalho — nenhum código novo de layout.
+- RGE: parser próprio, DANF3E Série 0 (mesmo grupo da CPFL Paulista, mas NÃO o layout Série C
+  dela). Linhas "Consumo Uso Sistema [KWh]-TUSD" / "Consumo - TE" (ou "Custo Disp Uso Sistema
+  TUSD" / "Disp Sistema-TE" no custo de disponibilidade); a tarifa sem impostos é a 1ª coluna
+  (8 casas). A linha de datas traz atual | anterior | nº de dias (ordem inversa) e a próxima
+  leitura vem em linha própria. ICMS lido por linha (12% até 50 kWh, 17% acima). Bandeira no
+  bloco "<COR> <N> DIAS" junto ao medidor (ordem cronológica; vigente = última linha) e, sem ele,
+  na linha de adicional. Sem PDF-modelo oficial (estrutura veio de DANF3E reais) — validar com
+  uma conta real; ciclo misto não visto em conta real da RGE (provisório).
+- Equatorial (PA, MA e GO): um só parser. Uma só linha de consumo ("Consumo (kWh)" em PA/MA,
+  "CONSUMO KWH" em GO) com TE+TUSD somados — a conta NÃO separa as duas parcelas. Decisão do
+  usuário (06/12/2026): modo de tarifa combinada — o importador guarda a tarifa única como ela
+  vem ("Tarifa Unit.", 6 casas) e a tela de revisão mostra "Tarifa única: a conta traz TE + TUSD
+  somados". PA/MA trazem 6 valores por linha; GO traz 8 (com Base e Alíquota de ICMS por linha)
+  e rótulos em MAIÚSCULAS. Bandeira no bloco "Períodos: Band. Tarif." (ordem cronológica;
+  vigente = último período) e, sem ele, na linha de adicional ("ADC BANDEIRA VERMELHA" em GO
+  traz a cor no rótulo; em PA o rótulo é só "Adicional Bandeira" e a cor fica para confirmar).
+  ICMS lido da conta (MA: 23% desde 23/02/2025, 18% antes — nunca assumir). Sem PDF-modelo
+  oficial (estrutura veio de DANF3E reais) — validar com uma conta real de cada estado.
+- Bandeira Neoenergia — regra nova (13.10), melhor que a do lote 1: a frase "Na data da leitura
+  a bandeira em vigor é a <COR>" (em INFORMAÇÕES IMPORTANTES, confirmada em 3 DANF3E reais da
+  Coelba) é a regra PREFERENCIAL — a data da leitura é o fim do ciclo, então ela vale mesmo em
+  ciclo misto. Sem a frase, vale a linha de adicional e a nota de "confira na revisão" continua
+  (Celesc e Neoenergia sem a frase). Isso resolve o item provisório de ciclo misto do lote 1
+  para Coelba, Pernambuco e Elektro (e deixa o caminho pronto para Cosern e Brasília).
+- Testes: 33 verificacoes novas no autoteste do CLI (--selftest-billimport passa de 88 para 121:
+  deteccao por CNPJ e por nome das 5, tarifas, tributos, bandeiras, leituras e consumo de cada
+  uma, regra da frase da bandeira e modo de tarifa combinada) + 3 no SmokeTest do painel
+  (revisao da Equatorial com a tarifa unica, revisao da RGE, seletor com as 14 distribuidoras).
+  Contagem esperada: 681 verificacoes (645 + 36); no notebook, 681 ou 680.
+COMO CONFIRMAR O LOTE 2 DE DISTRIBUIDORAS
+- Feche o programa (bandeja > Sair), extraia o zip da 13.10 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 681 verificacoes (680 sem a tarefa de inicio com o Windows); no notebook,
+  681 ou 680. A olho: importar uma conta de cada distribuidora nova e conferir a tela de revisao; na
+  Equatorial, a tarifa aparece como única (TE+TUSD) com o aviso; na RGE, conferir a tarifa de 0,94461
+  e a bandeira do bloco de dias. Na Coelba com a frase da bandeira, o ciclo misto já vem com a
+  bandeira do fim do ciclo (sem pedir para confirmar).
+DISTRIBUIDORAS RESTANTES (13.12, 06/12/2026) - lotes 3 a 8 da importacao da conta em PDF, de uma vez: 40 modelos
+- Motivo: depois da 13.11 validada no desktop, o resto das distribuidoras (lotes 3 a 8) entrou
+  numa so versao, em vez de lote por lote. O registro passa de 14 para 40 modelos (14 + 26).
+- Lote 3: CPFL Piratininga (parser proprio, DANF3E Serie 0, modelado no da RGE), EDP Espirito
+  Santo (mesmo parser da EDP SP) e Neoenergia Cosern (mesmo modelo da Coelba). Energisa Mato
+  Grosso, Paraiba e Mato Grosso do Sul (um so parser Energisa, tarifa combinada).
+- Lote 4: Equatorial Piaui, Alagoas e Amapa (CEA) (mesmo parser da Equatorial, tarifa combinada)
+  e Neoenergia Brasilia (mesmo modelo da Coelba). CEEE ficou de fora (sem conta real localizada;
+  a hipotese de modelo Equatorial nao foi confirmada).
+- Lote 5: Energisa Sergipe, Sul-Sudeste, Tocantins e Rondonia (mesmo parser Energisa) e Ambar
+  Amazonas (parser proprio, Serie 001: a tarifa impressa traz a bandeira embutida e a base e
+  (Soma Consumo - Soma Adicional) / Soma kWh; ICMS mascarado como (*) fica para a revisao).
+- Lote 6: Energisa Minas Rio e Acre (mesmo parser Energisa), CPFL Santa Cruz (mesmo parser da
+  CPFL Paulista) e Ambar Roraima (mesmo parser da Ambar AM).
+- Lote 7: Sulgipe e ELFSM (parsers proprios, tarifa combinada) e Cocel (parser proprio). DME
+  ficou de fora (mudou de layout em dez/2022 e o layout atual nao foi localizado) e Chesp
+  ficou de fora (nenhuma conta localizada, nem hipotese de grupo).
+- Lote 8: Eletrocar, Hidropan, Muxenergia e Nova Palma Energia (um so parser RS-Municipais,
+  mesmo template DANF3E Serie 000). Demei ficou de fora (nenhuma conta de 2023 a 2026
+  localizada; nao se sabe se ainda usa o layout antigo ou se migrou para DANF3E).
+- Provisorio por distribuidora (validar com uma conta real de cada uma): Sul-Sudeste, tarifa
+  difere por area (SP 0,745760, MG 0,733440) e modelo legado Serie U nao suportado; Sergipe,
+  ICMS 19%/20% sem regra; Tocantins, rotulo da Tarifa Social nao confirmado; Rondonia, rotulo
+  da linha de bandeira nao visto numa extracao; Minas Rio, rotulos de baixa renda por analogia
+  a Acre; Acre e Energisa MT, ciclo misto sem datas nas linhas (bandeira fica para confirmar);
+  Ambar AM/RR, layout da era Ambar presumido igual ao da Amazonas Energia (mesmo CNPJ); EDP ES,
+  TE com valores ficticios no mesmo formato; Sulgipe, rotulo da linha de consumo normal e
+  hipotese; Cocel, rotulo da bandeira em mes amarelo/vermelho nao confirmado; RS-Municipais,
+  ordem fixa das linhas nao e cronologica em ciclo misto.
+- Painel: o seletor de distribuidora oferece as 40 (mais "Outra distribuidora") e a tela de
+  conferencia ganhou revisoes de Energisa (tarifa unica combinada), Ambar (tarifa base pela
+  formula), Eletrocar (RS-Municipal) e Piratininga (TUSD + TE separados, sem o aviso de
+  combinada). Nada mais mudou no painel, no tour nem nas boas-vindas.
+- CEA (Amapa) com fallback: o modelo tenta a DANF3E Equatorial primeiro; se a conta for o
+  legado Serie U de 2022 (sem linha de consumo no formato Equatorial), usa o parser Serie U
+  (TUSD + TE separados, 0,712604 + 0,539810). A frase de bandeira das RS-Municipais
+  ("NO MES ... ESTA EM VIGOR A BANDEIRA TARIFARIA ...") agora vale para as cinco, como regra
+  preferencial (antes so valia para a Eletrocar).
+- Testes: 50 verificacoes novas no autoteste do CLI (--selftest-billimport passa de 270 para
+  320: deteccao por CNPJ e por nome e parse com tarifa/consumo do documento de cada uma das 6
+  Energisa restantes, fallback Serie U da CEA, frase preferencial de bandeira nas RS-Municipais
+  e duas linhas Consumo da Ambar RR) + 5 no SmokeTest do painel (19 para 24 na importacao:
+  4 revisoes novas e o seletor com as 40). Contagem esperada: 895 verificacoes (691 + 204);
+  no notebook, 895 ou 894. A 13.12 soma 204 verificacoes no total (77 da fatia A + 72 da
+  fatia B + 55 desta parte: 50 no CLI e 5 no painel).
+CORRIGIDO DA 13.12 (06/12/2026) - auditoria da 13.12: 5 bugs confirmados do importador + token do Home Assistant + correcoes de texto/contagem
+- Auditoria (somente leitura, 4 frentes: seguranca, bugs, divergencias, melhorias) da 13.12: 57 achados — 0 criticos, 13 altos, 23 medios, 21 baixos; relatorio em PowerMonitor-13.12-Auditoria.md. Nenhuma vulnerabilidade critica, nenhuma injecao de SQL, nenhum vazamento de senha/token em log, matematica do preco final conferida e certa.
+- Bugs corrigidos (todos confirmados por execucao, todos com fixture novo no autoteste):
+  1. Sulgipe e Cocel: o rotulo "CONSUMO" sem "KWH" casava com a linha do medidor ("ENERGIA ATIVA CONSUMO 5237441 14956 ...") e a tarifa vinha 175 em vez de 0,67933 — agora exige "CONSUMO KWH", como o ELFSM ja fazia (BillImport.cs, Sulgipe e Cocel).
+  2. EDP: o patamar da bandeira vermelha era lido no documento inteiro ("P2"/"PATAMAR 2" solto marcava patamar 2 ate em conta verde) — agora so vale o texto logo depois do periodo da bandeira (RedLevelNear), como nos outros parsers (BillImport.cs, EdpBillParser).
+  3. ItemRow (e os 4 pontos com o mesmo padrao: faixas da Cemig, SumRows da Celesc, ConsumptionNumbers da Energisa e o inline do ELFSM): com linha curta (4 numeros) o antepenultimo numero — lido como aliquota do ICMS — era o preco (0,38932 em vez de 18%) — agora a aliquota so vale com 6 numeros ou mais; senao, o ICMS fica para confirmar.
+  4. Ambar: adicional da bandeira maior que o valor dava tarifa negativa — agora fica para confirmar (null).
+  5. Equatorial: as faixas da Tarifa Social ("CONSUMO ATE 30 KWH ..." e "CONSUMO KWH ATE 30 ...") nao casavam o regex de consumo e a tarifa vinha vazia — agora casam e somam com media ponderada (mesmo padrao da Celesc). Rotulos das faixas sao as variantes plausiveis do layout — confirmar com uma conta Tarifa Social real da AL/CEA.
+- Seguranca: o token do Home Assistant era exibido em texto claro na janela da tomada (TextBox) — agora e PasswordBox, igual a senha Tapo (PlugDialog.xaml/.cs). O exemplo do endereco passou a https://, com aviso de que com http:// o token vai sem criptografia na rede local; sem esquema o endereco continua http:// (a maioria dos Home Assistant na rede local e http puro — forcar https quebraria essas instalacoes).
+- Texto/contagem: README lista as 40 distribuidoras (antes 9) e menciona a tarifa combinada; sem a promessa do atalho do tutorial no Menu Iniciar (removido na 13.9); selo Hibrido sem o "so" (vale tambem com PC medido + monitor estimado); tour com o passo do monitor. STATUS: 50 verificacoes novas no CLI da 13.12 (antes 42, errado); secoes 13.3 e 13.9 marcadas como historicas. testar-tudo.ps1: ciclos da conta sao 8 verificacoes (antes 4, errado); boas-vindas sao 18 (antes 19 — o botao de importar conta uma vez so, na importacao); esperado 900-902 (ver abaixo).
+- Testes: 6 verificacoes novas no autoteste do CLI (--selftest-billimport passa de 320 para 326: um fixture por bug corrigido) + 0 no SmokeTest do painel (o check existente da janela da tomada ja cobre o PasswordBox: constroi o dialogo com token e salva). Contagem esperada: 901 verificacoes (895 + 6); sem a tarefa de inicio com o Windows e sem banco real, 900; com um dos dois, 901; com os dois, 902. No notebook, a mesma faixa.
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); autoteste real de importacao: 326 OK, 0 FALHA, "RESULTADO: TUDO OK" (os 6 fixtures novos falham com o codigo antigo — controle negativo feito). Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas; o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Nao mudou: os 40 modelos, o tour do monitor 13.11 com a trava _syncingTourMonitor, as correcoes de TDP da ARK, os parsers provisorios (fora os 5 bugs acima). Fora deste Corrigido: as melhorias I-A2 (regex compilado) e I-A4 (guarda de reentrancia do RefreshAsync) sugeridas na auditoria — ficam para uma proxima versao.
+CORRIGIDO2 DA 13.12 (06/12/2026) - 3 TDPs Xeon conferidos no ARK (relatorio em Verificacao-Xeon-ARK.md; correcoes em Correcoes-Xeon-ARK.json)
+- Verificacao dos 222 Xeon da tabela Intel contra o Intel ARK, um a um, em 6 lotes por familia: 217 conferem (97,7%), 3 divergem, 2 nao localizados no ARK (E5-2673 v3 e E5-2686 v4, SKUs OEM sem pagina ARK — valores da tabela mantidos: 110 W e 145 W).
+- Correcoes aplicadas (data/cpus_intel.csv e a fonte; data/cpus_intel.json regenerado com tools/gerar_json_intel.py; copias de referencia cpus_intel_merged.json / CPUs_Intel_merged.csv com os mesmos valores):
+  1. Xeon W-1290: 125 W -> 80 W (os 125 W sao do W-1290P; ARK ID 199337, confirmado na pagina de comparacao da Intel).
+  2. Xeon E5450: 120 W -> 80 W (os 120 W sao do X5450, mesma frequencia 3,00 GHz; toda a serie E54xx e 80 W).
+  3. Xeon E3-1245 v6: 72 W -> 73 W (na linha v6 os modelos com GPU integrada sao 73 W; o 1245 v6 tem HD P630).
+- Impacto: W-1290 e E5450 superestimavam a CPU em plena carga em ate 45 W e 40 W (a estimativa usa TDP x utilizacao); o E3-1245 v6 (+1 W) e desprezivel.
+- Testes: +3 casos na tabela de CPUs do testar-tudo.ps1 (W-1290 = 80 W, E5450 = 80 W, E3-1245 v6 = 73 W, todos com "(conferido no ARK)"). Contagem esperada: 904 verificacoes (901 + 3); sem a tarefa de inicio com o Windows e sem banco real, 903; com um dos dois, 904; com os dois, 905. No notebook, a mesma faixa.
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); harness contra o Core confirma os 3 TDPs corrigidos com os nomes exatos do Windows usados no testar-tudo, os 2 OEM com os valores antigos e as 3 correcoes ARK anteriores intactas (265H 28 W, 288V 30 W, i3-12100F 58 W, i7 M 620 35 W). Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas; o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Nao mudou: os 40 modelos, o tour do monitor 13.11 com a trava _syncingTourMonitor, as correcoes da 13.12 Corrigido, as demais correcoes ARK.
+13.13 - REVISAO AMPLA DAS TABELAS DE CPU (06/12/2026) - Intel notebook no ARK + AMD nas especificacoes oficiais (relatorios em Verificacao-Intel-Notebook-ARK.md e Verificacao-AMD.md)
+- Fase 1 - Intel notebook: 149 modelos verificados um a um no ARK (77 da familia "mobile" + 23 com sufixo mobile em outras familias + 49 canonicos M/UM/LM/QM/XM de 1a a 3a geracao; os 63 aliases conferem com os canonicos): 148 conferem, 1 diverge, 0 nao localizados.
+  1. Core i5-1135G7: 28 W -> 15 W (os 28 W sao o cTDP-up; base ARK 15 W, faixa 12-28 W; os outros Tiger Lake UP3 G7 sao 28 W de base — o 1135G7 e o unico com 15 W). Correcao aplicada em data/cpus_intel.csv + data/cpus_intel.json (regenerado com tools/gerar_json_intel.py) e nas copias de referencia cpus_intel_merged.json / CPUs_Intel_merged.csv. O check do i5-1135G7 no testar-tudo.ps1 passou de 28 W para 15 W (sem ele a 13.13 falharia nesse check).
+- Fase 2 - AMD: 737 modelos verificados, todos (Ryzen desktop + Threadripper 238, Ryzen mobile + AI 201, Ryzen PRO 157, linhas legadas 239, resto 46 — Chromebook C, series 100/200, Z e HX3D): 702 conferem, 28 divergem, 7 nao localizados. Regra da tabela: TDP padrao (Default TDP); onde ha cTDP, usa-se o base e anota-se a faixa.
+- Correcoes AMD aplicadas (28; data/cpus_amd.csv + data/cpus_amd.json regenerado com tools/gerar_json.py; 737 -> 780 chaves): A10-6790B e A10-6800B 45 -> 100 W; A8-6600K 65 -> 100 W; A10-7700K 55 -> 95 W; A10-7800 55 -> 65 W (cTDP 45/65); Phenom II X6 1075T 95 -> 125 W; Phenom II X4 965 80 -> 125 W (rev. C3; C2 = 140 W); A8-7200P 100 -> 35 W, A8 PRO-7150B 100 -> 19 W e A6 PRO-7050B 100 -> 17 W (os 100 W copiavam um erro do site da AMD); A4-7210 e E2-7110 65 -> 15 W; A10-7300, A8-7100 e FX-7500 20 -> 19 W; Athlon X4 940 e 950 55 -> 65 W; PRO A10-8730B, A12-8830B e A6-8530B 13,5 -> 15 W; A9-9410 17,5 -> 15 W; E1 Micro-6200T 4,0 -> 3,95 W; Phenom II P650 e P860 35 -> 25 W; Ryzen 3 PRO 7335U 15 -> 28 W (15 W era do 7330U); Ryzen 5 PRO 7545U 22,5 -> 28 W (22,5 era o meio da faixa cTDP); Ryzen 7 4800HS 45 -> 35 W (45 W era do 4800H); Ryzen 9 4900H 35 -> 45 W (35 W era o piso do cTDP). A faixa do A10-7700K foi limpa (45-65 era do 7800, nao vale para 95 W); as demais faixas seguem validas para os novos TDPs.
+- Adicionados (43; todos com fonte): Ryzen 8000 refresh de 02-03/12/2026, 13 modelos com Default TDP na amd.com (7 comuns: 8695G, 8695F, 8595G, 8495G, 8495GE, 8395F, 8295GE; 6 PRO: PRO 8695G, 8695GE, 8595G, 8495G, 8495GE, 8295GE); Ryzen 5 4600HS 35 W; 7 variantes H dos Ryzen 7000 (7735H, 7435H, 7535H, 7235H, 7940H, 7840H, 7640H); Ryzen 7 8745H 45 W; 10 variantes H dos Ryzen AI 400 (H 430, H 435, H PRO 435, H PRO 440, H 445, H PRO 445, H 450, H PRO 450, H 465, H PRO 465 — 28 W); 11 Athlon desktop antigos (X2 340, X4 730, X2 350, X4 530 25 W, X2 450, X4 830/840/835/845 65 W, X4 870K/880K 95 W). Fora: Ryzen 3 5100 e Ryzen 3 PRO 2100GE (OEM, sem pagina amd.com) e Ryzen 5 3500X (ja estava em cpus_extras.json, nao faltava). EPYC segue fora de escopo (servidor).
+- Nao localizados (7; valores da tabela mantidos): Phenom II N960 35 W (o modelo nao existe — nao ha N960 na linha movel Champlain; provavel erro de nome, P960 25 W ou N950 35 W) e os 6 Ryzen Z (Z1, Z1 Extreme, Z2, Z2 A, Z2 Extreme, Z2 Go — a AMD so publica faixa de cTDP, sem Default TDP unico).
+- Confirmados sem divergencia (destaques): Ryzen 5 216 fica em 28 W (os 35 W eram do irmao Ryzen 7 217); Ryzen 5/7 6600U/6800U ficam em 15 W (base; 28 W e o cTDP-up); Ryzen 5/7 PRO 6650U/6850U ficam em 15 W e PRO 7540U/7840U em 28 W; Ryzen 9 9600X/9700X ficam em 65 W (105 W e cTDP opcional via BIOS); Threadripper 7000/9000 em 350 W.
+- Limitacao conhecida da 13.13, CORRIGIDA na 13.13 Corrigido (ver secao abaixo): as 67 chaves AMD com prefixo de geracao ("6th Gen"/"7th Gen") foram renomeadas sem o prefixo e os 6 checks passaram a usar o nome real do Windows.
+- Testes: +40 casos na tabela de CPUs do testar-tudo.ps1 (28 TDPs AMD corrigidos + 12 adicionados de amostra: 8695G, 8495GE, PRO 8695GE, 4600HS, 7735H, 8745H, AI 7 H 450, AI 5 H 430, Athlon X4 870K, Athlon X2 340, Ryzen 5 216 e AI 9 H PRO 465). Contagem esperada: 944 verificacoes (904 + 40); sem a tarefa de inicio com o Windows e sem banco real, 943; com um dos dois, 944; com os dois, 945. No notebook, a mesma faixa. Secao 4k do testar-tudo agora diz 13.13.
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); harness real contra o Core: 50/50 PASS — os 28 TDPs AMD corrigidos, os 12 adicionados de amostra, o i5-1135G7 a 15 W, as 7 correcoes ARK anteriores intactas (265H 28 W, 288V 30 W, i3-12100F 58 W, W-1290 80 W, E5450 80 W, E3-1245 v6 73 W, i7 M 620 35 W) e os nao localizados com os valores mantidos; 1521 chaves carregadas (677 Intel + 780 AMD + 64 extras). Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas (nenhum .cs/.xaml tocado; o JSON mantem o mesmo esquema, so valores e chaves novas); o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Nao mudou: os 40 modelos de distribuidoras, o tour do monitor 13.11 com a trava _syncingTourMonitor, as correcoes da 13.12 Corrigido/Corrigido2, os parsers provisorios, a importacao de PDF, o monitor estimado.
+13.13 CORRIGIDO - RENOMEADAS AS 67 CHAVES AMD COM PREFIXO DE GERACAO (06/12/2026) - dobra da 13.13 antes do primeiro teste no Windows; este zip substitui o PowerMonitor-13.13-TabelasCPU.zip (ainda nao testado)
+- O problema: as 67 chaves AMD das linhas A-Series/PRO A-Series/Athlon comecavam com "6th Gen "/"7th Gen " (ex.: "6th gen a10-8700p apu"), mas o Windows reporta so "AMD A10-8700P APU" e a normalizacao do programa (CpuTdpTable.Normalize) remove um prefixo de geracao inicial — o nome real nunca casava com a chave. 21 chaves "6th Gen" e 46 "7th Gen".
+- A correcao: prefixo removido do campo nome nas 67 linhas de data/cpus_amd.csv e data/cpus_amd.json regenerado com tools/gerar_json.py (780 chaves antes e depois; o diff do JSON mostra so as 67 chaves, com familia e TDP identicos). Nenhuma colisao: nenhuma chave sem prefixo ja existia na tabela. O nome exibido perdeu o "6th Gen"/"7th Gen" junto (ele vem do CSV); a informacao de geracao nao faz falta na tela — o modelo continua identificavel (ex.: "A10-8700P APU").
+- Blindagem: tools/gerar_json.py agora remove um prefixo de geracao inicial ao gerar a chave (igual ao Normalize do C#), para uma linha futura com prefixo nao reintroduzir o problema.
+- Testes: os 6 checks das correcoes da 13.13 que usavam a forma do nome da tabela ("AMD 6th Gen PRO A10-8730B APU" etc.) passaram a usar o nome real do Windows ("AMD PRO A10-8730B APU" etc.); +8 checks de amostra das chaves renomeadas (A10-8700P 15 W, PRO A10-8850B 95 W, PRO A10-8770E 35 W, FX-8800P 15 W, A10-9600P 15 W, A12-9800 65 W, PRO A12-9800B 15 W, A4-9120C 6 W — cobrindo 6th e 7th Gen, A-Series e PRO). Mais 4 chaves Phenom II renomeadas no mesmo Corrigido (ver adendo abaixo): os 4 checks que usavam a forma curta passaram a usar o nome real do Windows ("AMD Phenom II P650/P860", "AMD Phenom II X6 1075T", "AMD Phenom II X4 965"); os 2 checks novos de P650/P860 foram removidos antes da entrega por duplicarem os checks atualizados. $casosCpu: 65 -> 73 entradas. Contagem esperada: 952 verificacoes (944 + 8); sem a tarefa de inicio com o Windows e sem banco real, 951; com um dos dois, 952; com os dois, 953. No notebook, a mesma faixa. Secao 4k do testar-tudo agora diz 13.13 Corrigido.
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); harness real contra o Core com os nomes reais do Windows confirma que as 67 chaves renomeadas resolvem (incluindo os 6 TDPs corrigidos na 13.13) e as demais correcoes ARK/AMD seguem intactas; 1521 chaves carregadas (677 Intel + 780 AMD + 64 extras), o total nao mudou. Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas (nenhum .cs/.xaml tocado); o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Adendo (mesmo dia, mesmo zip, antes do primeiro teste): mais 4 chaves Phenom II renomeadas porque tambem nao resolviam pelo nome real do Windows — "p650" -> "phenom ii p650" (25 W), "p860" -> "phenom ii p860" (25 W), "phenom ii 1075t" -> "phenom ii x6 1075t" (125 W), "phenom ii 965" -> "phenom ii x4 965" (125 W). Nenhuma colisao; o total de chaves nao mudou (780 AMD, 1521 no total). Os 4 checks que usavam a forma curta passaram a usar o nome real do Windows; os 2 checks novos de P650/P860 foram removidos antes da entrega por duplicarem os checks atualizados; esperado agora 952 verificacoes (951 a 953).
+- Nao mudou: nenhum outro dado (Intel, demais AMD, resto da 13.13 intacto); os 7 nao localizados da 13.13 seguem com os valores mantidos.
+13.14 - TABELA AMD SEM OS CPUs PRE-ZEN (06/12/2026) - so Zen em diante; este zip substitui o PowerMonitor-13.13-Corrigido.zip (ainda nao testado)
+- Decisao do usuario (06/12/2026): tirar da tabela todos os AMD anteriores a arquitetura Zen (K10, Bulldozer/Piledriver/Steamroller/Excavator, Jaguar/Puma) — hardware de antes de 2017, e era justamente nas linhas antigas que estavam quase todas as divergencias da 13.13 e os erros copiados do site da AMD. Fica so Zen em diante: Ryzen, Ryzen PRO, Ryzen Threadripper (+PRO), Ryzen Z e Athlon Zen.
+- Removidos (220 linhas do CSV, 217 chaves do JSON; data/cpus_amd.csv + data/cpus_amd.json regenerado com tools/gerar_json.py): A-Series 71, PRO A-Series 47, Phenom 27, FX-Series 29 linhas / 26 chaves (FX-6350, FX-8350 e FX-8370 existiam duas vezes no CSV — "com Wraith cooler" — mesmo TDP, uma so chave cada), E-Series 11, Sempron 2 e Athlon pre-Zen 33 (X4 940/950/970, 860K/870K/880K, X2 340/350/450, X4 530/730/830/835/840/845/870K/880K, 5150/5350/5370 APU, 631/638/641, 740/750/750K/760K, 620e, 425e, 460, 255e). Os 11 Athlon desktop adicionados na 13.13 sairam de novo (todos pre-Zen). As 67 chaves "6th/7th Gen" renomeadas no Corrigido da 13.13 sairam junto (todas Bristol Ridge, pre-Zen) — a renomeacao virou irrelevante.
+- Mantidos (563 chaves AMD): Ryzen 325, Ryzen PRO 168, Ryzen Threadripper 16 + PRO 21, Athlon Zen 21 (200GE, 220GE, 240GE, 300GE, 320GE, 3000G, 300U, Gold 20/3150C/3150G/3150GE/3150U/7220C/7220U, Silver 10/3050C/3050e/3050GE/3050U/7120C/7120U), Athlon PRO 9 (todos Zen) e AMD 3015Ce/3015e/3020e (Dali, Zen). Duvidas resolvidas por verificacao antes de decidir: Athlon 460 = Athlon II X3 460 (Rana, K10, 2011, 95 W, pre-Zen); Athlon 255e = Athlon II X2 255e (Regor, K10, 2011, 45 W, pre-Zen); Athlon Gold 20 e Silver 10 = Mendocino, Zen 2, outubro/2025, 15 W (mantidos). Total de chaves carregadas: 1304 (677 Intel + 563 AMD + 64 extras).
+- Fallback (confirmado no codigo): com a CPU fora da tabela, o HardwareScanner devolve TdpWatts nulo e fonte "não encontrada na tabela" (o diagnostico --hw-probe mostra "TDP: não encontrado na tabela interna"); na estimativa por software, o SoftwarePowerSource usa o TDP padrao de 65 W (EstimationConfig.DefaultCpuTdpW = 65) no caminho uso x TDP — e se a CPU tiver sensor de potencia, o TDP nem e usado (o sensor vale primeiro). Ou seja: numa maquina pre-Zen o programa continua medindo e estimando, so com o TDP padrao de 65 W no lugar do TDP real da CPU.
+- Testes: -34 casos na tabela de CPUs do testar-tudo.ps1 ($casosCpu: 73 -> 39 entradas) — sairam todos os checks de modelos removidos (os 24 pre-Zen entre os 28 corrigidos da 13.13, os 6 checks de nome real do Windows, as 8 amostras do Corrigido e os 2 Athlon adicionados na 13.13). Contagem esperada: 918 verificacoes (952 - 34); sem a tarefa de inicio com o Windows e sem banco real, 917; com um dos dois, 918; com os dois, 919. No notebook, a mesma faixa. Secao 4k do testar-tudo agora diz 13.14.
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); harness real contra o Core: 274/274 OK — os 39 casos restantes do $casosCpu resolvem (incluindo as correcoes Intel/ARX intactas: i5-1135G7 15 W, W-1290 80 W, E5450 80 W, E3-1245 v6 73 W, 265H 28 W, 288V 30 W, i3-12100F 58 W, i7 M 620 35 W), os 220 nomes removidos NAO resolvem mais (controle negativo em massa) e 15 extras mantidos resolvem (Ryzen 3500X 65 W, 7950X 170 W, Threadripper 2990WX 250 W e 7980X 350 W, Ryzen Z1 Extreme e Z2 Go 28 W, Athlon Zen e 3015e 6 W); 1304 chaves carregadas. Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas (nenhum .cs/.xaml tocado); o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Nao mudou: Intel intacto (677 chaves, correcoes ARK intactas), os 40 modelos de distribuidoras, o tour do monitor 13.11 com a trava _syncingTourMonitor, os parsers provisorios, a importacao de PDF, o monitor estimado.
+13.14 CORRIGIDO - SEM PERGUNTA SOBRE O MONITOR NO NOTEBOOK (06/12/2026); este zip substitui o PowerMonitor-13.14-SemPreZen.zip (ainda nao testado)
+- O problema (identificado pelo usuario no teste do notebook da 13.13 Corrigido, relatorio 20261206-223339, e confirmado no video do tour do zero): no modo Notebook o sistema perguntava sobre o monitor em 2 lugares — o passo "O monitor" do tour guiado (aparecia como "Passo 5 de 6" no notebook) e a pergunta ao cadastrar 1 tomada medindo o PC. Nao faz sentido: a tela embutida ja entra na estimativa do notebook (tela 9 W no painel do teste), e a pergunta e sobre monitor externo de desktop.
+- A correcao (src/PowerMonitor.Desktop/MainWindow.xaml.cs): o passo "O monitor" do tour tem o alvo nulo no modo Notebook e e pulado sozinho pelo mecanismo do GuidedTour.Refresh() (o mesmo que pula a linha de tomadas sem tomada); o texto do passo "Linha de tomadas" nao promete mais a pergunta no Notebook; MaybeAskEstimatedMonitorAsync() retorna sem perguntar no modo Notebook. O botao "Monitor estimado" da engrenagem continua abrindo a pergunta manualmente — e o caminho para quem usa monitor externo no notebook. No Desktop/Automatico-desktop nada muda.
+- Textos: o passo 1 da janela de boas-vindas (WelcomeWindow.xaml.cs, parametro notebookMode novo, passado pelo MainWindow) diz no Notebook "No notebook, a tela já entra na estimativa do PC — o programa não pergunta sobre o monitor." (vale o modo escolhido no passo 2, ou o detectado enquanto esta em Automatico); o tutorial ganhou a ressalva "(não aparece no modo Notebook: a tela já entra na estimativa)" na secao 2 e "(só no modo Desktop; no Notebook esse passo não aparece)" na secao 6, nas duas copias, e o rodape foi para 13.14.
+- Testes: o SmokeTest do tour virou consciente do modo (o total de passos sem tomada e 5 no Notebook e 6 no Desktop; com uma tomada, 6 e 7). No Desktop os 10 checks do passo do monitor continuam; no Notebook eles sao substituidos por 2 checks (o passo nao aparece, 5 passos sem tomadas; a sequencia e Agora, Hoje/Mes, Bandeira, Historico e Configuracoes). +2 checks que rodam nas duas maquinas: a nota do notebook nas boas-vindas e a prova de que MaybeAskEstimatedMonitorAsync nao pergunta no Notebook (com _notebookMode forcado, sem abrir dialogo). Contagem esperada: 920 verificacoes no Desktop (919 sem a tarefa de inicio com o Windows e sem banco real; 919 a 921) e 912 no Notebook (911 sem a tarefa e sem banco real; 911 a 913). O total agora difere por maquina porque os 10 checks do passo do monitor so existem no Desktop. Secao 4k do testar-tudo agora diz 13.14 Corrigido.
+- Teste do notebook da 13.13 Corrigido (relatorio 20261206-223339, 475 s, NOTEBOOK-TESTE, i7 M 620, Windows 10, 1366x768): 952 verificacoes, 951 OK, 1 falha — E1 Micro-6200T = 3,95 W (era 4 W): o teste esperava 3,95 W (o valor exato da AMD) e a tabela tinha 4 W. Falha ja eliminada pela 13.14 (a linha E-Series saiu inteira da tabela). O video do mesmo teste confirmou: na tomada, o painel marca 84 W (CPU 5 W, tela 9 W, carregando a bateria 22 W) — os 0,0 W de 04/12 eram a bateria, como suspeitado; boas-vindas e tour funcionam no notebook; calibracao "sem calibração ainda" (esperado: esse notebook nao tem sensor de potencia da CPU).
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas (nenhum .cs/.xaml tocado alem dos 3 arquivos acima); o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Nao mudou: tabelas de CPU da 13.14 intactas (677 Intel + 563 AMD + 64 extras = 1304 chaves), distribuidoras, importacao de PDF, resto do tour.
+COMO CONFIRMAR O CORRIGIDO DA 13.14
+- Feche o programa (bandeja > Sair), extraia o zip do Corrigido da 13.14 por cima da pasta do projeto, rode testar-tudo.cmd no PC e no notebook. Esperado: 920 verificacoes no Desktop (919 a 921) e 912 no Notebook (911 a 913). A olho, no notebook: rode o tour do zero (engrenagem > "Ver o tour de novo") e confira 5 passos sem o passo do monitor; cadastre uma tomada medindo o PC e confira que o programa NAO pergunta sobre o monitor; o botao "Monitor estimado" da engrenagem continua abrindo a pergunta manualmente.
+13.15 - BOTAO COMPRAR TOMADA (07/12/2026); este zip substitui o PowerMonitor-13.14-Corrigido.zip (validado no desktop 919/919 e no notebook 913/913)
+- O que e: a janela Tomadas inteligentes ganhou o botao "Comprar tomada". Clicando nele, abre a lista com 3 tomadas com medicao de energia (so o nome, sem preco — o preco varia) e clicando numa delas abre o link de afiliado da Shopee no navegador padrao: TP-Link Tapo P110, Tomada Inteligente Wi-Fi 16A Smart Life (Ekaza), Kit 3 SMART PLUG Wi-Fi Tuya 16A. Os links sao os do afiliado, usados como recebidos (s.shopee.com.br, com share_channel_code=1); a lista avisa que os links sao de afiliado.
+- Arquivos: src/PowerMonitor.Desktop/PlugsDialog.xaml (botao + painel escondido), PlugsDialog.xaml.cs (BuyPlugOptions com os 3 links, OpenUrl com UseShellExecute=true, OnBuy/OnBuyOption), MainWindow.SmokeTest.cs (+9 checks). Tutorial: rodape 13.15 e nota na secao 2 sobre o botao. README: nota da 13.15. Secao 4k do testar-tudo agora diz 13.15.
+- Testes: +9 checks no SmokeTest do painel, nas duas maquinas (o botao existe, a lista comeca escondida, o clique mostra as 3 opcoes, cada opcao tem o nome certo, cada clique abre o link de afiliado certo — a URL e capturada trocando o OpenUrl, sem abrir o navegador). Contagem esperada: 929 verificacoes no Desktop (928 sem a tarefa de inicio com o Windows e sem banco real; 928 a 930) e 921 no Notebook (920 sem a tarefa e sem banco real; 920 a 922).
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas; o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Nao mudou: tabelas de CPU (1304 chaves), distribuidoras, importacao de PDF, tour, resto do programa.
+13.15 CORRIGIDO - OPCOES DO COMPRAR TOMADA SEM PRECO (07/12/2026); este zip substitui o PowerMonitor-13.15-BotaoComprarTomada.zip
+- O que mudou: as 3 opcoes do botao "Comprar tomada" mostram so o nome (TP-Link Tapo P110, Tomada Inteligente Wi-Fi 16A Smart Life (Ekaza), Kit 3 SMART PLUG Wi-Fi Tuya 16A), sem o preco, porque o preco varia. Os links de afiliado nao mudaram.
+- Arquivos: src/PowerMonitor.Desktop/PlugsDialog.xaml.cs (BuyPlugOption sem o campo de preco, rotulo = nome), MainWindow.SmokeTest.cs (3 checks de rotulo atualizados para o nome so). Tutorial: rodape 13.15 Corrigido e nota da secao 2 sem o preco (nas duas copias). README: nota do Corrigido da 13.15. Secao 4k do testar-tudo agora diz 13.15 Corrigido.
+- Testes: os 9 checks continuam os mesmos (0 adicionados, 0 removidos). Contagem esperada: 929 verificacoes no Desktop (928 sem a tarefa de inicio com o Windows e sem banco real; 928 a 930) e 921 no Notebook (920 sem a tarefa e sem banco real; 920 a 922).
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas; o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Nao mudou: tabelas de CPU (1304 chaves), distribuidoras, importacao de PDF, tour, resto do programa.
+13.15 CORRIGIDO2 - DICA DO BOTAO COMPRAR TOMADA (07/12/2026); este zip substitui o PowerMonitor-13.15-Corrigido.zip
+- O que mudou: a dica ao lado do botao "Comprar tomada" na janela Tomadas inteligentes agora diz "Indicação de tomadas compatíveis com o sistema" (antes: "Tomadas com medição de energia, com link de afiliado."). O aviso de afiliado dentro do painel nao mudou; as 3 opcoes continuam so com o nome (sem preco) e os links de afiliado nao mudaram.
+- Arquivos: src/PowerMonitor.Desktop/PlugsDialog.xaml (so o texto da dica). Tutorial: rodape 13.15 Corrigido2. README: nota do Corrigido2 da 13.15. Secao 4k do testar-tudo agora diz 13.15 Corrigido2.
+- Testes: os 9 checks continuam os mesmos (0 adicionados, 0 removidos). Contagem esperada: 929 verificacoes no Desktop (928 sem a tarefa de inicio com o Windows e sem banco real; 928 a 930) e 921 no Notebook (920 sem a tarefa e sem banco real; 920 a 922).
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas; o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Nao mudou: tabelas de CPU (1304 chaves), distribuidoras, importacao de PDF, tour, resto do programa.
+13.15 CORRIGIDO3 - SELO DO WIDGET COM O TIPO DA MEDICAO (07/12/2026); este zip substitui o PowerMonitor-13.15-Corrigido2.zip
+- O que mudou: o selo do widget flutuante mostrava sempre "Medido" quando o PC estava numa tomada, mesmo com o monitor estimado (o total era hibrido: PC 109 W medido + monitor 20 W estimado, e o selo do painel dizia "Híbrido"). Agora o selo do widget usa o mesmo tipo e as mesmas cores do selo do Geral do painel: Medido (verde) quando tudo e medido, Híbrido (roxo) quando mistura medido e estimado, Estimado (laranja) quando tudo e estimado. O selo acompanha a mudanca (liga/desliga o monitor estimado, cadastra/remove tomada).
+- Arquivos: src/PowerMonitor.Desktop/WidgetWindow.xaml.cs (SetValues agora recebe o SourceMode e usa o mesmo texto e cores do painel), MainWindow.xaml.cs (UpdateWidget passa o selo do Geral: SourceViews.BadgeFor(GeneralId, _dayMode)), MainWindow.SmokeTest.cs (+4 checks). Tutorial: rodape 13.15 Corrigido3 e nota na secao do widget sobre o selo. README: nota do Corrigido3 da 13.15. Secao 4k do testar-tudo agora diz 13.15 Corrigido3.
+- Testes: +4 checks no SmokeTest do painel, nas duas maquinas (Hibrido com o PC medido e o monitor estimado, Medido sem o monitor estimado, Estimado sem tomadas, e o selo do widget igual ao selo do painel). Contagem esperada: 933 verificacoes no Desktop (932 sem a tarefa de inicio com o Windows e sem banco real; 932 a 934) e 925 no Notebook (924 sem a tarefa e sem banco real; 924 a 926).
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas; o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Nao mudou: tabelas de CPU (1304 chaves), distribuidoras, importacao de PDF, tour, botao Comprar tomada, resto do programa.
+13.16 - ATUALIZADOR AUTOMATICO (07/12/2026); este zip substitui o PowerMonitor-13.15-Corrigido3.zip
+- O que mudou: o programa agora verifica sozinho se ha versao nova no GitHub Releases (no maximo 1 vez por dia, em segundo plano, sem travar a abertura) e tem o botao "Verificar atualizações" em Configurações. Se houver versao mais nova, ele pergunta se baixa e instala: baixa o PowerMonitor-Setup.exe para a pasta temporaria (com o progresso em %), roda o instalador elevado e fecha o programa para o Inno Setup trocar os arquivos por cima, mantendo o historico. Sem internet, sem repositorio ou sem o Setup.exe na release, a verificacao automatica falha em silencio e a manual avisa com uma mensagem curta.
+- ATENCAO - REPOSITORIO AINDA NAO EXISTE: o projeto ainda nao esta no GitHub. GitHubOwner ja e "ItsNotNILO"; antes de publicar, criar o repositorio PowerMonitor e conferir GitHubRepo no topo de src/PowerMonitor.Desktop/UpdateChecker.cs. As releases devem ter a tag no formato v13.16.0 (ou 13.16.0) e o arquivo PowerMonitor-Setup.exe anexado. Sem isso, o verificador falha silenciosamente e o programa segue normal.
+- Versao numerica: UpdateChecker.CurrentVersion = 13.16.0 (comparavel por numero) e DisplayVersion = "13.16" (o que aparece na tela). A ultima data de verificacao fica guardada no banco (chave last_update_check, em AppSettings).
+- Arquivos: src/PowerMonitor.Desktop/UpdateChecker.cs (novo: constantes do repositorio, versao atual, leitura de tag e do JSON da release, CheckAsync, DownloadSetupAsync, LaunchInstaller), MainWindow.xaml.cs (verificacao diaria em StartAsync, OnCheckUpdateClick, OfferUpdate, DownloadAndInstallUpdateAsync), MainWindow.xaml (botao "Verificar atualizações" e UpdateStatusText em Configurações), MainWindow.SmokeTest.cs (+10 checks, com HTTP de mentira), src/PowerMonitor.Core/Settings/AppSettings.cs (LastUpdateCheck), src/PowerMonitor.Data/SqlitePowerRepository.cs (chave last_update_check). Tutorial: rodape 13.16 e nota na secao 6 sobre as atualizacoes. README: nota da 13.16. Secao 4k do testar-tudo agora diz 13.16.
+- Testes: +10 checks no SmokeTest do painel, nas duas maquinas (versao mais nova, igual e mais antiga; tags v13.16.0 e 13.16; tag invalida; JSON da release com e sem o Setup.exe; falha sem internet; download com HTTP de mentira). Contagem esperada: 943 verificacoes no Desktop (942 sem a tarefa de inicio com o Windows e sem banco real; 942 a 944) e 935 no Notebook (934 sem a tarefa e sem banco real; 934 a 936).
+- Validacao local: Core/Data compilam com 0 avisos e 0 erros (.NET 8 SDK); Desktop/Cli sao net10.0-windows e nao compilam neste Linux: auditoria estatica apenas; o teste de verdade e o testar-tudo no Windows, ainda pendente.
+- Nao mudou: tabelas de CPU (1304 chaves), distribuidoras, importacao de PDF, tour, botao Comprar tomada, selo do widget, resto do programa.
+COMO CONFIRMAR A 13.16
+- Feche o programa (bandeja > Sair), extraia o zip da 13.16 por cima da pasta do projeto, rode testar-tudo.cmd no PC e no notebook. Esperado: 943 verificacoes no Desktop (942 a 944) e 935 no Notebook (934 a 936). A olho: em Configurações, o botão "Verificar atualizações" existe; com o repositório ainda sem criar, clicar nele mostra que não foi possível verificar (sem travar nada). Depois de criar o repositório, publicar uma release v13.16.0 com o Setup.exe e conferir que o programa avisa que já está na versão mais recente.
+COMO CONFIRMAR A 13.15 CORRIGIDO3
+- Feche o programa (bandeja > Sair), extraia o zip da 13.15 Corrigido3 por cima da pasta do projeto, rode testar-tudo.cmd no PC e no notebook. Esperado: 933 verificacoes no Desktop (932 a 934) e 925 no Notebook (924 a 926). A olho: com o PC medido e o monitor estimado, o widget mostra "Híbrido" roxo igual ao selo do painel; sem o monitor estimado, mostra "Medido" verde; sem tomadas, "Estimado" laranja.
+COMO CONFIRMAR A 13.15 CORRIGIDO2
+- Feche o programa (bandeja > Sair), extraia o zip da 13.15 Corrigido2 por cima da pasta do projeto, rode testar-tudo.cmd no PC e no notebook. Esperado: 929 verificacoes no Desktop (928 a 930) e 921 no Notebook (920 a 922). A olho: abra a janela Tomadas inteligentes e confira que a dica ao lado de "Comprar tomada" diz "Indicação de tomadas compatíveis com o sistema".
+COMO CONFIRMAR A 13.15 CORRIGIDO
+- Feche o programa (bandeja > Sair), extraia o zip da 13.15 Corrigido por cima da pasta do projeto, rode testar-tudo.cmd no PC e no notebook. Esperado: 929 verificacoes no Desktop (928 a 930) e 921 no Notebook (920 a 922). A olho: abra a janela Tomadas inteligentes e clique em "Comprar tomada" — confira as 3 tomadas so com o nome (sem preco); clique numa e confira que abre a pagina dela na Shopee.
+COMO CONFIRMAR A 13.14
+- Feche o programa (bandeja > Sair), extraia o zip da 13.14 por cima da pasta do projeto, rode testar-tudo.cmd no PC e no notebook. Esperado: 918 verificacoes (917 sem a tarefa de inicio com o Windows e sem banco real; +1 com a tarefa, +1 com banco real — 917 a 919). A olho: no diagnostico, um Ryzen 7 8695G mostra TDP 65 W e um Athlon 200GE mostra 35 W; um A10-7700K (se houver maquina antiga) mostra "TDP: não encontrado na tabela interna" e a estimativa usa o padrao de 65 W.
+- Feche o programa (bandeja > Sair), extraia o zip do Corrigido2 por cima da pasta do projeto, rode testar-tudo.cmd no PC e no notebook. Esperado: 904 verificacoes (903 sem a tarefa de inicio com o Windows e sem banco real; +1 com a tarefa, +1 com banco real — 903 a 905). A olho: no diagnostico, um Xeon W-1290 mostra TDP 80 W (antes 125 W) e um E5450 mostra 80 W (antes 120 W).
+COMO CONFIRMAR O CORRIGIDO DA 13.12
+- Feche o programa (bandeja > Sair), extraia o zip do Corrigido por cima da pasta do projeto, rode testar-tudo.cmd no PC e no notebook. Esperado: 901 verificacoes (900 sem a tarefa de inicio com o Windows e sem banco real; +1 com a tarefa, +1 com banco real — 900 a 902). A olho: importar uma conta Sulgipe/Cocel com a linha do medidor trazendo "CONSUMO" e conferir a tarifa certa na revisao (0,67933 / 0,58853, nao 175); abrir a janela da tomada em Home Assistant e conferir que o token fica escondido (campo de senha) e o exemplo do endereco e https://.
+COMO CONFIRMAR AS DISTRIBUIDORAS RESTANTES
+- Feche o programa (bandeja > Sair), extraia o zip da 13.12 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 895 verificacoes (894 sem a tarefa de inicio com o Windows); no notebook,
+  895 ou 894. A olho: importar uma conta de cada Energisa nova e conferir a tela de revisao (tarifa unica
+  combinada, ICMS lido da conta — RO 19,5%, TO 20%, Sul-Sudeste 12% em SP); na Ambar, a tarifa da revisao
+  e a base sem a bandeira (0,8431 no exemplo); no seletor, as 40 distribuidoras aparecem em ordem e
+  "Outra distribuidora" continua por ultimo.
+PASSO DO MONITOR NO TOUR GUIADO (13.11, 06/12/2026) - o tour agora pergunta sobre o monitor
+- Motivo: a pergunta do monitor estimado (janela de 3 opcoes, 13.8) so aparecia com exatamente
+  1 tomada medindo o PC, e o passo da linha de tomadas do tour e pulado sem tomadas. Quem mede
+  o PC por estimativa (sem tomada nenhuma) nunca via a pergunta no primeiro uso.
+- O tour ganha o passo "O monitor" (depois da linha de tomadas, antes das Configuracoes), com as
+  3 opcoes para selecionar dentro do proprio cartao do tour: "Está na tomada (medido)" / "Não está
+  — informar o consumo (estimado)" / "Não medir o monitor", com o campo de watts (1 a 150 W,
+  sugestao ~20 W) e o aviso de onde ver o consumo (etiqueta, manual ou site do fabricante; valor
+  típico, nunca o máximo) — os mesmos textos e a mesma validacao da janela Monitor (13.8).
+  O passo destaca o cartao Agora, onde a linha "Monitor (estimado)" aparece.
+- O passo aparece sempre, mesmo sem nenhuma tomada (6 passos sem tomadas, 7 com uma tomada) e
+  mesmo com a escolha ja feita: reabrir o tour mostra a opcao marcada e permite trocar (o botao
+  "Monitor estimado" da engrenagem e a janela Monitor continuam iguais). A escolha salva na hora
+  (MonitorChoice + EstimatedMonitorWatts em AppSettings, como a janela) e o painel reflete na
+  hora (linha "Monitor (estimado)", selo Híbrido). Avancar no passo sem escolher nada e recusado
+  (mostra o erro no cartao); Pular ou Esc saem do tour sem apagar uma escolha ja salva.
+- O passo da linha de tomadas nao mudou (so aparece com tomada). A janela de boas-vindas e o
+  tutorial em texto nao mudaram nesta versao.
+- Testes: 10 verificacoes novas no SmokeTest do tour (passa de 15 para 25: passo do monitor sem
+  tomadas e com tomada, 3 opcoes, aviso, Avancar sem escolher recusado, estimado com 19,7 W salvo,
+  200 W recusado, "na tomada" e "nao medir" salvos, persistencia no banco e opcao marcada ao
+  reabrir). Contagem esperada: 691 verificacoes (681 + 10); no notebook, 691 ou 690.
+- Corrigido (mesmo dia, apos o primeiro testar-tudo 690 com 3 falhas): o teste do cartao em
+  1366x768 marcava "estimado" no passo do monitor para medir o cartao com o campo de watts aberto,
+  mas sem a trava _syncingTourMonitor — o Checked do radio salvava "estimado 20 W" de verdade e
+  contaminava os checks seguintes do painel (Geral 193,4 W em vez de 173,4 W, aba Estimado
+  aparecendo). Corrigido com a mesma trava do helper TourNext(). Zip regenerado como
+  PowerMonitor-13.11-TourMonitor-Corrigido.zip; contagem esperada inalterada (691).
+COMO CONFIRMAR O PASSO DO MONITOR NO TOUR
+- Feche o programa (bandeja > Sair), extraia o zip da 13.11 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 691 verificacoes (690 sem a tarefa de inicio com o Windows); no notebook,
+  691 ou 690. A olho: engrenagem > "Ver o tour de novo" (o tour so aparece sozinho na primeira abertura) —
+  sem tomadas, o tour tem 6 passos e o passo do monitor aparece; escolha "estimado" com 19,7 W e veja a
+  linha "Monitor (estimado)" no painel e o selo Híbrido; Avancar sem escolher nada mostra o erro no cartao.
+COMO CONFIRMAR O LOTE 1 DE DISTRIBUIDORAS
+- Feche o programa (bandeja > Sair), extraia o zip da 13.9 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 645 verificacoes (644 sem a tarefa de inicio com o Windows); no notebook,
+  645 ou 644. A olho: importar uma conta de cada distribuidora nova e conferir a tela de revisao; na
+  Celesc em ciclo misto, a bandeira vem em branco com a nota pedindo para confirmar. Ler a secao nova do
+  tutorial, ver o passo da linha de tomadas do tour e a linha do passo 1 das boas-vindas. No instalador:
+  o Setup.exe novo nao cria mais o atalho do tutorial no Menu Iniciar (o guia continua em
+  C:\PowerMonitor).
+
+MONITOR ESTIMADO (13.8, 06/12/2026) - com uma so tomada medindo o PC, o monitor fora da tomada entra na conta como estimado
+- Motivo: com uma so tomada medindo o PC, o monitor (fora da tomada) ficava fora da conta. Agora o programa
+  pergunta, uma so vez, o que fazer com o monitor — e a escolha fica guardada para nao perguntar de novo.
+- Pergunta: ao salvar as tomadas (janela Tomadas ou passo de tomadas das boas-vindas), quando ha exatamente
+  1 tomada "Mede o PC" e nenhum "Outro aparelho": uma so tela com 3 opcoes — "Esta na tomada (medido)"
+  (nada muda, o monitor ja entra na medida), "Nao esta — informar o consumo (estimado)" (campo de watts,
+  faixa 1 a 150 W, com sugestao de ~20 W, tipico de um monitor de 27") e "Nao medir o monitor". Cancelar
+  deixa sem escolher (pergunta na proxima vez). O botao "Monitor estimado" no painel da engrenagem reabre
+  a tela para editar a escolha depois.
+- Aviso na tela: onde ver o consumo (etiqueta atras do monitor, manual ou pagina de especificacoes do
+  fabricante) e que a etiqueta costuma trazer so o maximo — cadastrar sempre o valor tipico, em operacao.
+  Ex.: no Dell SE2726HG a etiqueta diz 40 W, mas o tipico e 19,7 W.
+- Calculo: watts fixos somados enquanto houver leitura do PC (ligado), zero desligado; serie propria
+  "Monitor (estimado)" (Origin Estimated, PlugId nulo), sem contar em dobro com nada. Na bateria, o
+  monitor nao conta (o PC nao puxa da tomada; segue a regra de excluir o consumo da bateria). Se o PC
+  estiver desligado mas a tomada responder watts em standby, o monitor ainda contaria — canto conhecido,
+  aceito nesta versao.
+- Painel: linha "Monitor (estimado) X W" no "Agora" e no total Geral; o selo vira "Hibrido" quando parte
+  do total e estimada; a aba Estimado aparece com o PC medido e mostra so o monitor; a barra dividida
+  ganha o rotulo "Monitor (estimado)" (ou "PC + monitor estimados" quando os dois sao estimados).
+- Testes: 24 verificacoes novas no autoteste do CLI (--selftest-monitor: sugestao por tamanho, faixa,
+  pergunta, persistencia, visoes, motor com o PC medido e estimado, sem monitor e na bateria) + 11 no
+  SmokeTest do painel (janela de 3 opcoes, aviso, sugestao, Geral hibrido, aba Estimado e botao na
+  engrenagem). Contagem esperada: 607 verificacoes (571 + 36); no notebook, 607 ou 606.
+COMO CONFIRMAR O MONITOR ESTIMADO
+- Feche o programa (bandeja > Sair), extraia o zip da 13.8 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 607 verificacoes (606 sem a tarefa de inicio com o Windows); no notebook,
+  607 ou 606. A olho: com 1 tomada medindo o PC, salvar as tomadas mostra a janela de 3 opcoes com o aviso;
+  escolher "informar o consumo" com 19,7 W mostra "Monitor (estimado) 19,7 W" no Agora, o Geral soma
+  tomadas + 19,7 e o selo vira "Hibrido".
+
+LEMBRETE DA CONTA VOLTA A CADA FIM DE CICLO (13.7, 06/12/2026) - depois do fim do ciclo, o sistema pede a conta de novo
+- Motivo: o aviso de fim de ciclo so olhava a proxima leitura guardada — dispensou uma vez, nunca mais
+  voltava enquanto ninguem importasse (as datas guardadas nao mudam sozinhas). Agora o aviso e do fim do
+  ultimo ciclo fechado: a proxima leitura guardada avanca de 30 em 30 dias ate ficar no futuro, e o fim
+  mais recente que ja passou e o ciclo do aviso. Dispensar vale so para aquele ciclo; quando o seguinte
+  fechar, o aviso volta pedindo a conta de novo. Ex.: conta de outubro (proxima 17/11), dispensado em
+  dezembro, o aviso volta quando fechar 17/12.
+- Novo BillReminder.LastEndedCycleEnd(config, hoje) em Core/Billing: o fim do ultimo ciclo fechado, ou nulo
+  quando nenhum fechou. ShouldShow usa ele (e a dispensa compara com ele); o texto do aviso mostra essa
+  data ("O ciclo fechou em 17/12/2026...") e o botao dispensar registra ela — nao mais a proxima leitura
+  guardada. Dispensas antigas continuam valendo (a data registrada era a proxima leitura da epoca, que e
+  o fim do ciclo que tinha fechado entao).
+- NAO muda: importar a conta nova continua escondendo o aviso (as datas avancam e nenhum ciclo fica vencido);
+  sem data de proxima leitura, nao ha aviso; o aviso continua discreto, nunca bloqueia.
+- Testes: 3 verificacoes novas no autoteste do CLI (aviso volta no ciclo seguinte sem importar, dispensa
+  vale ate o proximo fechar, a data do aviso e o fim do ultimo ciclo fechado) + o SmokeTest do painel
+  agora confere que o texto do aviso traz o fim do ultimo ciclo fechado (proxima ha 35 dias mostra o
+  fechamento de ha 5 dias). Contagem esperada: 571 verificacoes (503 + 56 + 12); no notebook, 571 ou 570.
+COMO CONFIRMAR O LEMBRETE DA CONTA
+- Feche o programa (bandeja > Sair), extraia o zip da 13.7 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 571 verificacoes (570 sem a tarefa de inicio com o Windows); no notebook,
+  571 ou 570. A olho: com a conta de outubro importada, o painel mostra "O ciclo fechou em 17/11/2026...
+  Importe a conta nova"; dispense e o aviso some; ele so volta quando fechar o ciclo seguinte (17/12).
+
+CICLO AVANCADO NAS TELAS DE CONFIGURACAO (13.6, 06/12/2026) - a proxima leitura vencida vira a atual e a proxima e estimada
+- Motivo: a conta de outubro importada em dezembro deixava o passo 4 das boas-vindas mostrando "proxima leitura
+  17/11/2026" ja vencida, embora o ciclo do painel ja avancasse sozinho. Agora as datas mostradas nas telas de
+  configuracao sao as do ciclo em dia: se a proxima leitura ja passou, ela vira a leitura atual e a proxima e
+  estimada com 30 dias (o mesmo intervalo que o painel usa, para as duas telas concordarem). Ex.: 20/10 e 17/11
+  abertos em 06/12 viram 17/11 (atual) e 17/12 (estimada). Varios ciclos perdidos avancam de 30 em 30 dias.
+- Novo BillingCycle.RollForward(ultima, proxima, hoje) em Core/Billing (mesma regra do Current, sem o periodo):
+  sem par valido, com a proxima no futuro ou no proprio dia da leitura, devolve as mesmas datas.
+- Onde aplica: passo 4 das boas-vindas (preenchimento inicial e apos importar a conta no passo 3 — com aviso
+  abaixo do campo de que a data e uma estimativa e para importar a conta nova quando chegar) e os campos de
+  datas do painel da engrenagem (ApplySettingsToUi). Ao salvar, o ciclo antigo entra no historico
+  (CycleBook.Remember, ja usado no salvamento das configuracoes e agora tambem ao fechar as boas-vindas).
+- NAO muda: a tela de conferencia da importacao (mostra as datas da conta, que sao fato), o lembrete de fim
+  de ciclo do painel (ele e que pede a conta nova quando o ciclo fecha), nem o calculo do ciclo do painel
+  (BillingCycle.Current ja avancava).
+- Testes: 4 verificacoes novas no autoteste do CLI (caso da tela de boas-vindas, varios ciclos perdidos,
+  proxima no futuro/dia da leitura, sem datas/par invalido) + 1 no SmokeTest do painel (passo 4 mostra o
+  ciclo avancado, com datas relativas a hoje para o teste nunca ficar velho). Contagem esperada: 568
+  verificacoes (503 + 53 + 12); no notebook, 568 ou 567.
+COMO CONFIRMAR O CICLO AVANCADO
+- Feche o programa (bandeja > Sair), extraia o zip da 13.6 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 568 verificacoes (567 sem a tarefa de inicio com o Windows); no notebook,
+  568 ou 567. A olho: reabra as boas-vindas ("Primeiros passos" na engrenagem) — o passo 4 deve mostrar
+  17/11/2026 como leitura atual e 17/12/2026 como proxima (estimada, com o aviso); as configuracoes
+  (engrenagem) devem mostrar as mesmas datas; o painel continua com o ciclo 18/11 a 17/12.
+
+IMPORTACAO DAS CONTAS CEMIG, LIGHT E ENEL (13.5, 06/12/2026) - mais tres distribuidoras no importador de PDF
+- Alem da EDP, o importador agora le contas da Cemig (MG), Light (RJ) e Enel (SP, RJ e CE). Deteccao por
+  CNPJ no cabecalho (mais robusto que o nome) + sinais de nome; sem identificacao, pergunta ao usuario
+  (o seletor agora lista as 4). Layouts levantados na web a partir das paginas oficiais "entenda sua conta"
+  e dos PDFs-modelo oficiais (dados ficticios); notas em Layouts-Cemig-Light-Enel.md (em your_files).
+  Nenhum dado pessoal de conta real foi usado: os testes usam texto FICTICIO no formato de cada uma.
+- Cemig (CemigBillParser): o residencial NAO separa TE/TUSD — uma linha so, "Energia Elétrica", e a
+  tarifa sem tributos e a coluna "Tarifa Unit." (8 casas). TUSD/TE ficam nulos e a tarifa e o valor unico.
+  Na Tarifa Social a energia vem em faixas ("Energia até 30kWh", "Energia de 31 a 100kWh", ...) e a tarifa
+  e a media ponderada por kWh das faixas. Leituras dd/mm SEM ano: o ano e inferido pelo mes de referencia
+  (mes da leitura maior que o de referencia = ano anterior; a anterior e a atual menos os dias do ciclo;
+  a proxima com mes menor que o da atual e do ano seguinte). PIS/COFINS em % so no bloco "Reservado ao
+  Fisco" (na tabela sao valores em R$); ICMS da coluna Aliq. ICMS (18% em MG), com o Fisco como reserva.
+  Bandeira: texto em "Informações Gerais" ("DEZ/23 Band. Verde - JAN/24 Band. Verde") — vale o ultimo mes
+  citado; ciclo misto gera a mesma nota da EDP, com os kWh da linha de adicional quando ela existe.
+- Light (LightBillParser): tarifa sem tributos na coluna "Tarifa uni." de cada linha; TE e TUSD em linhas
+  proprias; PIS/COFINS em % no bloco "Tributos"; datas dd/mm/aaaa no bloco "DATAS DE LEITURAS".
+  PROVISORIO: os rotulos literais das linhas de TE/TUSD e a apresentacao da bandeira nao foram confirmados
+  em texto (o modelo oficial e um gabarito em branco). O parser casa por "TUSD" e por "TE" como palavra
+  isolada e procura "BANDEIRA ... COR" nas mensagens; se a bandeira nao for achada, fica sem preencher
+  (nada inventado) e a tela de conferencia pede para preencher. Se so uma das duas linhas for achada, a
+  tarifa tambem fica sem preencher (nao se soma parcial). Validar com uma conta real da Light quando aparecer.
+- Enel (EnelBillParser, um modelo para SP/RJ/CE): o nome legal no cabecalho varia — Eletropaulo (SP),
+  Ampla (RJ), Companhia Energética do Ceará (CE); a marca Enel aparece no resto do documento. Deteccao
+  pelos 3 CNPJs (61.695.227/0001-93, 33.050.071/0001-58, 07.047.251/0001-70) ou pelos nomes. SP: linhas
+  "0605 USO SIST. DISTR (TUSD)" e "0601 ENERGIA (TE)" e as tarifas sem impostos na linha de rodape
+  "Tarifas aplicadas (sem impostos) X (TUSD) Y (TE)" (a tarifa da tabela e COM ICMS e nao serve). CE:
+  rotulos "Energia Ativa Fornecida TE/TUSD" e a tarifa sem tributos e a coluna "Tarifa unit" (ultimo numero
+  da linha). PIS/COFINS com % na descricao da linha ("0699 PIS/PASEP (0,41%)") ou na tabela de tributos.
+  Bandeira SP: "BANDEIRA(S) TARIFARIA(S) APLICADA(S) NO MES: COR" em MENSAGENS IMPORTANTES. Bandeira CE:
+  "PERIODOS: BAND. TARIF.: VERDE : 24/04 - 30/04 AMARELA : 01/05 - 22/05" — vigente = ultimo periodo
+  (ultimo dia do ciclo), com nota de ciclo misto e kWh do adicional. ICMS lido da conta (18% SP, 20% CE).
+  Enel GO nao existe mais (virou Equatorial em 2022): conta de Goias nao e Enel e nao entra neste modelo.
+- DECISAO: a mensagem de erro da tarifa na tela de conferencia perdeu o "(TUSD + TE)" — na Cemig a tarifa
+  e uma so. A mensagem de "outra distribuidora" agora lista as 4 suportadas.
+- Testes: 29 verificacoes novas no autoteste do CLI (--selftest-billimport: deteccao por CNPJ de cada
+  distribuidora + Eletropaulo por nome; parser Cemig linha unica e Tarifa Social ponderada, datas sem ano
+  e bandeira do ultimo mes; parser Light com Tarifa uni., tributos e bandeira ausente; parser Enel SP com
+  rodape de tarifas e bandeira na mensagem; parser Enel CE com rotulos alternativos, Tarifa unit, bandeira
+  mista por periodos e ICMS 20%) + 4 no SmokeTest do painel (registro com 4 distribuidoras, seletor com
+  Cemig/Light/Enel, tela de conferencia com a tarifa unica da Cemig). Contagem esperada: 563 verificacoes
+  (498 + 53 + 12); no notebook, 563 ou 562.
+- LACUNAS CONHECIDAS (validar com conta real quando aparecer): rotulos literais de TE/TUSD e da bandeira
+  da Light; PIS/COFINS em % da Cemig no bloco do Fisco (o formato do bloco nao foi confirmado em texto);
+  datas de leitura da Light (dd/mm/aaaa, a confirmar); modelo Enel RJ (mesmo esqueleto, PDF-modelo oficial
+  nao localizado); formato da linha de adicional da Cemig quando a bandeira nao e verde.
+COMO CONFIRMAR A IMPORTACAO DA CONTA EM PDF
+- Feche o programa (bandeja > Sair), extraia o zip da 13.5 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 563 verificacoes (562 sem a tarefa de inicio com o Windows); no notebook,
+  563 ou 562. O testar-tudo da 13.5 ainda NAO passou: este ambiente e Linux e nao tem dotnet.
+  (A 13.3 passou com 497/497 no desktop; a 13.4 nao teve rodada propria — vai rodar direto na 13.5,
+  que ja inclui as correcoes do Corrigido3.)
+- Depois importe o PDF real da EDP (Impostos > Importar da conta (PDF)) e confira na tela de conferencia:
+  (1) "Conta identificada: EDP São Paulo"; (2) tarifa 1,0200 (TUSD 0,5921 + TE 0,4279); (3) ICMS 18%,
+  PIS+COFINS 5,95%; (4) bandeira Verde com a nota da parte Amarela (85,5 kWh); (5) consumo 228 kWh;
+  (6) leitura atual 20/10/2026 e proxima 17/11/2026; (7) ao confirmar, a tarifa passa a ser 1,0200
+  (antes estava 1,75) e o valor usado nos calculos passa a incluir os tributos da conta.
+- Quando tiver uma conta da Cemig, da Light ou da Enel, importe o PDF dela e confira na tela de
+  conferencia: (1) "Conta identificada: Cemig/Light/Enel"; (2) na Cemig, tarifa unica (sem TUSD/TE) e
+  datas com o ano certo; (3) na Light, tarifa, ICMS e PIS/COFINS — e avise se a bandeira nao for
+  reconhecida (rotulos provisorios); (4) na Enel, tarifa, ICMS e bandeira. Se algum campo vier vazio ou
+  errado, anote o rotulo que aparece na conta e mande — e o que falta para validar o modelo.
+- Para ver o lembrete: com o ciclo fechado (proxima leitura no passado) e sem importar nem dispensar, o painel
+  mostra o aviso pedindo a conta nova; importar ou dispensar faz ele sumir ate o proximo ciclo.
+
+COMO CONFIRMAR O TOUR GUIADO
+- CORRECAO 05/12/2026: o primeiro testar-tudo da 13.3 falhou no painel (338 verificacoes, 3 falhas) por
+  InvalidOperationException em TransformToAncestor: o TourOverlay e irmao do conteudo (Canvas por cima
+  do ScrollViewer), nao ancestral dele — a medida do destaque tem que usar a janela como referencia.
+  Corrigido em MainWindow.xaml.cs (ShowTourStep, com try/catch que pula o passo sem medida em vez de
+  travar o painel) e no auxiliar TourBox do SmokeTest (mesma troca). As outras 2 falhas eram cascata:
+  a excecao abortou o autoteste do painel com 34 verificacoes, e as tomadas de mentira nunca foram
+  cadastradas. Zip da 13.3 regenerado com outro nome (TourGuiado-Corrigido); contagem inalterada (497).
+- Feche o programa (bandeja > Sair), extraia o zip da 13.5 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 563 verificacoes (562 sem a tarefa de inicio com o Windows); no notebook,
+  563 ou 562. O testar-tudo da 13.3 passou com 497/497 no desktop; o da 13.5 ainda NAO passou: este ambiente
+  e Linux e nao tem dotnet; a compilacao e os testes sao o primeiro item do checklist.
+  (A 13.2 passou com 483/483 no desktop.)
+- Depois abra o programa com o banco novo (ou apague as chaves welcome_seen e tour_seen e a tarifa do banco
+  de teste) e confira a olho: (1) a janela de boas-vindas abre, e ao fechar o tour comeca sobre o painel,
+  com o Agora destacado e o cartao embaixo dele; (2) Avancar anda pelos 6 passos (Agora, Hoje/Mes, bandeiras,
+  Historico, linha de tomadas — so se houver tomada —, engrenagem) e Voltar volta; (3) Pular e Esc fecham o
+  tour e ele nao volta ao reabrir; (4) o botao "Ver o tour de novo" na engrenagem reabre o tour do comeco;
+  (5) com o banco real (tarifa e ciclo ja salvos) nem a janela nem o tour aparecem; (6) os dois temas e a
+  janela 1366x768 (o cartao nunca sai da janela).
+
+COMO CONFIRMAR A JANELA DE BOAS-VINDAS
+- CORRECAO 04/12/2026: o primeiro testar-tudo da 13.2 falhou na compilacao (6 verificacoes, 2 falhas) por
+  erro de sintaxe em WelcomeWindow.xaml.cs: os parametros se chamavam "from" e as expressoes "from with
+  { ... }" foram lidas pelo compilador como consulta LINQ ("in" esperado). Renomeado para "current" nos
+  metodos TryBuildStep3/TryBuildStep4 e no construtor; nenhum outro arquivo usava esse nome. Zip da 13.2
+  regenerado com a correcao; contagem esperada inalterada (483).
+- CORRECAO 2, 04/12/2026: o segundo testar-tudo falhou de novo na compilacao (CS0165, variavel b3 sem
+  atribuicao em TryNext): o "out var b3" era declarado dentro de "if (_step == 3 && !TryBuildStep3(...))"
+  e lido num "if (_step == 3)" separado — o compilador nao correlaciona as duas condicoes. Reestruturado:
+  a validacao do passo 3 agora acontece dentro do "if (_step == 3)", com o uso de b3 no mesmo bloco.
+  Zip da 13.2 regenerado de novo com a correcao; contagem esperada inalterada (483).
+- GUIA NO INSTALADOR (05/12/2026): o Tutorial-Primeiro-Uso.md agora vai junto no instalador — copia na raiz
+  do projeto (sem os marcadores [PRINT:] do original, que ficam so no arquivo de trabalho), entrada [Files]
+  e atalho "PowerMonitor - Tutorial de primeiro uso" no menu Iniciar em installer/PowerMonitor.iss, e
+  conferencia de existencia em gerar-instalador.ps1 (falha claro se o arquivo sumir). O guia abre no
+  aplicativo padrao de .md do PC. Falta rodar o gerar-instalador.cmd no Windows para confirmar o
+  PowerMonitor-Setup.exe com o guia dentro (aqui nao ha Inno Setup); contagem de verificacoes inalterada.
+- Feche o programa (bandeja > Sair), extraia o zip da 13.2 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 483 verificacoes; no notebook, 483 ou 482. O testar-tudo da 13.2 ainda NAO
+  passou: este ambiente e Linux e nao tem dotnet; a compilacao e os testes sao o primeiro item do checklist.
+  (A 13.1 passou com 468/468 no desktop; o teste do notebook ficou para depois por decisao do usuario.)
+- Depois abra o programa com o banco novo (ou apague a chave welcome_seen e a tarifa do banco de teste) e
+  confira a olho: (1) a janela abre sozinha na primeira abertura, com os 4 passos; (2) Avancar/Voltar andam
+  entre os passos e "Pular" fecha sem mostrar de novo; (3) concluir com tomada escolhida abre a janela
+  Tomadas; (4) fechar no X nao mostra a janela de novo ao reabrir; (5) o botao "Primeiros passos" na
+  engrenagem reabre a janela com os campos preenchidos; (6) com o banco real (tarifa e ciclo ja salvos) a
+  janela nao aparece; (7) os dois temas e a janela 1366x768 (a janela tem rolagem e nao corta nada).
+
+COMO CONFIRMAR A ETAPA C")
+- Tabelas Intel aplicadas nesta entrega (04/12/2026, ver "TABELAS INTEL APLICADAS (13.0)" abaixo): 677 modelos (+71, com a 1a geracao), +63 aliases na grafia do Windows em cpus_extras.json; o CSV enviado pelo usuario NAO foi aplicado como estava (voltava o Ultra 7 265H para 45 W e o Ultra 9 288V para 17 W).
+
+TESTES DA 12.1 (04/12/2026, relatorios recebidos) - fecha a 12.1
+- PC (Ryzen 5 3500 / RTX 5060, Windows 11, 1920x1080): 406 de 406 OK, 0 falhas, 175 s.
+- Notebook de teste (Intel Core i7 M 620, Windows 10, 1366x768): 406 de 406 OK, 0 falhas, 284 s. Antes eram 402/406
+  com 3 falhas de altura; agora as verificacoes de altura aceitam a rolagem em tela baixa (janela de 728 px).
+- Com isso, a 12.1 esta validada nos dois computadores; o que faltava era so o diagnostico do notebook (abaixo).
+
+DIAGNOSTICO DO NOTEBOOK (NOTEBOOK-TESTE, 04/12/2026 16:16:40) - recebido, pendencia da Etapa A resolvida
+- Chassi Notebook (sugestao: modo Notebook); CPU 39,2 W estimada (sem sensor de potencia, por uso x TDP); GPU integrada
+  e dedicada: nao encontradas; na bateria, 81%, descarregando a 45,5 W; brilho 100%; ventoinhas/tensoes liberadas;
+  sonda CPU ok, GPU ok, placa-mae ok.
+
+VALIDACAO COM O NOTEBOOK REAL (o que o diagnostico ensinou a Etapa B)
+- Descarga real 45,5 W - CPU estimada 39,2 W = so 6,3 W restantes para tela (brilho 100%) + resto. A conta nao fecha:
+  tela de 15,6" a 100% (9 W) + resto tipico (~20 W) dariam 68,2 W de consumo interno, 22,7 W acima da descarga medida.
+- Conclusao: a CPU estimada esta superestimada nesse instante (o i7 M 620 nao esta na tabela de TDP e cai no padrao de
+  65 W; ver o achado do notebook na secao de testes), ou tela + resto somam pouco nesse notebook. Nao se soma a tela
+  cheia por cima sem checar essa conta: na bateria, se o DC estimado divergir da descarga alem de 5 W ou 25%, a
+  leitura fica parcial (NotebookPowerCalculator; caso de teste no --selftest-notebook com os numeros do NOTEBOOK-TESTE).
+- A Etapa C sera decisiva aqui: resto real = descarga - CPU - GPU - tela = 45,5 - 39,2 - 0 - 9 = -2,7 W (negativo:
+  as estimativas estao superestimadas; a calibracao deve descartar amostras assim, nunca guardar resto negativo).
+  Nem com tela de 14" (7 W) o resto fecha (-0,7 W): a principal suspeita e a CPU estimada de 39,2 W.
+
+TABELAS INTEL APLICADAS (13.0, 04/12/2026) - 1a geracao e correcoes
+- Intel: 606 -> 677 modelos (+71): 1a geracao completa (i3/i5/i7 M/UM/LM/QM/XM e desktop 530-990X), i3-14100F, i5-9400F, i5/i7-5675C/5775C, i9-9900KS/12900KS/13900KS/14900KS. CSV em data/cpus_intel.csv (fonte); JSON regenerado com tools/gerar_json_intel.py.
+- +63 aliases na grafia do Windows em data/cpus_extras.json (o Ryzen 5 3500X continua la): "intel core i7 m 620" -> i7-620M 35 W, "intel core i7 920" -> 130 W, "intel core i5 750" -> 95 W etc. Sem eles, a 1a geracao nao e encontrada: o Windows escreve "i7 CPU M 620", nao "i7-620M". Total carregado: 1478 chaves (AMD 737 + extras 64 + Intel 677).
+- Correcoes: i3-12100F e i3-13100F 60 W -> 58 W (base power, conferido); Ultra 7 265H 28 W e Ultra 9 288V 30 W mantidos (o CSV enviado pelo usuario voltava para 45 W e 17 W e NAO foi aplicado).
+- Testes: +3 casos em testar-tudo.ps1 (i7 CPU M 620 = 35 W, i5 CPU 750 = 95 W, i3-12100F = 58 W). Contagem esperada: 442 verificacoes (439 + 3); no notebook, 442 ou 441.
+- Releitura do caso NOTEBOOK-TESTE: com o TDP certo (35 W em vez de 65 W), a CPU estimada na mesma carga cai de 39,2 W para ~21,1 W; resto real = 45,5 - 21,1 - 0 - 9 = 15,4 W, valor plausivel. A conta que "nao fechava" era, em boa parte, o TDP padrao. A guarda de parcial por divergencia continua valendo, e a Etapa C segue util para aprender o resto de cada notebook.
+- Nao verificado: TDPs da 1a geracao nao foram conferidos um a um no ARK (valores-padrao da familia); a grafia do Windows para LM/UM/QM/XM foi inferida do padrao "i7 CPU M 620" - se algum modelo escrever "i7-620LM", a chave com hifen ja existe e cobre. Os 222 Xeon foram conferidos um a um no ARK em 06/12/2026 (Verificacao-Xeon-ARK.md): 217 conferem, 3 corrigidos no Corrigido2 da 13.12 (W-1290 80 W, E5450 80 W, E3-1245 v6 73 W), 2 OEM sem pagina ARK (E5-2673 v3, E5-2686 v4 — valores mantidos).
+
+COMO CONFIRMAR A ETAPA B
+- Feche o programa (bandeja > Sair), extraia o zip da 13.0 por cima da pasta do projeto, rode testar-tudo.cmd no PC e
+  no notebook. Esperado: 406 + 26 verificacoes novas do --selftest-notebook (+1 de fechamento dele) e 6 novas do
+  painel (seletor, campos condicionais e linha da bateria) = 439 verificacoes; +3 casos novos da tabela Intel
+  (i7 CPU M 620, i5 CPU 750, i3-12100F) = 442 verificacoes; no notebook, 442 ou 441 (a verificacao
+  da tarefa de inicio so existe onde ha tarefa "Iniciar com o Windows"). O testar-tudo da 13.0 ainda NAO foi rodado:
+  este ambiente e Linux e nao tem dotnet; a compilacao e os testes sao o primeiro item do checklist.
+- Depois abra o programa e confira a olho: (1) na engrenagem, o seletor "Tipo de computador" em Automatico; no
+  notebook ele resolve para Notebook e mostra carregador, tela e as duas opcoes, sem Potencia da fonte/Certificacao;
+  no desktop mostra a fonte como antes; (2) com o notebook na bateria, o painel mostra "Na bateria: ... W internos
+  - nao entra na conta de luz" e o "Hoje"/"Ciclo" nao somam esse consumo; (3) carregando, o detalhe mostra a carga
+  da bateria em W; (4) no diagnostico, a CPU estimada e a descarga: se divergirem muito, a leitura aparece como
+  parcial; (5) os dois temas e a janela 1366x768 (o painel de configuracoes cresceu: confira se rola sem cortar nada). (6) no notebook, o diagnostico deve mostrar a CPU com TDP 35 W (antes, 65 W padrao) e a estimativa de CPU cai na mesma proporcao.
+ETAPA C - CALIBRACAO PELA BATERIA (13.1, 04/12/2026)
+- Algoritmo (classe pura RestCalibration, em Core/Estimation): na bateria, resto_real = descarga - CPU - GPU - tela
+  (a descarga e a verdade de campo do consumo total em DC). So entram amostras validas: na bateria, descarga > 0,
+  CPU lida do sensor (nunca estimada por uso x TDP), GPU por sensor ou nvidia-smi (ou sem GPU, com 0 W), brilho
+  informado e tela estimada pelo brilho, descarga estavel (+-10% por >= 60 s) e resto_real > 0. Amostra invalida
+  e descartada em silencio, sem excecao. O caso NOTEBOOK-TESTE (45,5 - 39,2 - 0 - 9 = -2,7 W) e rejeitado duas
+  vezes: CPU por TDP e resto negativo.
+- Parametros: 20 amostras validas em memoria para aplicar; mediana dos resto_real (robusta a picos, nao media);
+  ajuste limitado a +-50% do resto estimado (nunca zera nem negativiza); no maximo 200 amostras em memoria
+  (descarta as mais antigas). O valor calibrado (RestCalibratedW) e a contagem (RestCalibrationSamples) ficam
+  em AppSettings e no banco (chaves rest_calibrated_w e rest_calibration_samples); banco antigo sem as chaves
+  = sem calibracao, sem migracao.
+- Aplicacao: so no modo Notebook (o resto calibrado substitui o estimado; no Desktop o resto continua o
+  estimado sempre). A leitura parcial por divergencia tambem alimenta o coletor: a divergencia e justamente
+  o sinal que a calibracao deve aprender. A calibracao aprendida e guardada no banco a cada 5 s, so quando
+  muda (RefreshFactsAsync). Botao "Redefinir calibracao" no painel de configuracoes (so no Notebook) zera
+  o valor e as amostras; o diagnostico ganha a 10a linha "Calibracao" (Disponivel com calibracao, Parcial
+  enquanto coleta). Com o TDP certo (35 W), o resto real do NOTEBOOK-TESTE seria 45,5 - 21,1 - 0 - 9 = 15,4 W.
+- Decisoes: a tela NAO e calibrada nesta etapa (o erro da tabela da tela vai parar no resto); se a tabela da
+  tela mudar no futuro, a calibracao deve ser invalidada (redefinida). Amostras invalidas sao descartadas,
+  nunca guardadas. O valor calibrado sobrevive a reiniciar o programa (fica no banco) e so e substituido
+  quando 20 amostras validas novas concordarem na mediana.
+- Testes: novo --selftest-calibration (23 verificacoes) + secao 4j no testar-tudo + 2 verificacoes novas no
+  SmokeTest do painel (texto e botao no Notebook, escondidos no Desktop). Contagem esperada: 468
+  verificacoes (442 + 23 do --selftest-calibration + 1 de fechamento dele + 2 do painel); no notebook,
+  468 ou 467 (a verificacao da tarefa de inicio so existe onde ha tarefa "Iniciar com o Windows").
+
+COMO CONFIRMAR A ETAPA C
+- Feche o programa (bandeja > Sair), extraia o zip da 13.1 por cima da pasta do projeto, rode testar-tudo.cmd
+  no PC e no notebook. Esperado: 468 verificacoes; no notebook, 468 ou 467. O testar-tudo da 13.1 ainda NAO
+  foi rodado: este ambiente e Linux e nao tem dotnet; a compilacao e os testes sao o primeiro item do checklist.
+  (A 13.0 nunca chegou a ser rodada no Windows: a 13.1 a substitui antes disso, com a Etapa C junto.)
+- Correcao de textos (04/12/2026, achada ao escrever o tutorial de primeiro uso): PlugDialog dizia que
+  e-mail/senha da Tapo e o token do Home Assistant ficavam "sem criptografia" — na verdade sao
+  criptografados com DPAPI (SecretProtector); TaxDialog e o README diziam que os icones da bandeira ficam
+  em Configuracoes — ficam na secao Historico. Textos corrigidos em PlugDialog.xaml, TaxDialog.xaml e
+  README.md; nenhum teste cobria esses textos, contagem de verificacoes inalterada (468).
+- Rode sozinho, se quiser ver o detalhe: PowerMonitor.Cli.exe --selftest-calibration.
+- Depois abra o programa no notebook e confira a olho: (1) na engrenagem, em modo Notebook, o texto
+  "Calibracao: sem calibracao ainda (N amostras coletadas)" e o botao "Redefinir calibracao"; no Desktop os
+  dois somem; (2) no diagnostico, a 10a linha "Calibracao" (Parcial enquanto coleta; Disponivel com
+  "resto estimado X W -> calibrado Y W (N amostras)"); (3) deixe o notebook na bateria com carga estavel por
+  alguns minutos: depois de 20 amostras validas o resto calibrado passa a valer no painel (a divergencia
+  entre o DC estimado e a descarga deve cair); (4) o botao "Redefinir calibracao" volta o texto para
+  "sem calibracao ainda" e o resto estimado volta a valer; (5) feche e reabra o programa: a calibracao
+  continua la (foi guardada no banco).
+
+
+RESULTADO DOS TESTES NO PC E NO NOTEBOOK (03/12/2026, PowerMonitor 12)
+- PC (Ryzen 5 3500, 1920x1080): 406 de 406 OK. As tabelas revisadas passaram (inclusive os 8 casos novos).
+- Notebook de teste (Intel Core i7 M 620, 2010; Windows 10; tela 1366x768; area util 728 px): 405 verificacoes, 402 OK, 3 FALHAS, todas de altura:
+  "ciclo da conta", "ano" e "tela cabe sem rolar na janela padrao" ("janela 728 px; sobram 189 px para rolar"). NAO e defeito do programa: a janela e
+  limitada pela tela (728 px) e o conteudo precisa de 917 px, entao rola. Os testes passaram a aceitar isso em tela baixa (janela < 974 px) e dizem
+  quanto rola; em tela alta continuam exigindo que caiba. A contagem a esperar no PC continua 406; no notebook agora tambem 405 ou 406
+  (a verificacao "Tarefa de inicio nao aponta para pasta de compilacao" so existe onde ha tarefa "Iniciar com o Windows").
+- Achado do notebook: o Windows escreve "Intel(R) Core(TM) i7 CPU M 620 @ 2.67GHz" (primeira geracao); a chave vira "intel core i7 m 620" e NAO existe na tabela
+  (faltam os Core i3/i5/i7 de 1a geracao, 2008-2010, que o Windows escreve como "i7 CPU 920", "i5 CPU M 520" etc.). Resultado: TDP padrao de 65 W em vez
+  dos 35 W reais. Sugestao: acrescentar essas CPUs nas planilhas com a grafia do Windows. Observacao: o nome do arquivo de tabelas Intel usa hifen (i7-620M).
+- Pendente: o texto de "Diagnostico do computador" do notebook (tomada e bateria).
+
+TABELAS DE CPU REVISADAS (03/12/2026, PowerMonitor 12) - planilhas do usuario aplicadas
+- Entrou: 34 notebooks Intel (Core i 13a/14a geracao HX; Core Ultra 200V, 200H, 200HX e 200U) e o nome do Ryzen AI Max+ PRO 495 corrigido
+  ("RyzenAI" vira "Ryzen AI", como o Windows escreve). Nas AMD de notebook com faixa configuravel (cTDP), o TDP deixou de ser o ponto medio
+  (ex.: 7840HS 44,5 W) e passou a ser o padrao/minimo da faixa (7840HS 35 W; 6600U e 6800U 15 W; 7840U 28 W). 23 linhas AMD mudaram.
+- Duas correcoes feitas pelo Claude na planilha, ambas conferidas no Intel ARK: Core Ultra 7 265H 45 W -> 28 W; Core Ultra 9 288V 17 W -> 30 W.
+- Limpeza: espaco duplo em "Athlon  Silver 3050C".
+- Tabelas: Intel 606 modelos (eram 572); AMD 740 linhas (737 chaves no JSON: 3 variantes "com cooler" FX viraram a chave do proprio FX e as 3
+  "Near Silent" Athlon passaram a chaves 860k/870k/880k). CSV do projeto em data\ nos formatos de sempre; JSON regenerados com tools\gerar_json*.py.
+- A CONFIRMAR PELO USUARIO (nao alterado): Ryzen 7 7736U = 28 W mas 6800U/6850U = 15 W (mesma faixa 15-28 W); Ryzen 5 PRO 7545U ficou em
+  22,5 W (ponto medio) enquanto 7535U/7540U/7640U ficaram em 28 W. Os HS "35 W" sao o minimo da faixa 35-54 W (a AMD nao publica um unico padrao).
+- Pendente (cobertura): Intel Core Ultra 7 155H e outros Meteor Lake, Core i 12a geracao HX, Ryzen AI Max+ 495 (sem PRO).
+- Esperado no testar-tudo desta entrega: 406 de 406 (eram 398; entram 8 casos de busca por nome do Windows: 495, 7840HS, 6600U, Ultra 7 265H, Ultra 9 288V,
+  Ultra 7 255H, i9-14900HX, Ultra 5 235U).
+
+COMO CONFIRMAR A ETAPA A (diagnostico do computador)
+- O calculo e o painel NAO mudaram. Novidade: botao "Diagnostico do computador" no painel da engrenagem (abaixo de "Esquecer ciclos antigos").
+- Feche o programa (bandeja > Sair), extraia o zip por cima, rode testar-tudo.cmd. Esperado: 398 verificacoes, 398 OK, 0 falhas
+  (eram 375; entram 19 do autoteste novo, 1 de fechamento dele e 3 do painel), 0 avisos, alturas 972 px e 1010 px.
+- Instale/abra o programa no NOTEBOOK (gerar-instalador.cmd gera o instalador; ou copie a pasta), abra a engrenagem, clique em
+  "Diagnostico do computador" e depois em "Copiar relatorio". Cole o texto na conversa. Teste duas vezes: com o carregador ligado e com o
+  notebook na bateria (a taxa de carga e a de descarga so aparecem em cada situacao). Mande tambem um print da janela.
+- No seu desktop o diagnostico tambem funciona (bateria "Nao encontrada", brilho "Nao informado").
+- O que o diagnostico le: chassi (WMI), tomada ou bateria e nivel (GetSystemPowerStatus), taxa de carga/descarga (WMI BatteryStatus),
+  brilho (WMI WmiMonitorBrightness), potencia da CPU e da placa de video (do ultimo calculo por software, sem abrir os sensores de novo) e
+  o que a sonda liberou. Ficaram para depois: uso/clock/temperatura da CPU e tela ligada/apagada (nao entram no calculo desta etapa).
+
+FASE 2 (CONCLUIDA): DISTRIBUICAO E ORGANIZACAO (Etapas 7 a 10)
+--------------------------------------------------
+Objetivo: instalar em PC sem .NET, deixar o projeto mais facil de abrir e organizar, sem quebrar o que funciona.
+Plano reduzido combinado (o que ficou de fora de proposito: checar/instalar o .NET separadamente, .exe unico, assinatura digital,
+MVVM/injecao de dependencia, trocar o framework de testes, otimizar CPU/memoria sem medir, mexer em Core/Data/Tapo/Sensors/Cli).
+- Etapa 7   arquivo de solucao PowerMonitor.sln (os 6 projetos + documentos) e checagem no testar-tudo ... FEITA (372 de 372 OK)
+- Etapa 8   instalador com o .NET junto (publicacao autonoma + script do Inno Setup + gerar-instalador) ... FEITA (375 de 375 OK; instalado e aberto num PC sem .NET)
+- Etapa 9   tirar do MainWindow as ~1000 linhas do autoteste do painel, sem mudar o comportamento ... FEITA (375 de 375 OK; MainWindow de 1912 para 890 linhas)
+- Etapa 10  limpeza: so o que os analisadores do compilador apontarem ... FEITA: analise rodada; decisao: NAO mexer no codigo (ver abaixo)
+
+ESTADO FINAL DA FASE 2
+- Versao completa e mais recente: PowerMonitor 10.zip (375 de 375 OK, 0 avisos, alturas 972 px e 1010 px). Os zips 1 a 9 e 8.1 sao intermediarios.
+- O que a fase 2 deixou: PowerMonitor.sln; instalador com o .NET junto (gerar-instalador.cmd; testado instalando e abrindo num PC sem .NET);
+  autoteste do painel fora do MainWindow (MainWindow.SmokeTest.cs); ferramenta de analise (analisar-codigo.cmd, so le).
+
+RESULTADO DA ANALISE DE CODIGO SEM USO (Etapa 10) - decisao: nao mexer
+- Apontou 12 usings desnecessarios (cosmetico), 1 membro privado "nunca usado" (PlugConfig.PrintMembers: FALSO ALARME, o C# exige no record),
+  7 avisos de comentario de documentacao do construtor do TrayController (efeito do modo de analise, nao e codigo sem uso) e 1 parametro nao
+  usado (liveWatts em BuildSnapshot, do MainWindow).
+- Unico codigo morto de verdade: o dicionario _liveWatts do MainWindow, que so alimenta o parametro liveWatts que ninguem usa (~8 linhas:
+  campo, 4 gravacoes e 1 leitura). Tambem sobra SampleAggregator.PendingSeconds (propriedade publica sem uso, interface da classe).
+- Criterio combinado: sem nada relevante, nao se mexe (ganho quase zero e cada mudanca custa um ciclo de teste). Fica registrado aqui para o
+  caso de querer fazer depois: remover _liveWatts + liveWatts e os 12 usings seria uma microlimpeza de baixo risco.
+- Para rodar a analise de novo (por exemplo depois de mudancas grandes): analisar-codigo.cmd e ler o analise-resultado.txt.
+
+CORRECAO DA ETAPA 8 (8.1): no teste em um notebook, o instalador instalou tudo, mas no fim mostrou "CreateProcess falhou; codigo 740
+(a operacao solicitada requer elevacao)" ao tentar abrir o programa. Causa: o "Abrir agora" roda sem elevacao e o programa exige
+administrador. Correcao: flag shellexec no [Run] do installer\PowerMonitor.iss. Rode gerar-instalador.cmd de novo e reinstale.
+
+DECISOES DA ETAPA 8
+- Instalador B (tudo junto): publicacao autonoma (self-contained, win-x64); o PC de destino nao precisa de nada instalado.
+- Pasta padrao C:\PowerMonitor (a mesma do instalar.cmd): atualiza no lugar e a tarefa "Iniciar com o Windows" continua valendo.
+- Banco e configuracoes (%LOCALAPPDATA%\PowerMonitor) nunca sao tocados na instalacao; na desinstalacao so se voce responder Sim.
+- Sem assinatura digital, sem .exe unico e sem atualizacao automatica (de fora de proposito).
+
+FASE 1 (CONCLUIDA): ABAS POR FONTE E LINHA DE TOMADAS (Etapas 1 a 6)
+-------------------------------------------------------------------
+Resultado: barra Geral | Estimado | Medido no topo, selo Estimado/Medido/Hibrido, linha de botoes de tomadas (Todas, fixadas, sem sinal,
++N com busca, Ocultas), menu do botao direito, duplo clique, painel enxuto (nome e alfinete) e visao hibrida. Tudo descrito no README.
+
+ESTADO ATUAL (Etapa 6, fechamento)
+- A Etapa 6 so mexeu em documentacao (README, STATUS e CORRECOES). O codigo e o mesmo da Etapa 5, que passou com 370 de 370 OK,
+  0 falhas e 0 avisos de compilacao, com a janela estreita em 972 px (limite 980) e a larga em 1010 px (limite 1032).
+- Para ter o relatorio final desta versao, rode testar-tudo.cmd uma vez (esperado: 370 de 370).
+- Conferencia a olho que o Claude nao consegue fazer (nao ha tela no ambiente dele): ver a lista da secao "COMO CONFIRMAR" abaixo,
+  principalmente o dia hibrido (barra dividida em Agora, linha em Hoje e aviso do topo) e os dois temas.
+
+COMO CONFIRMAR ESTA ENTREGA (Etapa 5)
+- Feche o programa (bandeja > Sair), extraia o zip por cima da pasta do projeto, rode instalar.cmd e depois testar-tudo.cmd.
+- Esperado: 370 verificacoes, 370 OK, 0 falhas (eram 365, com 1 falha por erro do teste, corrigido; entram 5 novas da visao hibrida).
+- O Claude nao compila (nao ha dotnet no ambiente dele): a prova e o seu relatorio.
+- Depois abra o programa e confira a olho (precisa de um dia hibrido: tomada em outro aparelho e o PC sem tomada, ou o PC estimado):
+  (1) no Geral, o cartao "Agora" ganha uma barra verde/laranja com "Tomadas ... W" e "PC estimado ... W";
+  (2) o cartao "Hoje" ganha uma linha fininha verde/laranja no rodape (parte medida e estimada do dia), so no Geral e so se o dia
+  tem as duas; (3) o aviso do topo diz que so o PC e estimado e que as tomadas ja medem o resto; (4) nas abas Estimado, Medido e
+  de cada tomada nao ha barra dividida; (5) dia so estimado ou so medido: sem barras, aviso como sempre; (6) tema claro e escuro;
+  (7) a altura do painel nao muda (a linha de Hoje fica no espaco de baixo do cartao).
+
+FEITO NA ETAPA 5 (visao hibrida)
+- UsageView: barra dividida em "Agora" (verde = tomadas, laranja = PC estimado, com os watts de cada parte), so no Geral e so no
+  dia hibrido; barrinha em "Hoje" com a parte medida e a estimada do dia (so no Geral, quando o dia tem as duas), no espaco de baixo
+  do cartao, sem aumentar a altura. UsageSnapshot ganhou DayMeasuredKwh e DayEstimatedKwh.
+- Aviso do topo: no dia hibrido diz que so o PC e estimado e que as tomadas ja medem os outros aparelhos; nos outros casos, o texto de sempre.
+- Teste da Etapa 4 corrigido: o teste do dia hibrido esperava o selo Hibrido com a visao Medido aberta (o teste de ocultar deixava ela
+  aberta); agora volta para o Geral antes. O programa nao tinha erro.
+- Autoteste: 5 verificacoes novas (barra dividida, so no Geral, barrinha de Hoje, aviso hibrido, volta ao normal sem tomadas).
+
+FEITO NA ETAPA 4 (interacoes)
+- PlugChipBar: duplo clique abre as configuracoes (o primeiro clique ja seleciona); botao direito abre o menu (Renomear, Configuracoes,
+  Fixar ou Desafixar, Ocultar); alfinete no hover com espaco reservado (o botao nao muda de largura) e clicavel so com o mouse em cima;
+  Renomear dentro do proprio botao (Enter ou sair salva, Esc cancela, ate 30 letras); botao "Ocultas (n)" quando ha tomadas ocultas e
+  nao ha +N; a lista do +N ganhou a secao "Ocultas", esmaecidas, com "Mostrar".
+- Novo PlugSettingsWindow.cs (so codigo): painel enxuto com nome e alfinete no cabecalho ao lado do X; nome salva ao sair do campo,
+  Enter ou fechar; alfinete vale na hora; sem botao Salvar. IP, senha e funcao continuam no botao Tomadas da engrenagem.
+- MainWindow.Sources.cs: OpenPlugSettings, UpdatePlugAsync, RenamePlugAsync, SetPlugPinnedAsync e SetPlugHiddenAsync (gravam e refazem
+  abas e linha). Nome, fixada e oculta nao entram na assinatura de conexao do motor: a leitura da tomada nao reinicia.
+- A linha de tomadas continua visivel mesmo com todas as tomadas ocultas (so com o botao "Ocultas"), para sempre haver como mostrar.
+- Ocultar nao apaga nada: a tomada continua medindo e somando no Geral.
+- Autoteste: 10 verificacoes novas (fixar, renomear, ocultar e mostrar de verdade com gravacao no banco; menu; pedidos de cada acao;
+  regras de renomear; secao Ocultas; alfinete no hover; painel da tomada).
+
+FEITO NA ETAPA 3 (linha de tomadas)
+- Novo PlugChipBar.cs (so codigo): botao Todas (com 2 ou mais tomadas visiveis), um botao por tomada, fixadas primeiro, bolinha de
+  sinal (verde responde, cinza sem sinal), alfinete verde nas fixadas, tomada escolhida marcada em verde.
+- Quando nao cabem todos, os que sobram vao para o botao +N, que abre uma lista com busca (sem diferenciar maiusculas e acentos),
+  com "Fixadas" e "Todas as tomadas", o consumo de cada uma e "sem sinal". A tomada escolhida nunca fica escondida no +N.
+- A linha fica no modelo do TabControl (ChipHost, App.xaml); os cabecalhos das abas de tomada ficam sempre escondidos.
+- A linha aparece no Geral (atalho) e no Medido; some no Estimado; so existe quando ha tomada visivel.
+- Ocultas: o botao "Mostrar" das ocultas chega na Etapa 4, junto com o Ocultar (ainda nao ha como ocultar uma tomada).
+- Autoteste: 8 verificacoes novas (linha com 2 tomadas, clique, Estimado esconde a linha, 10 tomadas com +N e fixadas primeiro,
+  tomada escolhida visivel, busca, bolinha de sinal, uma tomada sem Todas) e 1 ajustada (cabecalho das abas escondido).
+
+FEITO NA ETAPA 2 (barra do topo e selo de 3 estados)
+- Cabecalho: logo | barra Geral, Estimado, Medido (centralizada) | controles. Sem espaco, a barra desce para uma segunda linha.
+- Estimado existe enquanto o PC esta sendo estimado; Medido existe quando ha tomada visivel (regras do SourceViews).
+- Selo ao lado da engrenagem: Estimado (laranja), Medido (verde) e Hibrido (roxo, so no Geral de um dia misto). Estimado mostra
+  "Estimado"; Medido e cada tomada mostram "Medido". O cartao do ciclo acompanha a cor do selo.
+- Nova visao Estimado (so o PC estimado) e nova visao Medido (soma das tomadas). A barra marca "Medido" quando uma tomada esta aberta.
+- As abas de cada tomada continuam no lugar de sempre (abaixo do cabecalho) ate a Etapa 3 trazer a linha de botoes.
+- Cores novas HybridBg/HybridText nos temas escuro e claro.
+- Autoteste do painel: 9 verificacoes novas e 3 ajustadas (abas, barra, selo, tons do ciclo, cabecalho largo e estreito).
+
+FEITO NA ETAPA 1 (base, sem mudanca visual)
+- PlugConfig com Pinned (fixada) e Hidden (oculta); Core\Collection\SourceViews.cs (regras das visoes); autoteste
+  Cli\SourcesSelfTest.cs (--selftest-sources). Relatorio recebido: 338 de 338 OK.
+
+CRONOGRAMA DA NOVA FASE
+- Etapa 1   base (campos, regras, autoteste) ........ FEITA (338 de 338 OK)
+- Etapa 2   barra do topo (Geral|Estimado|Medido) e selo de 3 estados (laranja, verde, roxo) ... FEITA (347 de 347 OK)
+- Etapa 3   linha de tomadas: Todas, fixadas, sem sinal, +N com busca, atalho no Geral ......... FEITA (355 de 355 OK)
+- Etapa 4   duplo clique, menu do botao direito, painel enxuto (nome e alfinete), alfinete no hover ... FEITA (364 de 365; a falha era erro do teste, corrigido na Etapa 5)
+- Etapa 5   visao hibrida: barras verde/laranja em Agora e Hoje, aviso do topo ........ FEITA (370 de 370 OK)
+- Etapa 6   fechamento: README, STATUS e CORRECOES atualizados; temas e janela larga ja cobertos pelo autoteste ........ FEITA
+
+DECISOES JA TOMADAS
+- Painel enxuto da tomada: so nome e alfinete (salva sozinho). IP, senha e funcao continuam no botao Tomadas da engrenagem.
+- Tomada oculta: some da linha, continua medindo e somando no Geral; aparece esmaecida no fim da lista do +N, com opcao de mostrar.
+- Aba Estimado: existe enquanto o PC esta sendo estimado agora. Aba Medido: existe quando ha tomada visivel.
+- Cor do card do ciclo no dia hibrido: roxo (igual ao selo).
+- Calendario e Historico continuam globais (nao mudam com a aba).
+- Remover tomada ja existe no dialogo Tomadas; "Apagar historico" nao sera criado.
+
+ESTADO ANTERIOR (projeto base, fechado em 25/11/2026)
+- Ultimo relatorio recebido: 303 de 303 OK, com a janela estreita em 972 px (limite 980) e a larga em 1010 px (limite 1032).
+- Etapas 1 a 5 do projeto base feitas (janela larga e historico, perfil por hora, funcao da tomada e rosca por fonte,
+  diagnostico e recuperacao do historico da tomada, marca recuperado no calendario, acabamento). A 4d foi cancelada.
+- Guarde o zip anterior como versao estavel: se uma etapa nova der problema, volte para ele.
+
+LISTA DE RESERVA (sem data)
+- Conferir modelo a modelo os TDPs dos Xeon que nao foram verificados na web.
+- Densidade confortavel em telas muito altas.
+- Recuperar mais de 7 dias de atraso (a tomada guarda por dia no trimestre e por mes no ano): so se precisar.
+- Mostrar o recuperado tambem no grafico "Consumo por hora, hoje" e na tabela do Ano (hoje so calendario e janela do dia).
+- Cadastrar a tomada Tapo tambem pela linha de comando (hoje so pelo painel).

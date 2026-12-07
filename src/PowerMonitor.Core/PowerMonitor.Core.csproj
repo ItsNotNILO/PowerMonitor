@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Leitura do texto do PDF da conta de luz (importação da tarifa): só extração de texto, sem escrita.
+         Versão exata e pré-lançamento de propósito: o PdfPig NÃO tem nenhuma versão estável publicada no
+         NuGet (só 0.1.9-alpha001-patch1 e 1.7.0-custom-5), e a versão flutuante "0.1.*" só resolve versões
+         estáveis — com ela a restauração falha com NU1103. A versão exata restaura o pré-lançamento.
+         1.7.0-custom-5, e NÃO 0.1.9-alpha001-patch1: as dependências do 0.1.9 (Core, Tokens, Fonts,
+         Tokenization) NÃO existem nessa versão no NuGet (só 1.7.0-custom-5); a restauração substituía
+         silenciosamente por 1.7.0-custom-5 e, em tempo de execução, o PdfPig 0.1.9 não achava o
+         Core 0.1.9.0 (FileNotFoundException) — todo PDF "não abria". Com tudo em 1.7.0-custom-5 as
+         referências batem e a leitura funciona (confirmado com o PDF real da EDP). -->
+    <PackageReference Include="UglyToad.PdfPig" Version="1.7.0-custom-5" />
+  </ItemGroup>
+</Project>

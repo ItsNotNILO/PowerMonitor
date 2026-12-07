@@ -1,0 +1,87 @@
+<Window x:Class="PowerMonitor.Desktop.BillImportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Conferir dados da conta" Width="500" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource BgCard}" Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Segoe UI" FontSize="13">
+  <StackPanel Margin="20,16,20,16">
+    <TextBlock Text="Conferir dados da conta" FontSize="15" FontWeight="Medium" Margin="0,0,0,4"/>
+    <TextBlock x:Name="DistributorText" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+    <TextBlock Text="Confira os valores lidos da conta e corrija o que precisar — nada é salvo antes de você confirmar."
+               FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+    <TextBlock x:Name="MixedFlagText" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12" Visibility="Collapsed"/>
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="12"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,12">
+        <TextBlock Text="Tarifa sem tributos (R$/kWh)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBox x:Name="TariffBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnFieldChanged"/>
+        <TextBlock x:Name="TariffHint" Text="Não encontrado na conta — preencha com TUSD + TE." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"/>
+        <TextBlock x:Name="CombinedTariffText" Text="Tarifa única: a conta traz TE + TUSD somados, sem separar — o valor acima já é a soma." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"/>
+      </StackPanel>
+      <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,12">
+        <TextBlock Text="Bandeira tarifária" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="FlagBox" Height="36" Margin="0,6,0,0" Foreground="Black" VerticalContentAlignment="Center" SelectionChanged="OnFieldChanged">
+          <ComboBoxItem Content="Não sei ainda" Tag=""/>
+          <ComboBoxItem Content="Verde — sem adicional" Tag="green"/>
+          <ComboBoxItem Content="Amarela" Tag="yellow"/>
+          <ComboBoxItem Content="Vermelha — patamar I" Tag="red1"/>
+          <ComboBoxItem Content="Vermelha — patamar II" Tag="red2"/>
+        </ComboBox>
+        <TextBlock x:Name="FlagHint" Text="Não encontrado na conta — escolha a bandeira em vigor no fim do ciclo." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"/>
+      </StackPanel>
+      <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,12">
+        <TextBlock Text="ICMS (%)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBox x:Name="IcmsBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnFieldChanged"/>
+        <TextBlock x:Name="IcmsHint" Text="Não encontrado na conta — preencha se souber." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"/>
+      </StackPanel>
+      <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,12">
+        <TextBlock Text="PIS e COFINS somados (%)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBox x:Name="PisBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnFieldChanged"/>
+        <TextBlock x:Name="PisHint" Text="Não encontrado na conta — preencha se souber." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"/>
+      </StackPanel>
+      <StackPanel Grid.Row="2" Grid.Column="0">
+        <TextBlock Text="Leitura atual da conta" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBox x:Name="LastBox" Style="{StaticResource Field}" Margin="0,6,0,0" ToolTip="dd/mm/aaaa" TextChanged="OnFieldChanged"/>
+        <TextBlock x:Name="LastHint" Text="Não encontrado na conta — preencha se souber." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"/>
+      </StackPanel>
+      <StackPanel Grid.Row="2" Grid.Column="2">
+        <TextBlock Text="Próxima leitura prevista" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBox x:Name="NextBox" Style="{StaticResource Field}" Margin="0,6,0,0" ToolTip="dd/mm/aaaa" TextChanged="OnFieldChanged"/>
+        <TextBlock x:Name="NextHint" Text="Não encontrado na conta — preencha se souber." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"/>
+      </StackPanel>
+    </Grid>
+
+    <TextBlock x:Name="ConsumptionText" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed"/>
+
+    <Border Background="{DynamicResource AccentBg}" CornerRadius="8" Padding="12" Margin="0,14,0,0">
+      <StackPanel>
+        <TextBlock Text="Valor usado nos cálculos" FontSize="12" Foreground="{DynamicResource AccentText}"/>
+        <TextBlock x:Name="PreviewValueText" Text="R$ --" FontSize="22" FontWeight="Medium" Foreground="{DynamicResource AccentText}"/>
+        <TextBlock x:Name="PreviewDetailText" FontSize="12" Foreground="{DynamicResource AccentText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <TextBlock Text="Só lemos os valores; o arquivo PDF não é guardado nem sai do seu computador."
+               FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+
+    <Border x:Name="ErrorBox" Visibility="Collapsed" Background="{DynamicResource ErrBg}" CornerRadius="8" Padding="10,8" Margin="0,10,0,0">
+      <TextBlock x:Name="ErrorText" Foreground="{DynamicResource ErrText}" TextWrapping="Wrap"/>
+    </Border>
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+      <Button Content="Cancelar" Style="{StaticResource SoftButton}" IsCancel="True" Margin="0,0,8,0" Click="OnCancel"/>
+      <Button Content="Confirmar" Style="{StaticResource AccentButton}" IsDefault="True" Click="OnConfirm"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

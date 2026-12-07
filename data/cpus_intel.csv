@@ -1,0 +1,678 @@
+﻿chave;nome;familia;tdp_w
+intel celeron g1610;Intel Celeron G1610;Celeron;55
+intel celeron g1620;Intel Celeron G1620;Celeron;55
+intel celeron g1630;Intel Celeron G1630;Celeron;55
+intel celeron g1820;Intel Celeron G1820;Celeron;53
+intel celeron g1830;Intel Celeron G1830;Celeron;53
+intel celeron g1840;Intel Celeron G1840;Celeron;53
+intel celeron g1850;Intel Celeron G1850;Celeron;53
+intel celeron g3900;Intel Celeron G3900;Celeron;51
+intel celeron g3920;Intel Celeron G3920;Celeron;51
+intel celeron g3930;Intel Celeron G3930;Celeron;51
+intel celeron g3950;Intel Celeron G3950;Celeron;51
+intel celeron g4900;Intel Celeron G4900;Celeron;54
+intel celeron g4920;Intel Celeron G4920;Celeron;54
+intel celeron g530;Intel Celeron G530;Celeron;65
+intel celeron g540;Intel Celeron G540;Celeron;65
+intel celeron g550;Intel Celeron G550;Celeron;65
+intel celeron g5900;Intel Celeron G5900;Celeron;58
+intel celeron g5920;Intel Celeron G5920;Celeron;58
+intel celeron g6900;Intel Celeron G6900;Celeron;46
+intel celeron j1800;Intel Celeron J1800;Celeron;10
+intel celeron j1900;Intel Celeron J1900;Celeron;10
+intel celeron j4005;Intel Celeron J4005;Celeron;10
+intel celeron j4105;Intel Celeron J4105;Celeron;10
+intel celeron j4125;Intel Celeron J4125;Celeron;10
+intel celeron n4000;Intel Celeron N4000;Celeron;6
+intel celeron n4020;Intel Celeron N4020;Celeron;6
+intel celeron n4100;Intel Celeron N4100;Celeron;6
+intel celeron n5095;Intel Celeron N5095;Celeron;15
+intel celeron n5105;Intel Celeron N5105;Celeron;10
+intel core i3-1005g1;Intel Core i3-1005G1;Core i3;15
+intel core i3-10100;Intel Core i3-10100;Core i3;65
+intel core i3-10100f;Intel Core i3-10100F;Core i3;65
+intel core i3-10110u;Intel Core i3-10110U;Core i3;15
+intel core i3-10300;Intel Core i3-10300;Core i3;65
+intel core i3-10320;Intel Core i3-10320;Core i3;65
+intel core i3-1115g4;Intel Core i3-1115G4;Core i3;28
+intel core i3-1125g4;Intel Core i3-1125G4;Core i3;28
+intel core i3-12100;Intel Core i3-12100;Core i3;60
+intel core i3-12100f;Intel Core i3-12100F;Core i3;58
+intel core i3-12300;Intel Core i3-12300;Core i3;60
+intel core i3-13100;Intel Core i3-13100;Core i3;60
+intel core i3-13100f;Intel Core i3-13100F;Core i3;58
+intel core i3-14100f;Intel Core i3-14100F;Core i3;58
+intel core i3-2100;Intel Core i3-2100;Core i3;65
+intel core i3-2120;Intel Core i3-2120;Core i3;65
+intel core i3-2130;Intel Core i3-2130;Core i3;65
+intel core i3-2310m;Intel Core i3-2310M;Core i3;35
+intel core i3-2330m;Intel Core i3-2330M;Core i3;35
+intel core i3-3110m;Intel Core i3-3110M;Core i3;35
+intel core i3-3220;Intel Core i3-3220;Core i3;55
+intel core i3-3240;Intel Core i3-3240;Core i3;55
+intel core i3-3250;Intel Core i3-3250;Core i3;55
+intel core i3-330m;Intel Core i3-330M;Core i3;35
+intel core i3-330um;Intel Core i3-330UM;Core i3;18
+intel core i3-350m;Intel Core i3-350M;Core i3;35
+intel core i3-370m;Intel Core i3-370M;Core i3;35
+intel core i3-380m;Intel Core i3-380M;Core i3;35
+intel core i3-380um;Intel Core i3-380UM;Core i3;18
+intel core i3-390m;Intel Core i3-390M;Core i3;35
+intel core i3-4000m;Intel Core i3-4000M;Core i3;37
+intel core i3-4005u;Intel Core i3-4005U;Core i3;15
+intel core i3-4130;Intel Core i3-4130;Core i3;54
+intel core i3-4150;Intel Core i3-4150;Core i3;54
+intel core i3-4160;Intel Core i3-4160;Core i3;54
+intel core i3-4170;Intel Core i3-4170;Core i3;54
+intel core i3-4330;Intel Core i3-4330;Core i3;54
+intel core i3-4350;Intel Core i3-4350;Core i3;54
+intel core i3-4360;Intel Core i3-4360;Core i3;54
+intel core i3-530;Intel Core i3-530;Core i3;73
+intel core i3-540;Intel Core i3-540;Core i3;73
+intel core i3-550;Intel Core i3-550;Core i3;73
+intel core i3-560;Intel Core i3-560;Core i3;73
+intel core i3-6100;Intel Core i3-6100;Core i3;51
+intel core i3-6100u;Intel Core i3-6100U;Core i3;15
+intel core i3-6300;Intel Core i3-6300;Core i3;51
+intel core i3-6320;Intel Core i3-6320;Core i3;51
+intel core i3-7100;Intel Core i3-7100;Core i3;51
+intel core i3-7100u;Intel Core i3-7100U;Core i3;15
+intel core i3-7300;Intel Core i3-7300;Core i3;51
+intel core i3-7320;Intel Core i3-7320;Core i3;51
+intel core i3-7350k;Intel Core i3-7350K;Core i3;60
+intel core i3-8100;Intel Core i3-8100;Core i3;65
+intel core i3-8130u;Intel Core i3-8130U;Core i3;15
+intel core i3-8300;Intel Core i3-8300;Core i3;62
+intel core i3-8350k;Intel Core i3-8350K;Core i3;91
+intel core i3-9100;Intel Core i3-9100;Core i3;65
+intel core i3-9300;Intel Core i3-9300;Core i3;62
+intel core i3-9350k;Intel Core i3-9350K;Core i3;91
+intel core i3-n305;Intel Core i3-N305;Core;15
+intel core i5-10210u;Intel Core i5-10210U;Core i5 mobile;15
+intel core i5-10300h;Intel Core i5-10300H;Core i5 mobile H;45
+intel core i5-1035g1;Intel Core i5-1035G1;Core i5 mobile;15
+intel core i5-1035g4;Intel Core i5-1035G4;Core i5;15
+intel core i5-1035g7;Intel Core i5-1035G7;Core i5;15
+intel core i5-10400;Intel Core i5-10400;Core i5;65
+intel core i5-10400f;Intel Core i5-10400F;Core i5;65
+intel core i5-10500;Intel Core i5-10500;Core i5;65
+intel core i5-10600;Intel Core i5-10600;Core i5;65
+intel core i5-10600k;Intel Core i5-10600K;Core i5;125
+intel core i5-10600kf;Intel Core i5-10600KF;Core i5;125
+intel core i5-1135g7;Intel Core i5-1135G7;Core i5 mobile;15
+intel core i5-11400;Intel Core i5-11400;Core i5;65
+intel core i5-11400f;Intel Core i5-11400F;Core i5;65
+intel core i5-11400h;Intel Core i5-11400H;Core i5 mobile H;45
+intel core i5-1145g7;Intel Core i5-1145G7;Core i5;28
+intel core i5-11500;Intel Core i5-11500;Core i5;65
+intel core i5-1155g7;Intel Core i5-1155G7;Core i5;28
+intel core i5-11600;Intel Core i5-11600;Core i5;65
+intel core i5-11600k;Intel Core i5-11600K;Core i5;125
+intel core i5-11600kf;Intel Core i5-11600KF;Core i5;125
+intel core i5-1235u;Intel Core i5-1235U;Core i5 mobile;15
+intel core i5-12400;Intel Core i5-12400;Core i5;65
+intel core i5-12400f;Intel Core i5-12400F;Core i5;65
+intel core i5-1240p;Intel Core i5-1240P;Core i5;28
+intel core i5-12450h;Intel Core i5-12450H;Core i5 mobile H;45
+intel core i5-1245u;Intel Core i5-1245U;Core i5;15
+intel core i5-12500;Intel Core i5-12500;Core i5;65
+intel core i5-12500h;Intel Core i5-12500H;Core i5 mobile H;45
+intel core i5-12600;Intel Core i5-12600;Core i5;65
+intel core i5-12600k;Intel Core i5-12600K;Core i5;125
+intel core i5-12600kf;Intel Core i5-12600KF;Core i5;125
+intel core i5-1335u;Intel Core i5-1335U;Core i5 mobile;15
+intel core i5-13400;Intel Core i5-13400;Core i5;65
+intel core i5-13400f;Intel Core i5-13400F;Core i5;65
+intel core i5-1340p;Intel Core i5-1340P;Core i5 mobile;28
+intel core i5-13420h;Intel Core i5-13420H;Core i5 mobile H;45
+intel core i5-13450hx;Intel Core i5-13450HX;Core i5 mobile HX;55
+intel core i5-1345u;Intel Core i5-1345U;Core i5;15
+intel core i5-13500;Intel Core i5-13500;Core i5;65
+intel core i5-13500h;Intel Core i5-13500H;Core i5 mobile H;45
+intel core i5-13500hx;Intel Core i5-13500HX;Core i5 mobile HX;55
+intel core i5-13600;Intel Core i5-13600;Core i5;65
+intel core i5-13600k;Intel Core i5-13600K;Core i5;125
+intel core i5-13600kf;Intel Core i5-13600KF;Core i5;125
+intel core i5-14400;Intel Core i5-14400;Core i5;65
+intel core i5-14400f;Intel Core i5-14400F;Core i5;65
+intel core i5-14450hx;Intel Core i5-14450HX;Core i5 mobile HX;55
+intel core i5-14500;Intel Core i5-14500;Core i5;65
+intel core i5-14500hx;Intel Core i5-14500HX;Core i5 mobile HX;55
+intel core i5-14600k;Intel Core i5-14600K;Core i5;125
+intel core i5-14600kf;Intel Core i5-14600KF;Core i5;125
+intel core i5-2300;Intel Core i5-2300;Core i5;95
+intel core i5-2310;Intel Core i5-2310;Core i5;95
+intel core i5-2320;Intel Core i5-2320;Core i5;95
+intel core i5-2400;Intel Core i5-2400;Core i5;95
+intel core i5-2430m;Intel Core i5-2430M;Core i5;35
+intel core i5-2500;Intel Core i5-2500;Core i5;95
+intel core i5-2500k;Intel Core i5-2500K;Core i5;95
+intel core i5-2520m;Intel Core i5-2520M;Core i5;35
+intel core i5-2540m;Intel Core i5-2540M;Core i5;35
+intel core i5-3210m;Intel Core i5-3210M;Core i5;35
+intel core i5-3230m;Intel Core i5-3230M;Core i5;35
+intel core i5-3320m;Intel Core i5-3320M;Core i5;35
+intel core i5-3330;Intel Core i5-3330;Core i5;77
+intel core i5-3450;Intel Core i5-3450;Core i5;77
+intel core i5-3470;Intel Core i5-3470;Core i5;77
+intel core i5-3470s;Intel Core i5-3470S;Core i5;65
+intel core i5-3550;Intel Core i5-3550;Core i5;77
+intel core i5-3570;Intel Core i5-3570;Core i5;77
+intel core i5-3570k;Intel Core i5-3570K;Core i5;77
+intel core i5-4200m;Intel Core i5-4200M;Core i5;37
+intel core i5-4200u;Intel Core i5-4200U;Core i5;15
+intel core i5-4210h;Intel Core i5-4210H;Core i5;47
+intel core i5-4210u;Intel Core i5-4210U;Core i5 mobile;15
+intel core i5-430m;Intel Core i5-430M;Core i5;35
+intel core i5-430um;Intel Core i5-430UM;Core i5;18
+intel core i5-4430;Intel Core i5-4430;Core i5;84
+intel core i5-4440;Intel Core i5-4440;Core i5;84
+intel core i5-4460;Intel Core i5-4460;Core i5;84
+intel core i5-450m;Intel Core i5-450M;Core i5;35
+intel core i5-4570;Intel Core i5-4570;Core i5;84
+intel core i5-4570s;Intel Core i5-4570S;Core i5;65
+intel core i5-4590;Intel Core i5-4590;Core i5;84
+intel core i5-4590s;Intel Core i5-4590S;Core i5;65
+intel core i5-460m;Intel Core i5-460M;Core i5;35
+intel core i5-4670;Intel Core i5-4670;Core i5;84
+intel core i5-4670k;Intel Core i5-4670K;Core i5;84
+intel core i5-4670s;Intel Core i5-4670S;Core i5;65
+intel core i5-4690;Intel Core i5-4690;Core i5;84
+intel core i5-4690k;Intel Core i5-4690K;Core i5;88
+intel core i5-4690s;Intel Core i5-4690S;Core i5;65
+intel core i5-470um;Intel Core i5-470UM;Core i5;18
+intel core i5-480m;Intel Core i5-480M;Core i5;35
+intel core i5-5200u;Intel Core i5-5200U;Core i5 mobile;15
+intel core i5-520m;Intel Core i5-520M;Core i5;35
+intel core i5-520um;Intel Core i5-520UM;Core i5;18
+intel core i5-540m;Intel Core i5-540M;Core i5;35
+intel core i5-540um;Intel Core i5-540UM;Core i5;18
+intel core i5-560m;Intel Core i5-560M;Core i5;35
+intel core i5-560um;Intel Core i5-560UM;Core i5;18
+intel core i5-5675c;Intel Core i5-5675C;Core i5;65
+intel core i5-580m;Intel Core i5-580M;Core i5;35
+intel core i5-6200u;Intel Core i5-6200U;Core i5 mobile;15
+intel core i5-6300hq;Intel Core i5-6300HQ;Core i5;45
+intel core i5-6300u;Intel Core i5-6300U;Core i5;15
+intel core i5-6400;Intel Core i5-6400;Core i5;65
+intel core i5-650;Intel Core i5-650;Core i5;73
+intel core i5-6500;Intel Core i5-6500;Core i5;65
+intel core i5-655k;Intel Core i5-655K;Core i5;73
+intel core i5-660;Intel Core i5-660;Core i5;73
+intel core i5-6600;Intel Core i5-6600;Core i5;65
+intel core i5-6600k;Intel Core i5-6600K;Core i5;91
+intel core i5-661;Intel Core i5-661;Core i5;87
+intel core i5-670;Intel Core i5-670;Core i5;73
+intel core i5-680;Intel Core i5-680;Core i5;73
+intel core i5-7200u;Intel Core i5-7200U;Core i5 mobile;15
+intel core i5-7300u;Intel Core i5-7300U;Core i5;15
+intel core i5-7400;Intel Core i5-7400;Core i5;65
+intel core i5-750;Intel Core i5-750;Core i5;95
+intel core i5-7500;Intel Core i5-7500;Core i5;65
+intel core i5-750s;Intel Core i5-750S;Core i5;82
+intel core i5-760;Intel Core i5-760;Core i5;95
+intel core i5-7600;Intel Core i5-7600;Core i5;65
+intel core i5-7600k;Intel Core i5-7600K;Core i5;91
+intel core i5-8250u;Intel Core i5-8250U;Core i5 mobile;15
+intel core i5-8265u;Intel Core i5-8265U;Core i5 mobile;15
+intel core i5-8300h;Intel Core i5-8300H;Core i5 mobile H;45
+intel core i5-8350u;Intel Core i5-8350U;Core i5;15
+intel core i5-8400;Intel Core i5-8400;Core i5;65
+intel core i5-8500;Intel Core i5-8500;Core i5;65
+intel core i5-8600;Intel Core i5-8600;Core i5;65
+intel core i5-8600k;Intel Core i5-8600K;Core i5;95
+intel core i5-9300h;Intel Core i5-9300H;Core i5 mobile H;45
+intel core i5-9400;Intel Core i5-9400;Core i5;65
+intel core i5-9400f;Intel Core i5-9400F;Core i5;65
+intel core i5-9500;Intel Core i5-9500;Core i5;65
+intel core i5-9600;Intel Core i5-9600;Core i5;65
+intel core i5-9600k;Intel Core i5-9600K;Core i5;95
+intel core i7-10510u;Intel Core i7-10510U;Core i7 mobile;15
+intel core i7-1065g7;Intel Core i7-1065G7;Core i7;15
+intel core i7-10700;Intel Core i7-10700;Core i7;65
+intel core i7-10700f;Intel Core i7-10700F;Core i7;65
+intel core i7-10700k;Intel Core i7-10700K;Core i7;125
+intel core i7-10700kf;Intel Core i7-10700KF;Core i7;125
+intel core i7-10750h;Intel Core i7-10750H;Core i7 mobile H;45
+intel core i7-1165g7;Intel Core i7-1165G7;Core i7 mobile;28
+intel core i7-11700;Intel Core i7-11700;Core i7;65
+intel core i7-11700f;Intel Core i7-11700F;Core i7;65
+intel core i7-11700k;Intel Core i7-11700K;Core i7;125
+intel core i7-11700kf;Intel Core i7-11700KF;Core i7;125
+intel core i7-11800h;Intel Core i7-11800H;Core i7 mobile H;45
+intel core i7-1185g7;Intel Core i7-1185G7;Core i7;28
+intel core i7-1195g7;Intel Core i7-1195G7;Core i7;28
+intel core i7-1255u;Intel Core i7-1255U;Core i7 mobile;15
+intel core i7-1260p;Intel Core i7-1260P;Core i7;28
+intel core i7-1265u;Intel Core i7-1265U;Core i7;15
+intel core i7-12700;Intel Core i7-12700;Core i7;65
+intel core i7-12700f;Intel Core i7-12700F;Core i7;65
+intel core i7-12700h;Intel Core i7-12700H;Core i7 mobile H;45
+intel core i7-12700k;Intel Core i7-12700K;Core i7;125
+intel core i7-12700kf;Intel Core i7-12700KF;Core i7;125
+intel core i7-1355u;Intel Core i7-1355U;Core i7 mobile;15
+intel core i7-1360p;Intel Core i7-1360P;Core i7;28
+intel core i7-13620h;Intel Core i7-13620H;Core i7 mobile H;45
+intel core i7-13650hx;Intel Core i7-13650HX;Core i7 mobile HX;55
+intel core i7-1365u;Intel Core i7-1365U;Core i7;15
+intel core i7-13700;Intel Core i7-13700;Core i7;65
+intel core i7-13700f;Intel Core i7-13700F;Core i7;65
+intel core i7-13700h;Intel Core i7-13700H;Core i7 mobile H;45
+intel core i7-13700hx;Intel Core i7-13700HX;Core i7 mobile HX;55
+intel core i7-13700k;Intel Core i7-13700K;Core i7;125
+intel core i7-13700kf;Intel Core i7-13700KF;Core i7;125
+intel core i7-1370p;Intel Core i7-1370P;Core i7;28
+intel core i7-13850hx;Intel Core i7-13850HX;Core i7 mobile HX;55
+intel core i7-14650hx;Intel Core i7-14650HX;Core i7 mobile HX;55
+intel core i7-14700;Intel Core i7-14700;Core i7;65
+intel core i7-14700f;Intel Core i7-14700F;Core i7;65
+intel core i7-14700hx;Intel Core i7-14700HX;Core i7 mobile HX;55
+intel core i7-14700k;Intel Core i7-14700K;Core i7;125
+intel core i7-14700kf;Intel Core i7-14700KF;Core i7;125
+intel core i7-2600;Intel Core i7-2600;Core i7;95
+intel core i7-2600k;Intel Core i7-2600K;Core i7;95
+intel core i7-2630qm;Intel Core i7-2630QM;Core i7;45
+intel core i7-2670qm;Intel Core i7-2670QM;Core i7;45
+intel core i7-2700k;Intel Core i7-2700K;Core i7;95
+intel core i7-2760qm;Intel Core i7-2760QM;Core i7;45
+intel core i7-3610qm;Intel Core i7-3610QM;Core i7;45
+intel core i7-3630qm;Intel Core i7-3630QM;Core i7;45
+intel core i7-3770;Intel Core i7-3770;Core i7;77
+intel core i7-3770k;Intel Core i7-3770K;Core i7;77
+intel core i7-4510u;Intel Core i7-4510U;Core i7 mobile;15
+intel core i7-4700mq;Intel Core i7-4700MQ;Core i7;47
+intel core i7-4710hq;Intel Core i7-4710HQ;Core i7;47
+intel core i7-4770;Intel Core i7-4770;Core i7;84
+intel core i7-4770k;Intel Core i7-4770K;Core i7;84
+intel core i7-4770s;Intel Core i7-4770S;Core i7;65
+intel core i7-4790;Intel Core i7-4790;Core i7;84
+intel core i7-4790k;Intel Core i7-4790K;Core i7;88
+intel core i7-4790s;Intel Core i7-4790S;Core i7;65
+intel core i7-5500u;Intel Core i7-5500U;Core i7 mobile;15
+intel core i7-5775c;Intel Core i7-5775C;Core i7;65
+intel core i7-620lm;Intel Core i7-620LM;Core i7;25
+intel core i7-620m;Intel Core i7-620M;Core i7;35
+intel core i7-620um;Intel Core i7-620UM;Core i7;18
+intel core i7-640lm;Intel Core i7-640LM;Core i7;25
+intel core i7-640m;Intel Core i7-640M;Core i7;35
+intel core i7-640um;Intel Core i7-640UM;Core i7;18
+intel core i7-6500u;Intel Core i7-6500U;Core i7 mobile;15
+intel core i7-6600u;Intel Core i7-6600U;Core i7;15
+intel core i7-660um;Intel Core i7-660UM;Core i7;18
+intel core i7-6700;Intel Core i7-6700;Core i7;65
+intel core i7-6700hq;Intel Core i7-6700HQ;Core i7;45
+intel core i7-6700k;Intel Core i7-6700K;Core i7;91
+intel core i7-720qm;Intel Core i7-720QM;Core i7;45
+intel core i7-740qm;Intel Core i7-740QM;Core i7;45
+intel core i7-7500u;Intel Core i7-7500U;Core i7 mobile;15
+intel core i7-7600u;Intel Core i7-7600U;Core i7;15
+intel core i7-7700;Intel Core i7-7700;Core i7;65
+intel core i7-7700hq;Intel Core i7-7700HQ;Core i7 mobile H;45
+intel core i7-7700k;Intel Core i7-7700K;Core i7;91
+intel core i7-820qm;Intel Core i7-820QM;Core i7;45
+intel core i7-840qm;Intel Core i7-840QM;Core i7;45
+intel core i7-8550u;Intel Core i7-8550U;Core i7 mobile;15
+intel core i7-8565u;Intel Core i7-8565U;Core i7 mobile;15
+intel core i7-860;Intel Core i7-860;Core i7;95
+intel core i7-860s;Intel Core i7-860S;Core i7;82
+intel core i7-8650u;Intel Core i7-8650U;Core i7;15
+intel core i7-870;Intel Core i7-870;Core i7;95
+intel core i7-8700;Intel Core i7-8700;Core i7;65
+intel core i7-8700k;Intel Core i7-8700K;Core i7;95
+intel core i7-870s;Intel Core i7-870S;Core i7;82
+intel core i7-8750h;Intel Core i7-8750H;Core i7 mobile H;45
+intel core i7-875k;Intel Core i7-875K;Core i7;95
+intel core i7-880;Intel Core i7-880;Core i7;95
+intel core i7-920;Intel Core i7-920;Core i7;130
+intel core i7-920xm;Intel Core i7-920XM;Core i7;55
+intel core i7-930;Intel Core i7-930;Core i7;130
+intel core i7-940;Intel Core i7-940;Core i7;130
+intel core i7-940xm;Intel Core i7-940XM;Core i7;55
+intel core i7-950;Intel Core i7-950;Core i7;130
+intel core i7-960;Intel Core i7-960;Core i7;130
+intel core i7-965;Intel Core i7-965;Core i7;130
+intel core i7-970;Intel Core i7-970;Core i7;130
+intel core i7-9700;Intel Core i7-9700;Core i7;65
+intel core i7-9700f;Intel Core i7-9700F;Core i7;65
+intel core i7-9700k;Intel Core i7-9700K;Core i7;95
+intel core i7-975;Intel Core i7-975;Core i7;130
+intel core i7-9750h;Intel Core i7-9750H;Core i7 mobile H;45
+intel core i7-980;Intel Core i7-980;Core i7;130
+intel core i7-980x;Intel Core i7-980X;Core i7;130
+intel core i7-990x;Intel Core i7-990X;Core i7;130
+intel core i9-10850k;Intel Core i9-10850K;Core i9;125
+intel core i9-10900;Intel Core i9-10900;Core i9;65
+intel core i9-10900k;Intel Core i9-10900K;Core i9;125
+intel core i9-10900kf;Intel Core i9-10900KF;Core i9;125
+intel core i9-10980hk;Intel Core i9-10980HK;Core i9 mobile H;45
+intel core i9-11900;Intel Core i9-11900;Core i9;65
+intel core i9-11900f;Intel Core i9-11900F;Core i9;65
+intel core i9-11900h;Intel Core i9-11900H;Core i9 mobile H;45
+intel core i9-11900k;Intel Core i9-11900K;Core i9;125
+intel core i9-11900kf;Intel Core i9-11900KF;Core i9;125
+intel core i9-12900;Intel Core i9-12900;Core i9;65
+intel core i9-12900h;Intel Core i9-12900H;Core i9 mobile H;45
+intel core i9-12900k;Intel Core i9-12900K;Core i9;125
+intel core i9-12900kf;Intel Core i9-12900KF;Core i9;125
+intel core i9-12900ks;Intel Core i9-12900KS;Core i9;150
+intel core i9-13900;Intel Core i9-13900;Core i9;65
+intel core i9-13900f;Intel Core i9-13900F;Core i9;65
+intel core i9-13900h;Intel Core i9-13900H;Core i9 mobile H;45
+intel core i9-13900hx;Intel Core i9-13900HX;Core i9 mobile HX;55
+intel core i9-13900k;Intel Core i9-13900K;Core i9;125
+intel core i9-13900kf;Intel Core i9-13900KF;Core i9;125
+intel core i9-13900ks;Intel Core i9-13900KS;Core i9;150
+intel core i9-13980hx;Intel Core i9-13980HX;Core i9 mobile HX;55
+intel core i9-14900;Intel Core i9-14900;Core i9;65
+intel core i9-14900f;Intel Core i9-14900F;Core i9;65
+intel core i9-14900hx;Intel Core i9-14900HX;Core i9 mobile HX;55
+intel core i9-14900k;Intel Core i9-14900K;Core i9;125
+intel core i9-14900kf;Intel Core i9-14900KF;Core i9;125
+intel core i9-14900ks;Intel Core i9-14900KS;Core i9;150
+intel core i9-9880h;Intel Core i9-9880H;Core i9 mobile H;45
+intel core i9-9900;Intel Core i9-9900;Core i9;65
+intel core i9-9900k;Intel Core i9-9900K;Core i9;95
+intel core i9-9900kf;Intel Core i9-9900KF;Core i9;95
+intel core i9-9900ks;Intel Core i9-9900KS;Core i9;127
+intel core ultra 5 225;Intel Core Ultra 5 225;Core Ultra 5;65
+intel core ultra 5 225f;Intel Core Ultra 5 225F;Core Ultra 5;65
+intel core ultra 5 228v;Intel Core Ultra 5 228V;Core Ultra 5 mobile V;17
+intel core ultra 5 235h;Intel Core Ultra 5 235H;Core Ultra 5 mobile H;28
+intel core ultra 5 235hx;Intel Core Ultra 5 235HX;Core Ultra 5 mobile HX;55
+intel core ultra 5 235u;Intel Core Ultra 5 235U;Core Ultra 5 mobile U;15
+intel core ultra 5 236v;Intel Core Ultra 5 236V;Core Ultra 5 mobile V;17
+intel core ultra 5 238v;Intel Core Ultra 5 238V;Core Ultra 5 mobile V;17
+intel core ultra 5 245h;Intel Core Ultra 5 245H;Core Ultra 5 mobile H;28
+intel core ultra 5 245hx;Intel Core Ultra 5 245HX;Core Ultra 5 mobile HX;55
+intel core ultra 5 245k;Intel Core Ultra 5 245K;Core Ultra 5;125
+intel core ultra 5 245kf;Intel Core Ultra 5 245KF;Core Ultra 5;125
+intel core ultra 7 255h;Intel Core Ultra 7 255H;Core Ultra 7 mobile H;28
+intel core ultra 7 255hx;Intel Core Ultra 7 255HX;Core Ultra 7 mobile HX;55
+intel core ultra 7 255u;Intel Core Ultra 7 255U;Core Ultra 7 mobile U;15
+intel core ultra 7 256v;Intel Core Ultra 7 256V;Core Ultra 7 mobile V;17
+intel core ultra 7 258v;Intel Core Ultra 7 258V;Core Ultra 7 mobile V;17
+intel core ultra 7 265;Intel Core Ultra 7 265;Core Ultra 7;65
+intel core ultra 7 265f;Intel Core Ultra 7 265F;Core Ultra 7;65
+intel core ultra 7 265h;Intel Core Ultra 7 265H;Core Ultra 7 mobile H;28
+intel core ultra 7 265hx;Intel Core Ultra 7 265HX;Core Ultra 7 mobile HX;55
+intel core ultra 7 265k;Intel Core Ultra 7 265K;Core Ultra 7;125
+intel core ultra 7 265kf;Intel Core Ultra 7 265KF;Core Ultra 7;125
+intel core ultra 7 265u;Intel Core Ultra 7 265U;Core Ultra 7 mobile U;15
+intel core ultra 7 266v;Intel Core Ultra 7 266V;Core Ultra 7 mobile V;17
+intel core ultra 7 268v;Intel Core Ultra 7 268V;Core Ultra 7 mobile V;17
+intel core ultra 9 275hx;Intel Core Ultra 9 275HX;Core Ultra 9 mobile HX;55
+intel core ultra 9 285;Intel Core Ultra 9 285;Core Ultra 9;65
+intel core ultra 9 285h;Intel Core Ultra 9 285H;Core Ultra 9 mobile H;45
+intel core ultra 9 285hx;Intel Core Ultra 9 285HX;Core Ultra 9 mobile HX;55
+intel core ultra 9 285k;Intel Core Ultra 9 285K;Core Ultra 9;125
+intel core ultra 9 288v;Intel Core Ultra 9 288V;Core Ultra 9 mobile V;30
+intel n100;Intel N100;Core;6
+intel n200;Intel N200;Core;6
+intel pentium g2010;Intel Pentium G2010;Pentium;55
+intel pentium g2020;Intel Pentium G2020;Pentium;55
+intel pentium g2030;Intel Pentium G2030;Pentium;55
+intel pentium g2120;Intel Pentium G2120;Pentium;55
+intel pentium g2130;Intel Pentium G2130;Pentium;55
+intel pentium g2140;Intel Pentium G2140;Pentium;55
+intel pentium g3220;Intel Pentium G3220;Pentium;53
+intel pentium g3240;Intel Pentium G3240;Pentium;53
+intel pentium g3250;Intel Pentium G3250;Pentium;53
+intel pentium g3258;Intel Pentium G3258;Pentium;53
+intel pentium g3260;Intel Pentium G3260;Pentium;53
+intel pentium g3420;Intel Pentium G3420;Pentium;53
+intel pentium g3430;Intel Pentium G3430;Pentium;53
+intel pentium g3440;Intel Pentium G3440;Pentium;53
+intel pentium g3450;Intel Pentium G3450;Pentium;53
+intel pentium g3460;Intel Pentium G3460;Pentium;53
+intel pentium g3470;Intel Pentium G3470;Pentium;53
+intel pentium g4400;Intel Pentium G4400;Pentium;54
+intel pentium g4500;Intel Pentium G4500;Pentium;51
+intel pentium g4520;Intel Pentium G4520;Pentium;51
+intel pentium g4560;Intel Pentium G4560;Pentium;54
+intel pentium g4600;Intel Pentium G4600;Pentium;51
+intel pentium g4620;Intel Pentium G4620;Pentium;51
+intel pentium g5400;Intel Pentium G5400;Pentium;58
+intel pentium g5420;Intel Pentium G5420;Pentium;54
+intel pentium g5500;Intel Pentium G5500;Pentium;65
+intel pentium g5600;Intel Pentium G5600;Pentium;65
+intel pentium g5620;Intel Pentium G5620;Pentium;65
+intel pentium g620;Intel Pentium G620;Pentium;65
+intel pentium g630;Intel Pentium G630;Pentium;65
+intel pentium g640;Intel Pentium G640;Pentium;65
+intel pentium g645;Intel Pentium G645;Pentium;65
+intel pentium g840;Intel Pentium G840;Pentium;65
+intel pentium g850;Intel Pentium G850;Pentium;65
+intel pentium g860;Intel Pentium G860;Pentium;65
+intel pentium g870;Intel Pentium G870;Pentium;65
+intel pentium gold g6400;Intel Pentium Gold G6400;Pentium;58
+intel pentium gold g6405;Intel Pentium Gold G6405;Pentium;58
+intel pentium gold g6500;Intel Pentium Gold G6500;Pentium;58
+intel pentium gold g6505;Intel Pentium Gold G6505;Pentium;58
+intel pentium gold g6600;Intel Pentium Gold G6600;Pentium;58
+intel pentium gold g6605;Intel Pentium Gold G6605;Pentium;58
+intel pentium gold g7400;Intel Pentium Gold G7400;Pentium;46
+intel pentium gold g7400t;Intel Pentium Gold G7400T;Pentium;35
+intel pentium silver j5005;Intel Pentium Silver J5005;Pentium;10
+intel pentium silver n5000;Intel Pentium Silver N5000;Pentium;6
+intel xeon bronze 3104;Intel Xeon Bronze 3104;Xeon;85
+intel xeon bronze 3106;Intel Xeon Bronze 3106;Xeon;85
+intel xeon bronze 3204;Intel Xeon Bronze 3204;Xeon;85
+intel xeon e-2124;Intel Xeon E-2124;Xeon;71
+intel xeon e-2124g;Intel Xeon E-2124G;Xeon;71
+intel xeon e-2134;Intel Xeon E-2134;Xeon;71
+intel xeon e-2136;Intel Xeon E-2136;Xeon;80
+intel xeon e-2144g;Intel Xeon E-2144G;Xeon;71
+intel xeon e-2146g;Intel Xeon E-2146G;Xeon;80
+intel xeon e-2176g;Intel Xeon E-2176G;Xeon;80
+intel xeon e-2186g;Intel Xeon E-2186G;Xeon;95
+intel xeon e-2224;Intel Xeon E-2224;Xeon;71
+intel xeon e-2234;Intel Xeon E-2234;Xeon;71
+intel xeon e-2236;Intel Xeon E-2236;Xeon;80
+intel xeon e-2274g;Intel Xeon E-2274G;Xeon;83
+intel xeon e-2276g;Intel Xeon E-2276G;Xeon;80
+intel xeon e-2278g;Intel Xeon E-2278G;Xeon;80
+intel xeon e3-1220;Intel Xeon E3-1220;Xeon;80
+intel xeon e3-1220 v2;Intel Xeon E3-1220 v2;Xeon;69
+intel xeon e3-1220 v3;Intel Xeon E3-1220 v3;Xeon;80
+intel xeon e3-1220 v5;Intel Xeon E3-1220 v5;Xeon;80
+intel xeon e3-1220 v6;Intel Xeon E3-1220 v6;Xeon;72
+intel xeon e3-1225;Intel Xeon E3-1225;Xeon;95
+intel xeon e3-1225 v2;Intel Xeon E3-1225 v2;Xeon;77
+intel xeon e3-1225 v3;Intel Xeon E3-1225 v3;Xeon;84
+intel xeon e3-1225 v5;Intel Xeon E3-1225 v5;Xeon;80
+intel xeon e3-1225 v6;Intel Xeon E3-1225 v6;Xeon;73
+intel xeon e3-1226 v3;Intel Xeon E3-1226 v3;Xeon;84
+intel xeon e3-1230;Intel Xeon E3-1230;Xeon;80
+intel xeon e3-1230 v2;Intel Xeon E3-1230 v2;Xeon;69
+intel xeon e3-1230 v3;Intel Xeon E3-1230 v3;Xeon;80
+intel xeon e3-1230 v5;Intel Xeon E3-1230 v5;Xeon;80
+intel xeon e3-1230 v6;Intel Xeon E3-1230 v6;Xeon;72
+intel xeon e3-1231 v3;Intel Xeon E3-1231 v3;Xeon;80
+intel xeon e3-1235;Intel Xeon E3-1235;Xeon;95
+intel xeon e3-1240;Intel Xeon E3-1240;Xeon;80
+intel xeon e3-1240 v2;Intel Xeon E3-1240 v2;Xeon;69
+intel xeon e3-1240 v3;Intel Xeon E3-1240 v3;Xeon;80
+intel xeon e3-1240 v5;Intel Xeon E3-1240 v5;Xeon;80
+intel xeon e3-1240 v6;Intel Xeon E3-1240 v6;Xeon;72
+intel xeon e3-1241 v3;Intel Xeon E3-1241 v3;Xeon;80
+intel xeon e3-1245;Intel Xeon E3-1245;Xeon;95
+intel xeon e3-1245 v2;Intel Xeon E3-1245 v2;Xeon;77
+intel xeon e3-1245 v3;Intel Xeon E3-1245 v3;Xeon;84
+intel xeon e3-1245 v5;Intel Xeon E3-1245 v5;Xeon;80
+intel xeon e3-1245 v6;Intel Xeon E3-1245 v6;Xeon;73
+intel xeon e3-1246 v3;Intel Xeon E3-1246 v3;Xeon;84
+intel xeon e3-1270;Intel Xeon E3-1270;Xeon;80
+intel xeon e3-1270 v2;Intel Xeon E3-1270 v2;Xeon;69
+intel xeon e3-1270 v3;Intel Xeon E3-1270 v3;Xeon;80
+intel xeon e3-1270 v5;Intel Xeon E3-1270 v5;Xeon;80
+intel xeon e3-1270 v6;Intel Xeon E3-1270 v6;Xeon;72
+intel xeon e3-1271 v3;Intel Xeon E3-1271 v3;Xeon;80
+intel xeon e3-1275;Intel Xeon E3-1275;Xeon;95
+intel xeon e3-1275 v2;Intel Xeon E3-1275 v2;Xeon;77
+intel xeon e3-1275 v3;Intel Xeon E3-1275 v3;Xeon;84
+intel xeon e3-1275 v5;Intel Xeon E3-1275 v5;Xeon;80
+intel xeon e3-1275 v6;Intel Xeon E3-1275 v6;Xeon;73
+intel xeon e3-1280;Intel Xeon E3-1280;Xeon;95
+intel xeon e3-1280 v3;Intel Xeon E3-1280 v3;Xeon;82
+intel xeon e3-1280 v5;Intel Xeon E3-1280 v5;Xeon;80
+intel xeon e3-1280 v6;Intel Xeon E3-1280 v6;Xeon;72
+intel xeon e3-1281 v3;Intel Xeon E3-1281 v3;Xeon;82
+intel xeon e5-1620;Intel Xeon E5-1620;Xeon;130
+intel xeon e5-1620 v2;Intel Xeon E5-1620 v2;Xeon;130
+intel xeon e5-1620 v3;Intel Xeon E5-1620 v3;Xeon;140
+intel xeon e5-1620 v4;Intel Xeon E5-1620 v4;Xeon;140
+intel xeon e5-1650;Intel Xeon E5-1650;Xeon;130
+intel xeon e5-1650 v2;Intel Xeon E5-1650 v2;Xeon;130
+intel xeon e5-1650 v3;Intel Xeon E5-1650 v3;Xeon;140
+intel xeon e5-1650 v4;Intel Xeon E5-1650 v4;Xeon;140
+intel xeon e5-1660;Intel Xeon E5-1660;Xeon;130
+intel xeon e5-1660 v2;Intel Xeon E5-1660 v2;Xeon;130
+intel xeon e5-1660 v3;Intel Xeon E5-1660 v3;Xeon;140
+intel xeon e5-1660 v4;Intel Xeon E5-1660 v4;Xeon;140
+intel xeon e5-1680 v3;Intel Xeon E5-1680 v3;Xeon;140
+intel xeon e5-1680 v4;Intel Xeon E5-1680 v4;Xeon;140
+intel xeon e5-2603;Intel Xeon E5-2603;Xeon;80
+intel xeon e5-2603 v3;Intel Xeon E5-2603 v3;Xeon;85
+intel xeon e5-2603 v4;Intel Xeon E5-2603 v4;Xeon;85
+intel xeon e5-2609;Intel Xeon E5-2609;Xeon;80
+intel xeon e5-2609 v2;Intel Xeon E5-2609 v2;Xeon;80
+intel xeon e5-2609 v3;Intel Xeon E5-2609 v3;Xeon;85
+intel xeon e5-2609 v4;Intel Xeon E5-2609 v4;Xeon;85
+intel xeon e5-2620;Intel Xeon E5-2620;Xeon;95
+intel xeon e5-2620 v2;Intel Xeon E5-2620 v2;Xeon;80
+intel xeon e5-2620 v3;Intel Xeon E5-2620 v3;Xeon;85
+intel xeon e5-2620 v4;Intel Xeon E5-2620 v4;Xeon;85
+intel xeon e5-2630;Intel Xeon E5-2630;Xeon;95
+intel xeon e5-2630 v2;Intel Xeon E5-2630 v2;Xeon;80
+intel xeon e5-2630 v3;Intel Xeon E5-2630 v3;Xeon;85
+intel xeon e5-2630 v4;Intel Xeon E5-2630 v4;Xeon;85
+intel xeon e5-2640;Intel Xeon E5-2640;Xeon;95
+intel xeon e5-2640 v2;Intel Xeon E5-2640 v2;Xeon;95
+intel xeon e5-2640 v3;Intel Xeon E5-2640 v3;Xeon;90
+intel xeon e5-2640 v4;Intel Xeon E5-2640 v4;Xeon;90
+intel xeon e5-2643;Intel Xeon E5-2643;Xeon;130
+intel xeon e5-2643 v2;Intel Xeon E5-2643 v2;Xeon;130
+intel xeon e5-2643 v3;Intel Xeon E5-2643 v3;Xeon;135
+intel xeon e5-2650;Intel Xeon E5-2650;Xeon;95
+intel xeon e5-2650 v2;Intel Xeon E5-2650 v2;Xeon;95
+intel xeon e5-2650 v3;Intel Xeon E5-2650 v3;Xeon;105
+intel xeon e5-2650 v4;Intel Xeon E5-2650 v4;Xeon;105
+intel xeon e5-2650l v2;Intel Xeon E5-2650L v2;Xeon;70
+intel xeon e5-2650l v3;Intel Xeon E5-2650L v3;Xeon;65
+intel xeon e5-2660;Intel Xeon E5-2660;Xeon;95
+intel xeon e5-2660 v2;Intel Xeon E5-2660 v2;Xeon;95
+intel xeon e5-2660 v3;Intel Xeon E5-2660 v3;Xeon;105
+intel xeon e5-2660 v4;Intel Xeon E5-2660 v4;Xeon;105
+intel xeon e5-2666 v3;Intel Xeon E5-2666 v3;Xeon;135
+intel xeon e5-2667;Intel Xeon E5-2667;Xeon;130
+intel xeon e5-2667 v2;Intel Xeon E5-2667 v2;Xeon;130
+intel xeon e5-2667 v3;Intel Xeon E5-2667 v3;Xeon;135
+intel xeon e5-2667 v4;Intel Xeon E5-2667 v4;Xeon;135
+intel xeon e5-2670;Intel Xeon E5-2670;Xeon;115
+intel xeon e5-2670 v2;Intel Xeon E5-2670 v2;Xeon;115
+intel xeon e5-2670 v3;Intel Xeon E5-2670 v3;Xeon;120
+intel xeon e5-2673 v3;Intel Xeon E5-2673 v3;Xeon;110
+intel xeon e5-2676 v3;Intel Xeon E5-2676 v3;Xeon;120
+intel xeon e5-2678 v3;Intel Xeon E5-2678 v3;Xeon;120
+intel xeon e5-2680;Intel Xeon E5-2680;Xeon;130
+intel xeon e5-2680 v2;Intel Xeon E5-2680 v2;Xeon;115
+intel xeon e5-2680 v3;Intel Xeon E5-2680 v3;Xeon;120
+intel xeon e5-2680 v4;Intel Xeon E5-2680 v4;Xeon;120
+intel xeon e5-2686 v4;Intel Xeon E5-2686 v4;Xeon;145
+intel xeon e5-2687w;Intel Xeon E5-2687W;Xeon;150
+intel xeon e5-2687w v3;Intel Xeon E5-2687W v3;Xeon;160
+intel xeon e5-2690;Intel Xeon E5-2690;Xeon;135
+intel xeon e5-2690 v2;Intel Xeon E5-2690 v2;Xeon;130
+intel xeon e5-2690 v3;Intel Xeon E5-2690 v3;Xeon;135
+intel xeon e5-2690 v4;Intel Xeon E5-2690 v4;Xeon;135
+intel xeon e5-2695 v3;Intel Xeon E5-2695 v3;Xeon;120
+intel xeon e5-2695 v4;Intel Xeon E5-2695 v4;Xeon;120
+intel xeon e5-2696 v3;Intel Xeon E5-2696 v3;Xeon;145
+intel xeon e5-2697 v2;Intel Xeon E5-2697 v2;Xeon;130
+intel xeon e5-2697 v3;Intel Xeon E5-2697 v3;Xeon;145
+intel xeon e5-2697 v4;Intel Xeon E5-2697 v4;Xeon;145
+intel xeon e5-2698 v3;Intel Xeon E5-2698 v3;Xeon;135
+intel xeon e5-2698 v4;Intel Xeon E5-2698 v4;Xeon;135
+intel xeon e5-2699 v3;Intel Xeon E5-2699 v3;Xeon;145
+intel xeon e5-2699 v4;Intel Xeon E5-2699 v4;Xeon;145
+intel xeon e5405;Intel Xeon E5405;Xeon;80
+intel xeon e5410;Intel Xeon E5410;Xeon;80
+intel xeon e5420;Intel Xeon E5420;Xeon;80
+intel xeon e5430;Intel Xeon E5430;Xeon;80
+intel xeon e5440;Intel Xeon E5440;Xeon;80
+intel xeon e5450;Intel Xeon E5450;Xeon;80
+intel xeon e5620;Intel Xeon E5620;Xeon;80
+intel xeon e5630;Intel Xeon E5630;Xeon;80
+intel xeon e5640;Intel Xeon E5640;Xeon;80
+intel xeon e5645;Intel Xeon E5645;Xeon;80
+intel xeon e5649;Intel Xeon E5649;Xeon;80
+intel xeon gold 5118;Intel Xeon Gold 5118;Xeon;105
+intel xeon gold 5120;Intel Xeon Gold 5120;Xeon;105
+intel xeon gold 5218;Intel Xeon Gold 5218;Xeon;125
+intel xeon gold 6130;Intel Xeon Gold 6130;Xeon;125
+intel xeon gold 6132;Intel Xeon Gold 6132;Xeon;140
+intel xeon gold 6138;Intel Xeon Gold 6138;Xeon;125
+intel xeon gold 6140;Intel Xeon Gold 6140;Xeon;140
+intel xeon gold 6148;Intel Xeon Gold 6148;Xeon;150
+intel xeon gold 6230;Intel Xeon Gold 6230;Xeon;125
+intel xeon gold 6240;Intel Xeon Gold 6240;Xeon;150
+intel xeon gold 6248;Intel Xeon Gold 6248;Xeon;150
+intel xeon l5420;Intel Xeon L5420;Xeon;50
+intel xeon l5630;Intel Xeon L5630;Xeon;40
+intel xeon l5640;Intel Xeon L5640;Xeon;60
+intel xeon silver 4108;Intel Xeon Silver 4108;Xeon;85
+intel xeon silver 4110;Intel Xeon Silver 4110;Xeon;85
+intel xeon silver 4112;Intel Xeon Silver 4112;Xeon;85
+intel xeon silver 4114;Intel Xeon Silver 4114;Xeon;85
+intel xeon silver 4116;Intel Xeon Silver 4116;Xeon;85
+intel xeon silver 4208;Intel Xeon Silver 4208;Xeon;85
+intel xeon silver 4210;Intel Xeon Silver 4210;Xeon;85
+intel xeon silver 4214;Intel Xeon Silver 4214;Xeon;85
+intel xeon silver 4216;Intel Xeon Silver 4216;Xeon;100
+intel xeon w-1250;Intel Xeon W-1250;Xeon;80
+intel xeon w-1270;Intel Xeon W-1270;Xeon;80
+intel xeon w-1290;Intel Xeon W-1290;Xeon;80
+intel xeon w-2102;Intel Xeon W-2102;Xeon;120
+intel xeon w-2104;Intel Xeon W-2104;Xeon;120
+intel xeon w-2123;Intel Xeon W-2123;Xeon;120
+intel xeon w-2125;Intel Xeon W-2125;Xeon;120
+intel xeon w-2133;Intel Xeon W-2133;Xeon;140
+intel xeon w-2135;Intel Xeon W-2135;Xeon;140
+intel xeon w-2145;Intel Xeon W-2145;Xeon;140
+intel xeon w-2155;Intel Xeon W-2155;Xeon;140
+intel xeon w-2195;Intel Xeon W-2195;Xeon;140
+intel xeon w-2223;Intel Xeon W-2223;Xeon;120
+intel xeon w-2225;Intel Xeon W-2225;Xeon;105
+intel xeon w-2235;Intel Xeon W-2235;Xeon;130
+intel xeon w-2245;Intel Xeon W-2245;Xeon;155
+intel xeon w-2255;Intel Xeon W-2255;Xeon;165
+intel xeon w-2265;Intel Xeon W-2265;Xeon;165
+intel xeon w-2275;Intel Xeon W-2275;Xeon;165
+intel xeon w-2295;Intel Xeon W-2295;Xeon;165
+intel xeon w3520;Intel Xeon W3520;Xeon;130
+intel xeon w3530;Intel Xeon W3530;Xeon;130
+intel xeon w3550;Intel Xeon W3550;Xeon;130
+intel xeon w3565;Intel Xeon W3565;Xeon;130
+intel xeon w3570;Intel Xeon W3570;Xeon;130
+intel xeon w3580;Intel Xeon W3580;Xeon;130
+intel xeon w3670;Intel Xeon W3670;Xeon;130
+intel xeon w3680;Intel Xeon W3680;Xeon;130
+intel xeon w3690;Intel Xeon W3690;Xeon;130
+intel xeon x3430;Intel Xeon X3430;Xeon;95
+intel xeon x3440;Intel Xeon X3440;Xeon;95
+intel xeon x3450;Intel Xeon X3450;Xeon;95
+intel xeon x3460;Intel Xeon X3460;Xeon;95
+intel xeon x3470;Intel Xeon X3470;Xeon;95
+intel xeon x3480;Intel Xeon X3480;Xeon;95
+intel xeon x5450;Intel Xeon X5450;Xeon;120
+intel xeon x5460;Intel Xeon X5460;Xeon;120
+intel xeon x5470;Intel Xeon X5470;Xeon;120
+intel xeon x5550;Intel Xeon X5550;Xeon;95
+intel xeon x5560;Intel Xeon X5560;Xeon;95
+intel xeon x5570;Intel Xeon X5570;Xeon;95
+intel xeon x5650;Intel Xeon X5650;Xeon;95
+intel xeon x5660;Intel Xeon X5660;Xeon;95
+intel xeon x5670;Intel Xeon X5670;Xeon;95
+intel xeon x5675;Intel Xeon X5675;Xeon;95
+intel xeon x5680;Intel Xeon X5680;Xeon;130
+intel xeon x5690;Intel Xeon X5690;Xeon;130

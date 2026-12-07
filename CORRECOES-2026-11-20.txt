@@ -1,0 +1,317 @@
+CORRECOES APLICADAS - 20/11/2026
+
+1. Tabela Intel adicionada em data/cpus_intel.json (245 modelos/chaves) e fonte editavel em data/cpus_intel.csv.
+2. Normalizacao de CPU agora remove o sufixo generico "CPU". Isso permite casar o nome WMI/LHM
+   "Intel(R) Core(TM) i5-4570 CPU @ 3.20GHz" com a chave "intel core i5-4570".
+3. TDP do Intel Core i5-4570: 84 W.
+4. testar-tudo.ps1 agora verifica a presenca de cpus_intel.json/csv e testa o i5-4570 via CLI.
+5. Pasta temporaria do teste agora usa System.IO.Path.GetTempPath(), limpeza por -LiteralPath e tratamento
+   de excecao, evitando que um caminho temporario ausente interrompa o fim do relatorio.
+6. Criado tools/gerar_json_intel.py para regenerar o JSON a partir do CSV.
+
+Observacao: o ambiente desta sessao nao possui dotnet SDK/Runtime para compilar e executar os testes .NET.
+Os arquivos e o casamento da chave i5-4570 foram validados estaticamente; rode testar-tudo.cmd no Windows
+para confirmar compilacao e autotestes na maquina de desenvolvimento.
+
+CORRECAO COMPLEMENTAR - AVISOS CS8604
+- PlugSelfTest.cs e MultiPlugSelfTest.cs: o parametro detail dos helpers Check agora aceita string? e a exibicao converte null para string.Empty.
+- Isso trata corretamente detalhes opcionais (por exemplo, descricoes e mensagens de erro que podem ser null), sem alterar as condicoes dos testes nem ocultar avisos do compilador.
+
+
+REVISAO DA TABELA INTEL (21/11/2026)
+- Conferidos os TDPs de data/cpus_intel.csv contra os valores oficiais da Intel; 42 modelos estavam com TDP menor que o real (modelos com K de varias geracoes, Ivy Bridge, i9-9900 comum e i5-1340P).
+- Corrigido no CSV e o JSON foi regenerado com tools/gerar_json_intel.py (so o campo tdp mudou; 245 chaves, mesmos nomes).
+- Nao alterados (vale revisar): Pentium/Celeron (varios estao com 65/54 W; os oficiais costumam ser 46 a 58 W) e processadores moveis da serie U com 15 W (alguns tem TDP nominal de 28 W, como o i5-1135G7 e o i7-1165G7).
+- README.md: removido o BOM que tinha sido acrescentado na primeira linha.
+
+Valores alterados:
+Intel Core i3-3220: 65 W -> 55 W
+Intel Core i3-3240: 65 W -> 55 W
+Intel Core i3-3250: 65 W -> 55 W
+Intel Core i5-3330: 95 W -> 77 W
+Intel Core i5-3450: 95 W -> 77 W
+Intel Core i5-3470: 95 W -> 77 W
+Intel Core i5-3470S: 95 W -> 65 W
+Intel Core i5-3550: 95 W -> 77 W
+Intel Core i5-3570: 95 W -> 77 W
+Intel Core i5-3570K: 95 W -> 77 W
+Intel Core i7-3770: 95 W -> 77 W
+Intel Core i7-3770K: 95 W -> 77 W
+Intel Core i5-4690K: 84 W -> 88 W
+Intel Core i7-4790K: 84 W -> 88 W
+Intel Core i3-7350K: 51 W -> 60 W
+Intel Core i5-6600K: 65 W -> 91 W
+Intel Core i5-7600K: 65 W -> 91 W
+Intel Core i7-6700K: 65 W -> 91 W
+Intel Core i7-7700K: 65 W -> 91 W
+Intel Core i3-8300: 65 W -> 62 W
+Intel Core i3-8350K: 65 W -> 91 W
+Intel Core i3-9300: 65 W -> 62 W
+Intel Core i3-9350K: 65 W -> 91 W
+Intel Core i5-8600K: 65 W -> 95 W
+Intel Core i5-9600K: 65 W -> 95 W
+Intel Core i7-8700K: 65 W -> 95 W
+Intel Core i7-9700K: 65 W -> 95 W
+Intel Core i9-9900: 95 W -> 65 W
+Intel Core i5-10600K: 65 W -> 125 W
+Intel Core i5-10600KF: 65 W -> 125 W
+Intel Core i7-10700K: 65 W -> 125 W
+Intel Core i7-10700KF: 65 W -> 125 W
+Intel Core i9-10850K: 65 W -> 125 W
+Intel Core i9-10900K: 65 W -> 125 W
+Intel Core i9-10900KF: 65 W -> 125 W
+Intel Core i5-11600K: 65 W -> 125 W
+Intel Core i5-11600KF: 65 W -> 125 W
+Intel Core i7-11700K: 65 W -> 125 W
+Intel Core i7-11700KF: 65 W -> 125 W
+Intel Core i9-11900K: 65 W -> 125 W
+Intel Core i9-11900KF: 65 W -> 125 W
+Intel Core i5-1340P: 15 W -> 28 W
+
+
+SEGURANCA DAS SENHAS (21/11/2026)
+- Senha e e-mail da conta TP-Link (Tapo) e token do Home Assistant agora ficam criptografados no banco com DPAPI do Windows (usuario atual): arquivo novo src/PowerMonitor.Data/SecretProtector.cs.
+- Banco antigo com texto puro e convertido ao abrir e recebe VACUUM para apagar o texto antigo do arquivo.
+- Valor que nao abre (outro PC/usuario) fica vazio e o painel avisa para informar de novo em Tomadas.
+- ToString de PlugConfig nao mostra mais senha, token nem e-mail.
+- Visao Ciclo da conta: nao insiste mais em 'fim estimado'; usa as datas de leitura informadas.
+- Novos testes em MultiPlugSelfTest (secao 4c): banco criptografado, volta ao abrir, migracao do texto puro, arquivo sem texto antigo, valor que nao abre.
+
+
+22/11/2026 - CABECALHO E CLIQUE NO DIA
+- Cabecalho do Historico: o botao "Ciclo da conta" virou "Ciclo" (a dica continua "Ciclo da conta"); as setas do mes e os botoes tinham 2 px de sobreposicao na largura minima. Relatorio seguinte: 195 de 195.
+- Clique no dia: clicar num dia do calendario com consumo abre a janela "Consumo do dia" (DayDialog.xaml/.cs) com kWh e custo do dia e as 24 barras por hora (medido embaixo, estimado em cima), dica por hora e maior consumo do dia.
+- testar-tudo: 2 verificacoes novas no painel (dia clicavel e janela do dia com 2 horas e 2,000 kWh). Ainda nao compilado pelo autor: a prova e o relatorio.
+
+
+22/11/2026 - ACABAMENTO DO HISTORICO
+- Calendario: o kWh do dia ganha cor pela intensidade em relacao a media dos dias completos do mes (hoje fica de fora): verde = 25% ou mais abaixo, amarelo = 20% ou mais acima, vermelho = 50% ou mais acima. Com menos de 3 dias de referencia nao ha cor. A dica do dia diz quantos % acima ou abaixo da media.
+- Visao Ano: cada mes com dados ganha as bolinhas de origem (laranja = estimado, verde = tomada, as duas = misto), com dica no mes e na linha do cabecalho. Sem linha nova, para a tela continuar cabendo sem rolar.
+- testar-tudo: 2 verificacoes novas no painel (cor por intensidade e origem por mes). Ainda nao compilado pelo autor: a prova e o relatorio.
+
+
+22/11/2026 - REVISAO DA TABELA INTEL (PENTIUM, CELERON, SERIE U) E XEON
+- Corrigidos 21 TDPs: Pentium G4400/G4560 (54 W), G4500/G4520/G4600/G4620 (51 W), G5400 (58 W), G5420 (54 W), Gold G6400/G6500/G6600 (58 W), Gold G7400 (46 W) e G7400T (35 W); Celeron G3900/G3920/G3930 (51 W), G5900/G5920 (58 W), G6900 (46 W); i5-1135G7 e i7-1165G7 (28 W).
+- Removido o "Pentium Gold G7500", que nao existe na linha Alder Lake.
+- Acrescentados 328 modelos (tabela de 245 para 572): 222 Xeon (LGA771 E54xx/X54xx, LGA1366 X56xx/W35xx/L56xx, LGA1156 X34xx, E3 v1 a v6, E5 v1 a v4 com os chineses 2666/2673/2676/2678 v3, E-2100/2200, W-2000/W-1200 e Scalable Bronze/Silver/Gold mais usados), Pentium e Celeron antigos e de baixo consumo (G6xx a G3470, J1900, N4020, N100...) e notebooks (serie U/P/M/QM/HQ).
+- BUG achado e corrigido: o Windows escreve "11th Gen Intel(R) Core(TM) i5-11400" nas Intel de 11a geracao em diante, e o prefixo "NNth Gen" nao era removido, entao essas CPUs nao eram achadas na tabela (caiam no TDP padrao de 65 W). Normalize agora remove o prefixo.
+- BUG achado e corrigido: Xeon E5 de 1a geracao aparece no Windows como "E5-2670 0"; Find agora tenta tambem sem o "0" final.
+- Varios processadores fisicos (servidores com 2 Xeon): o TDP da tabela e de um so; HardwareScanner agora multiplica pelo numero de processadores quando todos tem 4 nucleos ou mais (em maquina virtual cada vCPU costuma ser um "processador" de 1 nucleo, por isso nao multiplica).
+- testar-tudo: 11 verificacoes novas da tabela (Xeon, prefixo "11th/13th Gen", Pentium, Celeron, serie U).
+- Observacao: TDPs conferidos na web: E5-2666 v3 (135 W), E5-2673 v3 (110 W, pela PassMark), E5-2676 v3 e E5-2678 v3 (120 W), E5-2686 v4 (145 W), E5-2687W v3 (160 W), G7400/G6900 (46 W) e G7400T (35 W). Os demais vieram da lista oficial da Intel que o autor conhece, sem conferencia modelo a modelo.
+
+
+22/11/2026 - JANELA LARGA EM DUAS COLUNAS
+- Com a janela de 1320 px de largura ou mais, o consumo (abas) fica na coluna da esquerda e o Historico na da direita; abaixo disso volta para uma coluna (consumo em cima, historico embaixo). Ha folga de 40 px para o layout nao ficar trocando. A troca e automatica (MainWindow.UpdateLayoutMode) e a densidade continua a mesma.
+- testar-tudo: 3 verificacoes novas no painel (lado a lado com 560 px ou mais cada, cabecalho do historico cabe na coluna da direita, volta para uma coluna ao estreitar). Ainda nao compilado pelo autor: a prova e o relatorio.
+
+
+22/11/2026 - ETAPA 1: CARTOES DA JANELA LARGA
+- Novo arquivo MainWindow.Insights.cs e novo InsightMath.cs (Core): consumo por dia (30 dias), comparacao com o periodo anterior e simulacao da conta por bandeira. Aparecem so com a janela larga (1320 px ou mais).
+- Layout: a coluna da esquerda virou LeftStack (abas + LeftExtra) e a da direita RightStack (Historico + RightExtra); na janela estreita a RightStack vai para baixo da esquerda, como antes.
+- Simulacao por bandeira usa AppSettings.EffectiveRateRsKwh com a bandeira trocada (mesma conta do programa) e a projecao do cartao Ciclo da conta (media dos dias com dados x dias do ciclo).
+- Comparacao: so dias completos (hoje fica de fora) e o mesmo numero de dias nos dois periodos; o ciclo anterior e o guardado que termina na vespera, ou um periodo do mesmo tamanho do atual.
+- CLI: --selftest-flagsim, --selftest-prevcycle e --selftest-percent. testar-tudo: 9 verificacoes novas da CLI e 3 do painel (total esperado: 225).
+- Novo arquivo STATUS.txt na raiz: feito, falta e cronograma, atualizado a cada entrega. Ainda nao compilado pelo autor: a prova e o relatorio.
+
+
+23/11/2026 - ETAPA 1b: GRADE ALINHADA, MODOS DO GRAFICO E ENDERECO DA TOMADA
+- MainWindow.xaml: a grade da janela larga virou de verdade em 3 linhas (ViewTabs e HistoryCard na 1; LeftExtra e RightExtra na 2; BottomExtra na 3, ocupando as duas colunas). Na janela estreita nada muda (HistoryCard na linha 2, extras escondidos). Na janela larga o ViewTabs perde a margem de baixo para terminar junto do Historico.
+- UsageView.xaml: a raiz virou Grid e o cartao do grafico por hora ocupa a linha * (a altura que sobrar); o Canvas usa MinHeight em vez de Height (na janela estreita continua com a mesma altura).
+- MainWindow.Insights.cs reescrito: botoes 30 dias / Mes / 12 meses e Origem / Intensidade, cores por intensidade (BarIntensities, mesmas faixas do calendario), legenda que acompanha a cor, rotulos de mes sem o ponto do pt-BR, faixa de bandeiras com tres colunas e aviso quando o periodo anterior nao tem registros.
+- MainWindow.History.cs: OnDayCellClick passou a chamar OpenDayDialogAsync, tambem usado pelas barras do grafico por dia.
+- Endereco da tomada: UsageView.SetLive ganhou o parametro tip; MainWindow mostra "TP-Link Tapo" na tela e deixa "TP-Link Tapo em IP:porta" so na dica. Motivo: o IP e privado e nao e uma brecha por si so, mas nao precisa aparecer em prints.
+- testar-tudo: 10 verificacoes novas no painel (total esperado: 235). Ainda nao compilado pelo autor: a prova e o relatorio.
+
+
+23/11/2026 - ETAPA 1c: ALTURA DA JANELA LARGA
+- A tela cheia de 1080p rolava alguns pixels. Enxugados so os cartoes extras (MainWindow.Insights.cs): canvas do grafico por dia de 130 para 100, margem de cima dos cartoes de 12 para 8, espaco interno de (14,10,14,12) para (14,8,14,8), margem do corpo de 8 para 6, valores das bandeiras de 18 para 16, e espacos menores na barra de botoes, no resumo e na legenda das bandeiras. Economia estimada de cerca de 64 px; a janela estreita nao muda.
+- testar-tudo: 1 verificacao nova no painel (conteudo cabe em 1032 px na janela larga). Total esperado: 236. Ainda nao compilado pelo autor: a prova e o relatorio.
+
+23/11/2026 - ETAPA 2: PERFIL POR HORA
+- PowerMonitor.Core/Billing/UsageCalculator.cs: novo HourProfileBucket (energia, custo, tempo coberto, dias com dado; AvgKwhPerHour = energia / horas registradas, minimo de 60 s) e UsageCalculator.HourProfile(amostras, primeiroDia, dias, tarifa). Parte cada registro na virada de hora (como o Hourly), soma a energia de todas as series e conta o tempo coberto pela uniao dos intervalos (tomadas simultaneas nao contam em dobro).
+- MainWindow.Insights.cs: quarto botao de periodo "Perfil por hora" (tag "profile") no cartao "Consumo por dia"; LoadProfileDataAsync (30 dias anteriores a hoje + hoje), DrawProfileChart (24 barras largas na cor Normal e barras finas de hoje por cima na cor AccentText), OnProfileBarEnter (dica por hora), legenda propria e botoes Origem/Intensidade escondidos no modo. Sem mudanca de altura: mesmo cartao, mesmo canvas de 100 px.
+- testar-tudo: 3 verificacoes novas no painel (conta com registros de mentira; energia por hora e soma contra o banco; 24 faixas, dica e botoes de cor) e 1 ajustada (4 botoes de periodo em vez de 3). Total esperado: 239. Ainda nao compilado pelo autor: a prova e o relatorio.
+
+23/11/2026 - AJUSTE DO ROTULO DO CARTAO DO CICLO
+- MainWindow.xaml.cs (UsageSnapshot): o rotulo do cartao azul passou de "Mes (dia N de T)" para "Ciclo (dia N de T)", porque os valores sao do ciclo da conta, nao do mes de calendario. Sem verificacao nova (total esperado continua 239).
+- Relatorio da Etapa 2 recebido: 239 de 239 OK.
+- Pesquisa (sem codigo): a biblioteca KasaTapoClient so expoe os contadores "energia de hoje" e "energia do mes" da tomada; nao ha historico por hora, dia ou mes. Detalhes no STATUS.txt.
+
+23/11/2026 - ETAPA 3: FUNCAO DE CADA TOMADA E CONSUMO POR FONTE
+- PowerMonitor.Core/Plugs/PlugConfig.cs: novo campo Role (ultimo parametro, padrao "pc") e PlugRoles (Pc, Other, Normalize, Label). Cadastros antigos (sem o campo) viram "Mede o PC". Propriedades MeasuresPc e RoleLabel (fora do JSON).
+- PowerMonitor.Core/Collection/MeasurementEngine.cs: o total passou a ser PC + outros aparelhos. Tomada "Mede o PC" respondendo = PC medido (soma dessas tomadas) + outros aparelhos medidos, sem estimar o PC. Sem tomada "Mede o PC" respondendo = PC estimado (pelo escaneamento) + outros aparelhos medidos (so tomadas de outros aparelhos: estima na hora; tomada do PC cadastrada mas sem resposta: espera as mesmas falhas seguidas de antes). O contador _allFailedLoops virou _pcFailedLoops. A funcao pode mudar com o programa aberto (a assinatura da tomada nao inclui a funcao).
+- PowerMonitor.Core/Billing/UsageCalculator.cs: SourceTotal e BySource (fonte "PC" = estimado + tomadas que medem o PC; cada outro aparelho pelo nome atual; tomada removida como "nome (removida)").
+- PowerMonitor.Desktop: janela da tomada com o campo "Funcao da tomada"; lista de tomadas mostra a funcao; texto ao vivo da aba Geral mostra "Outros aparelhos: ..." com o PC estimado; rosca "Consumo por fonte" em MainWindow.Insights.cs (BuildInsightCards, LoadSourcesAsync, DrawSourceDonut), a direita da simulacao por bandeira, escondida com uma fonte so.
+- PowerMonitor.Cli: --set plug-role "nome" pc|outro; --config mostra "(Tasmota, Outro aparelho)"; novo autoteste --selftest-roles (RolesSelfTest.cs, 17 verificacoes) ligado no testar-tudo como secao 4d.
+- testar-tudo.ps1: secao 4d (autoteste da funcao da tomada) e 2 checagens da CLI. Painel: 5 verificacoes novas. Total esperado: 264.
+- Decisao a validar: a funcao vale a de hoje para todo o historico (trocar a funcao reclassifica os registros daquela tomada na rosca); os totais de kWh e R$ nao mudam, so a divisao por fonte.
+- Ainda nao compilado pelo autor: a prova e o relatorio.
+
+24/11/2026 - ETAPA 3 VALIDADA (264 DE 264) E ETAPA 4a: DIAGNOSTICO DO HISTORICO DA TOMADA
+- Relatorio da Etapa 3 recebido: 264 de 264 OK; usuario instalou e conferiu os dois temas.
+- PowerMonitor.Core/Abstractions/IRawQuerySource.cs: interface para mandar um comando bruto a tomada e receber o JSON cru.
+- PowerMonitor.Core/Plugs/PlugHistoryDiagnostic.cs: monta os 5 pedidos (get_energy_usage; get_energy_data por hora em 7 dias inteiros e nas ultimas 24 horas cheias, por dia desde o inicio do trimestre, por mes desde o inicio do ano; horarios alinhados a meia-noite/hora cheia no fuso do computador) e escreve o relatorio (resposta crua, valores, datas, totais, erros, resumo). Nada e gravado.
+- PowerMonitor.Tapo/TapoClientPowerSource.cs: implementa IRawQuerySource por reflexao no campo privado _transport do KasaDevice (SendAsync(string, CancellationToken)); CheckRawQuerySupport() confere se a biblioteca instalada ainda tem o campo e o metodo.
+- PowerMonitor.Desktop: HistoryDialog (janela com o relatorio, Consultar de novo, Copiar resultado) e botao "Diagnostico do historico" na janela Tomadas (so para tomada Tapo). MainWindow.TestSupport.cs: tomada de mentira dos testes.
+- PowerMonitor.Cli: --tapo-history ["nome"] e autoteste --selftest-history (HistorySelfTest.cs, 12 verificacoes), ligado no testar-tudo como secao 4e. Painel: 2 verificacoes novas. Total esperado: 279.
+- Ainda nao compilado pelo autor: a prova e o relatorio. Nenhuma importacao foi escrita: a Etapa 4b depende do que a tomada devolver.
+
+25/11/2026 - ETAPA 4b: RECUPERAR O HISTORICO DA TOMADA
+- Backup do usuario (PowerMonitor_backup.rar) conferido: igual a ultima entrega (Etapa 4a), relatorio de 279 de 279 OK; sobraram na pasta dele DayDetailWindow.xaml/.cs (sem uso).
+- Diagnostico da P110 (24/11): a tomada devolve contadores, horas (7 dias), dias (trimestre inteiro, 92 valores) e meses (ano inteiro, 12 valores); a serie por hora e alinhada ao comeco do dia pedido, nao ao horario inicial.
+- PowerMonitor.Core/Plugs/PlugHistoryImporter.cs: ImportAsync/RecoverAsync (7 dias inteiros, meia-noite a meia-noite, comparacao hora a hora com o banco, so diferenca positiva, marca Source = "recuperado", regras de seguranca: hora encerrada, 5 min sem cobertura, 3 Wh, relogio ate 10 min, 168 horas). PowerMonitor.Core/Billing/UsageCalculator.cs: HourSlots (energia e tempo coberto por hora, tomadas simultaneas contam o tempo uma vez so).
+- PowerMonitor.Core/Collection/MeasurementEngine.cs: GetRawSource(plugId) entrega a conexao do motor com a tomada (copia publicada a cada sincronizacao; so se a tomada esta respondendo).
+- PowerMonitor.Desktop/MainWindow.Recovery.cs: laco que roda 25 s depois de abrir e a cada 3 h (2 min se a tomada nao respondia), atualiza a tela e mostra "Recuperado da tomada: X kWh em N h" na dica do nome do mes (MainWindow.History.cs).
+- PlugHistoryDiagnostic: "ultimas 24 horas" virou "ontem e hoje (2 dias inteiros)".
+- Testes: --selftest-recovery (RecoverySelfTest.cs, 15 verificacoes, secao 4f do testar-tudo), 2 do painel; HistorySelfTest ajustado para a janela nova. Total esperado: 297.
+- Etapa 4d cancelada. Ainda nao compilado pelo autor: a prova e o relatorio.
+
+25/11/2026 - ETAPA 4b VALIDADA (297 DE 297) E ETAPA 4c: MARCA DE RECUPERADO
+- Print do usuario depois da recuperacao: 19/11 1,24 kWh, 20/11 0,38, 21/11 0,08, 22/11 1,79 (antes 1,17, 0,36, 0,06 e 0,70); a tomada marcava 1,805 kWh no dia 22.
+- PowerMonitor.Core/Billing/UsageCalculator.cs: HourBucket e DayBucket ganharam RecoveredKwh (parte do medido que veio da recuperacao: registros medidos com Source = "recuperado") e DayBucket.HasRecovered; Daily e Hourly preenchem. Nada muda nos totais.
+- PowerMonitor.Desktop: bolinha azul (BarRec, nos dois temas) e dica no dia do calendario (MainWindow.History.cs), item na legenda do calendario (MainWindow.xaml), barras azuis, legenda "Recuperado", texto de origem e dica da hora na janela do dia (DayDialog).
+- Testes: 3 no autoteste da recuperacao (dia, hora e dia misto) e 3 no painel (dias da recuperacao, bolinha e dica, janela do dia). Total esperado: 303.
+- Ainda nao compilado pelo autor: a prova e o relatorio.
+
+25/11/2026 - CORRECAO DA ETAPA 4c (ALTURA DA JANELA)
+- Relatorio da 4c: 303 verificacoes, 301 OK, 2 falhas (janela estreita precisava de 987 px, limite 980). O relatorio anterior pedia 972 px (estreita) e 1010 px (larga): a diferenca de 15 px era a legenda do calendario quebrando em duas linhas depois do item "Recuperado da tomada".
+- MainWindow.xaml: textos da legenda encurtados (Estimado, Medido, Recuperado) com o texto inteiro na dica de cada item. Nenhuma verificacao nova ou removida (total esperado 303).
+- Print do usuario conferido: bolinhas azuis nos dias 18 a 25 e barras azuis na janela do dia 22 ("1,088 kWh recuperados do historico da tomada").
+
+25/11/2026 - ETAPA 4c VALIDADA (303 DE 303) E ETAPA 5: ACABAMENTO
+- Relatorio da correcao da 4c: 303 de 303 OK; janela estreita 972 px (limite 980), larga 1010 px (limite 1032).
+- README.md reescrito (estado atual do programa, comandos da CLI, tomadas e funcao, recuperacao e diagnostico do historico, conta de luz, seguranca, pastas e avisos). Correcoes de conteudo: Tapo agora consta; o token do Home Assistant e criptografado (a frase antiga dizia o contrario); removidas as referencias a criar-solucao.cmd, testar-etapa3 e testar-etapa4.
+- Removidos do zip: criar-solucao.cmd (vazio), testar-etapa3.cmd/.ps1, testar-etapa4.cmd/.ps1 (cobertos pelo testar-tudo) e tools\__pycache__. Novo limpar-sobras.cmd apaga esses arquivos e os DayDetailWindow.xaml/.cs (sem uso) da pasta do usuario, com confirmacao.
+- Program.cs: comentario "usados por testar-etapa4" trocado por "usados pelo testar-tudo" (sem efeito no programa).
+- instalar.cmd, instalar.ps1 e Assets\LEIA-ME.txt revisados, sem mudancas.
+- Total esperado do testar-tudo: 303 (nenhuma verificacao criada ou removida).
+
+
+ETAPA 1 DA NOVA FASE (abas por fonte e linha de tomadas) - 25/11/2026
+- PlugConfig: novos campos Pinned (fixada) e Hidden (oculta), padrao falso. Cadastro antigo abre sem mudanca. Nao entram na
+  assinatura de conexao do MeasurementEngine, entao fixar, ocultar ou renomear nao reinicia a leitura da tomada.
+- Novo Core\Collection\SourceViews.cs com as regras das visoes (sem tela, banco ou tomadas): ModeOf, LayoutOf, ResolveSelection,
+  Filter, BadgeFor, ChipOrder, HiddenPlugs e ShowAllChip. Estimado + Medido = Geral (verificado no autoteste).
+- Novo Cli\SourcesSelfTest.cs (--selftest-sources) com 34 verificacoes, ligado ao testar-tudo.ps1 (secao 4g).
+- Program.cs: registro do comando --selftest-sources.
+- A tela (Desktop) NAO foi alterada nesta etapa.
+Observacao: o ambiente desta sessao nao tem dotnet; rode testar-tudo.cmd para confirmar compilacao e autotestes (esperado 338 de 338).
+
+ETAPA 2 DA NOVA FASE (barra do topo e selo de 3 estados) - 25/11/2026
+- MainWindow.xaml: cabecalho em tres colunas (logo | barra de fontes | controles), com HeaderGrid, HeaderLeft, SourceBar, SourceBarPanel e
+  HeaderRight; o TabControl ganhou SelectionChanged.
+- Novo MainWindow.Sources.cs: barra Geral/Estimado/Medido (RebuildSourceBar, UpdateSourceBar), escolha da visao (SelectSourceView),
+  conjunto de abas pela situacao do momento (CurrentLayout, LayoutKey) e encaixe do cabecalho (UpdateHeaderLayout).
+- MainWindow.xaml.cs: RebuildTabs monta Geral, Estimado, Medido e uma aba por tomada; ApplySnapshot refaz as abas quando o conjunto muda
+  e alimenta as visoes Estimado e Medido; UpdateOriginUi passa a ter tres estados e pinta o cartao do ciclo; RefreshAsync filtra os
+  dados de cada visao pelo SourceViews.Filter.
+- UsageView: cartao do ciclo com SetTone (laranja, verde ou roxo).
+- Themes: HybridBg e HybridText (escuro e claro).
+- Autoteste do painel: 9 verificacoes novas (roxo nos dois temas, aba Medido soma 173 W, troca de visao e selo, hibrido com abas e selo,
+  selo por aba, watts do Geral = PC + tomadas, tom do ciclo, cabecalho na largura padrao e na minima) e 3 ajustadas.
+- Esperado no testar-tudo: 347 de 347.
+
+ETAPA 3 DA NOVA FASE (linha de tomadas) - 26/11/2026
+- Novo PlugChipBar.cs: linha de botoes de tomada feita so em codigo (Todas, tomadas com fixadas primeiro, bolinha de sinal, alfinete,
+  botao +N com lista e busca). Layout automatico: mede os botoes, mostra os que cabem e manda o resto para o +N.
+- App.xaml: o modelo do PmTabControl ganhou o ChipHost (onde fica a linha) e o HeaderPanel das abas passou a ficar sempre escondido.
+- MainWindow.Sources.cs: RebuildChipBar (cria e refaz a linha) e UpdateChipBar (marca a visao escolhida e mostra ou esconde a linha:
+  visivel no Geral e no Medido, escondida no Estimado e sem tomadas). LayoutKey passou a incluir "fixada" (a ordem muda ao fixar).
+- MainWindow.xaml.cs: RebuildTabs monta a linha; ApplySnapshot atualiza a bolinha de cada tomada a cada leitura.
+- Autoteste do painel: 8 verificacoes novas e 1 ajustada. Esperado no testar-tudo: 355 de 355.
+
+ETAPA 4 DA NOVA FASE (interacoes) - 26/11/2026
+- PlugChipBar.cs reescrito: eventos SettingsRequested, PinRequested, HideRequested, ShowRequested e RenameRequested; menu do botao
+  direito (PmContextMenu/PmMenuItem); duplo clique; alfinete no hover com espaco reservado; renomear dentro do botao; botao
+  "Ocultas (n)"; secao "Ocultas" na lista do +N com "Mostrar".
+- Novo PlugSettingsWindow.cs: painel enxuto da tomada (nome + alfinete no cabecalho ao lado do X), salvamento automatico.
+- MainWindow.Sources.cs: ligacao dos eventos da linha e as acoes OpenPlugSettings, UpdatePlugAsync, RenamePlugAsync, SetPlugPinnedAsync
+  e SetPlugHiddenAsync; a linha de tomadas aparece sempre que ha tomadas cadastradas (inclusive todas ocultas), menos no Estimado.
+- Autoteste do painel: 10 verificacoes novas. Esperado no testar-tudo: 365 de 365.
+
+ETAPA 5 DA NOVA FASE (visao hibrida) - 26/11/2026
+- UsageView.xaml: SplitPanel (barra dividida verde/laranja com legenda) dentro do cartao "Agora" e DayBar (barrinha de 3 px) no rodape do
+  cartao "Hoje", sem aumentar a altura. UsageView.xaml.cs: SetSplit, ClearSplit, ShowDayMix, UpdateDayBar; UsageSnapshot com
+  DayMeasuredKwh e DayEstimatedKwh (valores padrao 0).
+- MainWindow.xaml.cs: ApplySnapshot alimenta a barra dividida do Geral no dia hibrido; BuildSnapshot passa o medido e o estimado do dia;
+  UpdateBanner troca o texto do aviso (BannerText) no dia hibrido; AddTab liga a barrinha de Hoje so no Geral.
+- Teste da Etapa 4 corrigido (volta para o Geral antes de esperar o selo Hibrido).
+- Autoteste do painel: 5 verificacoes novas. Esperado no testar-tudo: 370 de 370.
+
+ETAPA 6 DA NOVA FASE (fechamento) - 27/11/2026
+- README: secao "O painel" reescrita para a nova fase (barra de fontes, selo de 3 estados, linha de tomadas com bolinha, alfinete,
+  clique, duplo clique, menu do botao direito, +N com busca, Ocultar e Mostrar, dia hibrido); textos que falavam de "aba da tomada"
+  passaram a falar de botao e linha de tomadas; o autoteste "fontes do painel" entrou na lista do teste geral.
+- STATUS: nova fase marcada como concluida, com o estado atual e a lista de conferencia a olho.
+- Sem alteracao de codigo: o programa e o da Etapa 5 (370 de 370 OK).
+
+ETAPA 7 DA FASE 2 (arquivo de solucao) - 27/11/2026
+- Novo PowerMonitor.sln (formato classico): os 6 projetos (Core, Data, Sensors, Tapo, Cli, Desktop), configuracoes Debug e Release (Any CPU)
+  e a pasta "Itens da solucao" com README, STATUS, CORRECOES e os dois scripts.
+- testar-tudo.ps1: nova compilacao pela solucao (dotnet build PowerMonitor.sln -c Release) e nova conferencia do arquivo PowerMonitor.sln.
+  Esperado: 372 de 372. O instalar.ps1 nao mudou (publica so o projeto Desktop).
+- README: aviso de que o codigo se abre pelo PowerMonitor.sln.
+- Sem alteracao de codigo do programa.
+
+ETAPA 8 DA FASE 2 (instalador com o .NET junto) - 27/11/2026
+- Novo installer\PowerMonitor.iss (Inno Setup 6.3+): instala em C:\PowerMonitor, atalhos (Menu Iniciar e opcional na Area de Trabalho),
+  opcao de abrir ao terminar, pede administrador, pergunta e fecha o programa se estiver aberto (instalar e desinstalar), remove a tarefa
+  "Iniciar com o Windows" ao desinstalar e pergunta (padrao Nao) se apaga o historico em %LOCALAPPDATA%\PowerMonitor. AppId fixo, para a
+  versao nova atualizar a anterior.
+- Novo gerar-instalador.ps1/.cmd: acha o Inno Setup, publica com dotnet publish -r win-x64 --self-contained true (sem PDB), confere que o
+  .NET e a tabela de CPUs entraram, gera installer\saida\PowerMonitor-Setup.exe e guarda o texto em gerar-instalador-log.txt.
+- testar-tudo.ps1: confere a presenca dos tres arquivos novos (esperado 375 de 375). PowerMonitor.sln: os dois arquivos entram nos itens.
+- README: secao "Instalar em outros PCs (instalador)". instalar.cmd e o programa nao mudaram.
+
+ETAPA 8.1 (correcao do instalador) - 27/11/2026
+- installer\PowerMonitor.iss: o item "Abrir o PowerMonitor agora" do [Run] ganhou a flag shellexec. Sem ela, o Inno Setup abre o programa sem
+  elevacao e o Windows recusa (CreateProcess falhou, codigo 740), porque o manifesto do programa exige administrador. Com shellexec abre
+  com o aviso de administrador, como o atalho. A instalacao em si ja funcionava; so a abertura automatica no fim falhava.
+- Achado no primeiro teste em PC sem o .NET (notebook do usuario).
+
+ETAPA 9 DA FASE 2 (autoteste do painel fora do MainWindow) - 27/11/2026
+- MainWindow.xaml.cs: o metodo RunSmokeAsync (autoteste do painel, usado pelo testar-tudo com --smoke) foi movido, sem alterar uma linha,
+  para o novo MainWindow.SmokeTest.cs (partial class MainWindow). O arquivo principal passou de 1912 para 890 linhas e ficou so com o
+  que o painel faz. Conferido por comparacao linha a linha com a Etapa 8.1: metodo e parte de producao identicos.
+- As 152 verificacoes do painel continuam as mesmas; esperado no testar-tudo: 375 de 375 (sem mudanca).
+- Sem alteracao de comportamento do programa.
+
+ETAPA 10 DA FASE 2 (parte 1: ferramenta de analise de codigo sem uso) - 27/11/2026
+- Novo analisar-codigo.ps1/.cmd: compila a solucao do zero em Debug com os analisadores ligados e junta o que eles apontam (IDE0005 usings,
+  IDE0051 membro privado nunca usado, IDE0052 membro privado nunca lido, IDE0059 atribuicao desnecessaria, IDE0060 parametro nao usado,
+  IDE0079 supressao desnecessaria) em analise-resultado.txt. So le: nao altera arquivos do projeto.
+- Novo Directory.Build.props (so age com -p:AnalisarCodigo=true) e analise\codigo.globalconfig (as regras). Nas compilacoes normais nao faz nada.
+- Busca propria por declaracoes com um unico uso no projeto: 8 candidatas, 7 exigidas pelo framework; sobra SampleAggregator.PendingSeconds.
+- Nenhum codigo do programa foi alterado. A limpeza em si (parte 2) depende do analise-resultado.txt.
+
+ETAPA 10 DA FASE 2 (parte 2: resultado da analise e decisao) - 28/11/2026
+- analise-resultado.txt recebido: 12 IDE0005 (usings), 1 IDE0051 (PlugConfig.PrintMembers, falso alarme), 1 IDE0060 (liveWatts), 7 CS1573 (doc).
+- Decisao do usuario: nao mexer no codigo (opcao A). Nenhum arquivo do programa foi alterado nesta parte; so STATUS e este arquivo.
+- Fase 2 concluida (Etapas 7 a 10). Ultima versao completa: PowerMonitor 10.zip (375 de 375 OK).
+
+ETAPA A DA FASE 3 (diagnostico do computador, modo notebook) - 28/11/2026
+- Novo Core\Diagnostics\ComputerDiagnostics.cs: modelos (DiagStatus, DiagItem, ComputerFacts) e a interpretacao pura: nome e tipo do chassi,
+  sugestao de modo (portatil, ou bateria sem chassi informado; nobreak em desktop nao conta), cada linha do diagnostico (CPU, placas de video,
+  bateria tomada/bateria e nivel/taxa, brilho, placa-mae, sonda) e o texto do relatorio.
+- Novo Sensors\ComputerFactsReader.cs: le do Windows o chassi (Win32_SystemEnclosure), tomada/bateria e nivel (GetSystemPowerStatus), taxa de
+  carga e descarga (root\WMI BatteryStatus) e brilho (root\WMI WmiMonitorBrightness). Cada leitura e independente e tolerante a falha; limite
+  de 8 s. A potencia da CPU e da placa de video vem do ultimo calculo por software (sem abrir os sensores de novo).
+- Novo Desktop\DiagnosticWindow.cs (so codigo) e MainWindow.Diagnostic.cs; botao "Diagnostico do computador" no painel da engrenagem
+  (MainWindow.xaml). Atualiza a cada 3 s; "Copiar relatorio" copia o texto.
+- Novo Cli\DiagnosticSelfTest.cs (--selftest-diagnostic, 19 verificacoes), ligado ao testar-tudo (secao 4h); 3 verificacoes novas no
+  autoteste do painel (linhas do diagnostico, janela e relatorio, botao).
+- O calculo e o painel nao mudaram. Esperado no testar-tudo: 398 de 398.
+
+TABELAS DE CPU (revisao das planilhas do usuario) - 03/12/2026
+- data\cpus_intel.csv: +34 notebooks Intel (i5/i7/i9 13a e 14a geracao HX; Core Ultra 5/7/9 das series 200V, 200H, 200HX e 200U). Correcoes feitas na planilha,
+  conferidas no Intel ARK: Core Ultra 7 265H 45 -> 28 W e Core Ultra 9 288V 17 -> 30 W.
+- data\cpus_amd.csv: "RyzenAI Max+ PRO 495" -> "Ryzen AI Max+ PRO 495" (agora casa com o nome do Windows); TDP de 23 CPUs de notebook com faixa cTDP passou do ponto medio
+  para o TDP padrao (ex.: Ryzen 7 7840HS 44,5 -> 35 W); "Athlon  Silver 3050C" sem espaco duplo.
+- data\cpus_amd.json e cpus_intel.json regenerados pelos scripts do projeto: Intel 606 modelos, AMD 737 chaves.
+- testar-tudo.ps1: 8 casos novos de busca de TDP por nome do Windows (esperado 406 de 406). Nenhum codigo do programa foi alterado.
+
+AJUSTE DOS TESTES DE ALTURA PARA TELAS BAIXAS (12.1) - 03/12/2026
+- O teste no notebook (tela 1366x768, janela limitada a 728 px) reprovou 3 verificacoes de "cabe sem rolar" (ciclo da conta, ano e janela padrao), porque o
+  conteudo precisa de 917 px. Nao era defeito do programa. MainWindow.SmokeTest.cs: as 3 verificacoes passam quando a janela fica abaixo de 974 px
+  (tela baixa) e o detalhe diz quanto rola; em tela alta continuam exigindo que caiba. Sem mudanca no programa. Esperado: 406 de 406 no PC.

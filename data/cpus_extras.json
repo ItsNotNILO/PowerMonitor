@@ -1,0 +1,322 @@
+{
+ "intel core i3 530": {
+  "nome": "Intel Core i3-530",
+  "familia": "Core i3",
+  "tdp": 73.0
+ },
+ "intel core i3 540": {
+  "nome": "Intel Core i3-540",
+  "familia": "Core i3",
+  "tdp": 73.0
+ },
+ "intel core i3 550": {
+  "nome": "Intel Core i3-550",
+  "familia": "Core i3",
+  "tdp": 73.0
+ },
+ "intel core i3 560": {
+  "nome": "Intel Core i3-560",
+  "familia": "Core i3",
+  "tdp": 73.0
+ },
+ "intel core i3 m 330": {
+  "nome": "Intel Core i3-330M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3 m 350": {
+  "nome": "Intel Core i3-350M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3 m 370": {
+  "nome": "Intel Core i3-370M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3 m 380": {
+  "nome": "Intel Core i3-380M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3 m 390": {
+  "nome": "Intel Core i3-390M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3 um 330": {
+  "nome": "Intel Core i3-330UM",
+  "familia": "Core i3",
+  "tdp": 18.0
+ },
+ "intel core i3 um 380": {
+  "nome": "Intel Core i3-380UM",
+  "familia": "Core i3",
+  "tdp": 18.0
+ },
+ "intel core i5 650": {
+  "nome": "Intel Core i5-650",
+  "familia": "Core i5",
+  "tdp": 73.0
+ },
+ "intel core i5 655k": {
+  "nome": "Intel Core i5-655K",
+  "familia": "Core i5",
+  "tdp": 73.0
+ },
+ "intel core i5 660": {
+  "nome": "Intel Core i5-660",
+  "familia": "Core i5",
+  "tdp": 73.0
+ },
+ "intel core i5 661": {
+  "nome": "Intel Core i5-661",
+  "familia": "Core i5",
+  "tdp": 87.0
+ },
+ "intel core i5 670": {
+  "nome": "Intel Core i5-670",
+  "familia": "Core i5",
+  "tdp": 73.0
+ },
+ "intel core i5 680": {
+  "nome": "Intel Core i5-680",
+  "familia": "Core i5",
+  "tdp": 73.0
+ },
+ "intel core i5 750": {
+  "nome": "Intel Core i5-750",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5 750s": {
+  "nome": "Intel Core i5-750S",
+  "familia": "Core i5",
+  "tdp": 82.0
+ },
+ "intel core i5 760": {
+  "nome": "Intel Core i5-760",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5 m 430": {
+  "nome": "Intel Core i5-430M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5 m 450": {
+  "nome": "Intel Core i5-450M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5 m 460": {
+  "nome": "Intel Core i5-460M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5 m 480": {
+  "nome": "Intel Core i5-480M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5 m 520": {
+  "nome": "Intel Core i5-520M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5 m 540": {
+  "nome": "Intel Core i5-540M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5 m 560": {
+  "nome": "Intel Core i5-560M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5 m 580": {
+  "nome": "Intel Core i5-580M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5 um 430": {
+  "nome": "Intel Core i5-430UM",
+  "familia": "Core i5",
+  "tdp": 18.0
+ },
+ "intel core i5 um 470": {
+  "nome": "Intel Core i5-470UM",
+  "familia": "Core i5",
+  "tdp": 18.0
+ },
+ "intel core i5 um 520": {
+  "nome": "Intel Core i5-520UM",
+  "familia": "Core i5",
+  "tdp": 18.0
+ },
+ "intel core i5 um 540": {
+  "nome": "Intel Core i5-540UM",
+  "familia": "Core i5",
+  "tdp": 18.0
+ },
+ "intel core i5 um 560": {
+  "nome": "Intel Core i5-560UM",
+  "familia": "Core i5",
+  "tdp": 18.0
+ },
+ "intel core i7 860": {
+  "nome": "Intel Core i7-860",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7 860s": {
+  "nome": "Intel Core i7-860S",
+  "familia": "Core i7",
+  "tdp": 82.0
+ },
+ "intel core i7 870": {
+  "nome": "Intel Core i7-870",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7 870s": {
+  "nome": "Intel Core i7-870S",
+  "familia": "Core i7",
+  "tdp": 82.0
+ },
+ "intel core i7 875k": {
+  "nome": "Intel Core i7-875K",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7 880": {
+  "nome": "Intel Core i7-880",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7 920": {
+  "nome": "Intel Core i7-920",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 930": {
+  "nome": "Intel Core i7-930",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 940": {
+  "nome": "Intel Core i7-940",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 950": {
+  "nome": "Intel Core i7-950",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 960": {
+  "nome": "Intel Core i7-960",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 965": {
+  "nome": "Intel Core i7-965",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 970": {
+  "nome": "Intel Core i7-970",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 975": {
+  "nome": "Intel Core i7-975",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 980": {
+  "nome": "Intel Core i7-980",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 980x": {
+  "nome": "Intel Core i7-980X",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 990x": {
+  "nome": "Intel Core i7-990X",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7 lm 620": {
+  "nome": "Intel Core i7-620LM",
+  "familia": "Core i7",
+  "tdp": 25.0
+ },
+ "intel core i7 lm 640": {
+  "nome": "Intel Core i7-640LM",
+  "familia": "Core i7",
+  "tdp": 25.0
+ },
+ "intel core i7 m 620": {
+  "nome": "Intel Core i7-620M",
+  "familia": "Core i7",
+  "tdp": 35.0
+ },
+ "intel core i7 m 640": {
+  "nome": "Intel Core i7-640M",
+  "familia": "Core i7",
+  "tdp": 35.0
+ },
+ "intel core i7 qm 720": {
+  "nome": "Intel Core i7-720QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7 qm 740": {
+  "nome": "Intel Core i7-740QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7 qm 820": {
+  "nome": "Intel Core i7-820QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7 qm 840": {
+  "nome": "Intel Core i7-840QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7 um 620": {
+  "nome": "Intel Core i7-620UM",
+  "familia": "Core i7",
+  "tdp": 18.0
+ },
+ "intel core i7 um 640": {
+  "nome": "Intel Core i7-640UM",
+  "familia": "Core i7",
+  "tdp": 18.0
+ },
+ "intel core i7 um 660": {
+  "nome": "Intel Core i7-660UM",
+  "familia": "Core i7",
+  "tdp": 18.0
+ },
+ "intel core i7 xm 920": {
+  "nome": "Intel Core i7-920XM",
+  "familia": "Core i7",
+  "tdp": 55.0
+ },
+ "intel core i7 xm 940": {
+  "nome": "Intel Core i7-940XM",
+  "familia": "Core i7",
+  "tdp": 55.0
+ },
+ "ryzen 5 3500x": {
+  "nome": "Ryzen 5 3500X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ }
+}

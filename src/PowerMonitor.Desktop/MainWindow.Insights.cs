@@ -1,0 +1,849 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+using System.Windows.Shapes;
+using PowerMonitor.Core.Billing;
+using PowerMonitor.Core.Models;
+using PowerMonitor.Core.Plugs;
+
+namespace PowerMonitor.Desktop;
+
+// Cartões extras da janela larga: consumo por dia/mês (com modos de período e de cor), comparação com o período anterior
+// e simulação da conta por bandeira.
+public partial class MainWindow
+{
+    private sealed record CompareRow(string Title, int Days, UsageTotals Current, UsageTotals Previous);
+
+    private sealed record SourceSlice(string Name, bool IsPc, double Kwh, double CostRs, double Percent);
+
+    // rosca "Consumo por fonte" (linha 3, ao lado das bandeiras; só aparece com 2 ou mais fontes)
+    private Border _sourceCard = null!;
+    private Canvas _sourceCanvas = null!;
+    private StackPanel _sourceLegend = null!;
+    private readonly List<Button> _sourceButtons = new();
+    private string _sourcePeriod = "cycle";   // "today" (hoje), "month" (mês) ou "cycle" (ciclo da conta)
+    private IReadOnlyList<SourceSlice> _sourceSlices = Array.Empty<SourceSlice>();
+    private static readonly Color[] SourcePalette =
+    {
+        Color.FromRgb(0x37, 0x8A, 0xDD), Color.FromRgb(0x1D, 0x9E, 0x75), Color.FromRgb(0xE3, 0x9A, 0x1B),
+        Color.FromRgb(0x8B, 0x6B, 0xD6), Color.FromRgb(0x8A, 0x8A, 0x85)
+    };
+
+    private readonly SemaphoreSlim _insightsGate = new(1, 1);
+    private bool _insightsBuilt;
+    private string? _insightsError;
+
+    // gráfico principal
+    private string _chartPeriod = "30d";     // "30d" (últimos 30 dias), "month" (mês atual), "12m" (últimos 12 meses) ou "profile" (perfil por hora)
+    private string _chartColor = "origin";   // "origin" (estimado/medido) ou "intensity" (abaixo, normal, acima, bem acima da média)
+    private TextBlock _chartTitle = null!;
+    private StackPanel _chartLegend = null!;
+    private readonly List<Button> _periodButtons = new();
+    private readonly List<Button> _colorButtons = new();
+    private Canvas _dailyCanvas = null!;
+    private Canvas _dailyLabels = null!;
+    private TextBlock _dailyTip = null!;
+    private TextBlock _dailySummary = null!;
+    private DayBucket[] _dailyBuckets = Array.Empty<DayBucket>(); // uma barra por dia (30 dias, mês atual) ou por mês (12 meses)
+    private DateTime[] _barDates = Array.Empty<DateTime>();
+    private int[] _barLevels = Array.Empty<int>();
+    private DateTime _dailyStart = DateTime.Today;
+    private double _dailyAverage;
+    private string _dailyTipDefault = "";
+
+    // perfil por hora: média de cada hora nos 30 dias anteriores a hoje (barras largas) e o de hoje por cima (barras finas)
+    private HourProfileBucket[] _profileAvg = Array.Empty<HourProfileBucket>();
+    private HourProfileBucket[] _profileToday = Array.Empty<HourProfileBucket>();
+    private Border _chartSeparator = null!;
+
+    // comparação e bandeiras
+    private StackPanel _compareBody = null!;
+    private StackPanel _flagBody = null!;
+    private readonly List<CompareRow> _compareRows = new();
+    private IReadOnlyList<FlagCost> _flagRows = Array.Empty<FlagCost>();
+    private double _flagProjectedKwh;
+
+    private static readonly SolidColorBrush LowBarBrush = Frozen(0x2F, 0xB2, 0x6A);
+    private static readonly SolidColorBrush NormalBarBrush = Frozen(0x6C, 0x8E, 0xBF);
+    private static readonly SolidColorBrush HighBarBrush = Frozen(0xE3, 0x9A, 0x1B);
+    private static readonly SolidColorBrush VeryHighBarBrush = Frozen(0xE5, 0x53, 0x4B);
+
+    private static SolidColorBrush Frozen(byte r, byte g, byte b)
+    {
+        var brush = new SolidColorBrush(Color.FromRgb(r, g, b));
+        brush.Freeze();
+        return brush;
+    }
+
+    private static SolidColorBrush IntensityBrush(int level) => level switch
+    {
+        -1 => LowBarBrush,
+        1 => HighBarBrush,
+        2 => VeryHighBarBrush,
+        _ => NormalBarBrush
+    };
+
+    // ---------- construção dos cartões (uma vez só) ----------
+    private void BuildInsightCards()
+    {
+        if (_insightsBuilt) return;
+        _insightsBuilt = true;
+
+        // gráfico por dia/mês (linha 2, coluna da esquerda)
+        _chartLegend = new StackPanel { Orientation = Orientation.Horizontal };
+        var dailyCard = NewInsightCard("Consumo por dia · últimos 30 dias", out var dailyBody, out _chartTitle, _chartLegend);
+        UpdateChartLegend();
+
+        var toolbar = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
+        toolbar.Children.Add(ChartButton("30 dias", "30d", OnChartPeriodClick, _periodButtons));
+        toolbar.Children.Add(ChartButton("Mês", "month", OnChartPeriodClick, _periodButtons));
+        toolbar.Children.Add(ChartButton("12 meses", "12m", OnChartPeriodClick, _periodButtons));
+        toolbar.Children.Add(ChartButton("Perfil por hora", "profile", OnChartPeriodClick, _periodButtons));
+        var separator = new Border { Width = 1, Height = 16, Margin = new Thickness(6, 0, 10, 0) };
+        separator.SetResourceReference(Border.BackgroundProperty, "Line");
+        _chartSeparator = separator;
+        toolbar.Children.Add(separator);
+        toolbar.Children.Add(ChartButton("Origem", "origin", OnChartColorClick, _colorButtons));
+        toolbar.Children.Add(ChartButton("Intensidade", "intensity", OnChartColorClick, _colorButtons));
+        StyleChartButtons();
+
+        _dailyTip = InsightText("", 12, "TextSecondary");
+        _dailyTip.Height = 18;
+        _dailyTip.Margin = new Thickness(0, 0, 0, 4);
+        _dailyCanvas = new Canvas { Height = 100, Background = Brushes.Transparent }; // enxuto para a janela larga caber em 1080p sem rolar
+        _dailyCanvas.SizeChanged += (_, _) => DrawDailyChart();
+        var axis = new Border { Height = 1 };
+        axis.SetResourceReference(Border.BackgroundProperty, "Line");
+        _dailyLabels = new Canvas { Height = 18, Margin = new Thickness(0, 4, 0, 0) };
+        _dailySummary = InsightText("", 12, "TextMuted");
+        _dailySummary.TextWrapping = TextWrapping.Wrap;
+        _dailySummary.Margin = new Thickness(0, 4, 0, 0);
+        dailyBody.Children.Add(toolbar);
+        dailyBody.Children.Add(_dailyTip);
+        dailyBody.Children.Add(_dailyCanvas);
+        dailyBody.Children.Add(axis);
+        dailyBody.Children.Add(_dailyLabels);
+        dailyBody.Children.Add(_dailySummary);
+        LeftExtra.Children.Add(dailyCard);
+
+        // comparação com o período anterior (linha 2, coluna da direita)
+        var compareCard = NewInsightCard("Comparação com o período anterior", out _compareBody, out _, null);
+        RightExtra.Children.Add(compareCard);
+
+        // simulação da conta por bandeira (linha 3, largura toda)
+        var flagCard = NewInsightCard("Simulação da conta por bandeira", out _flagBody, out _, null);
+
+        // consumo por fonte (linha 3, à direita das bandeiras; escondido enquanto houver uma fonte só)
+        var sourceToolbar = new StackPanel { Orientation = Orientation.Horizontal };
+        sourceToolbar.Children.Add(ChartButton("Hoje", "today", OnSourcePeriodClick, _sourceButtons));
+        sourceToolbar.Children.Add(ChartButton("Mês", "month", OnSourcePeriodClick, _sourceButtons));
+        sourceToolbar.Children.Add(ChartButton("Ciclo", "cycle", OnSourcePeriodClick, _sourceButtons));
+        _sourceCard = NewInsightCard("Consumo por fonte", out var sourceBody, out _, sourceToolbar);
+        StyleSourceButtons();
+        _sourceCanvas = new Canvas { Width = 72, Height = 72, VerticalAlignment = VerticalAlignment.Center };
+        _sourceLegend = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) };
+        var sourceRow = new StackPanel { Orientation = Orientation.Horizontal };
+        sourceRow.Children.Add(_sourceCanvas);
+        sourceRow.Children.Add(_sourceLegend);
+        sourceBody.Children.Add(sourceRow);
+        _sourceCard.Width = 420;
+        _sourceCard.Margin = new Thickness(12, 8, 0, 0);
+        _sourceCard.Visibility = Visibility.Collapsed;
+
+        var bottomGrid = new Grid();
+        bottomGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        bottomGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        Grid.SetColumn(_sourceCard, 1);
+        bottomGrid.Children.Add(flagCard);
+        bottomGrid.Children.Add(_sourceCard);
+        BottomExtra.Children.Add(bottomGrid);
+    }
+
+    private static Border NewInsightCard(string title, out StackPanel body, out TextBlock titleBlock, Panel? legend)
+    {
+        titleBlock = InsightText(title, 13, "TextPrimary");
+        titleBlock.FontWeight = FontWeights.Medium;
+        titleBlock.TextTrimming = TextTrimming.CharacterEllipsis;
+        var header = new Grid();
+        header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        header.Children.Add(titleBlock);
+        if (legend is not null)
+        {
+            legend.Margin = new Thickness(12, 0, 0, 0);
+            legend.VerticalAlignment = VerticalAlignment.Center;
+            Grid.SetColumn(legend, 1);
+            header.Children.Add(legend);
+        }
+        body = new StackPanel { Margin = new Thickness(0, 6, 0, 0) };
+        var root = new StackPanel();
+        root.Children.Add(header);
+        root.Children.Add(body);
+        var card = new Border
+        {
+            CornerRadius = new CornerRadius(8),
+            BorderThickness = new Thickness(1),
+            Padding = new Thickness(14, 8, 14, 8),
+            Margin = new Thickness(0, 8, 0, 0),
+            Child = root
+        };
+        card.SetResourceReference(Border.BackgroundProperty, "BgSub");
+        card.SetResourceReference(Border.BorderBrushProperty, "Line");
+        return card;
+    }
+
+    private static TextBlock InsightText(string text, double size, string brushKey, double rightMargin = 0, bool bold = false)
+    {
+        var t = new TextBlock { Text = text, FontSize = size, Margin = new Thickness(0, 0, rightMargin, 0), VerticalAlignment = VerticalAlignment.Center };
+        if (bold) t.FontWeight = FontWeights.Medium;
+        t.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
+        return t;
+    }
+
+    private static FrameworkElement LegendSquare(string brushKey)
+    {
+        var b = new Border { Width = 10, Height = 10, CornerRadius = new CornerRadius(2), Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center };
+        b.SetResourceReference(Border.BackgroundProperty, brushKey);
+        return b;
+    }
+
+    private static FrameworkElement LegendSquare(Brush brush) =>
+        new Border { Width = 10, Height = 10, CornerRadius = new CornerRadius(2), Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center, Background = brush };
+
+    private static Grid InsightGrid(int columns, double firstColumnStars)
+    {
+        var g = new Grid { Margin = new Thickness(0, 6, 0, 0) };
+        g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(firstColumnStars, GridUnitType.Star) });
+        for (var i = 1; i < columns; i++) g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        return g;
+    }
+
+    private static void Put(Grid g, UIElement element, int row, int column)
+    {
+        while (g.RowDefinitions.Count <= row) g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        if (column > 0 && element is FrameworkElement fe) fe.HorizontalAlignment = HorizontalAlignment.Right;
+        Grid.SetRow(element, row);
+        Grid.SetColumn(element, column);
+        g.Children.Add(element);
+    }
+
+    private static string Cap(string text) => text.Length == 0 ? text : char.ToUpper(text[0], Pt) + text[1..];
+
+    // "nov/26": o pt-BR abrevia os meses com ponto ("nov."), que aqui só atrapalharia
+    private static string MonthLabel(DateTime date) => Pt.DateTimeFormat.GetAbbreviatedMonthName(date.Month).TrimEnd('.') + "/" + date.ToString("yy", Pt);
+
+    // ---------- botões de período e de cor ----------
+    private Button ChartButton(string text, string tag, Action<string> onClick, List<Button> list)
+    {
+        var b = new Button { Content = text, Tag = tag, Height = 24, FontSize = 12, Padding = new Thickness(9, 0, 9, 0), Margin = new Thickness(0, 0, 4, 0) };
+        b.Click += (_, _) => onClick(tag);
+        list.Add(b);
+        return b;
+    }
+
+    private void StyleChartButtons()
+    {
+        foreach (var b in _periodButtons) b.Style = (Style)FindResource((string)b.Tag == _chartPeriod ? "AccentButton" : "SoftButton");
+        foreach (var b in _colorButtons) b.Style = (Style)FindResource((string)b.Tag == _chartColor ? "AccentButton" : "SoftButton");
+        // no perfil por hora não há origem/intensidade: os botões de cor saem de cena (a altura da barra de botões não muda)
+        var visibility = _chartPeriod == "profile" ? Visibility.Collapsed : Visibility.Visible;
+        foreach (var b in _colorButtons) b.Visibility = visibility;
+        if (_chartSeparator is not null) _chartSeparator.Visibility = visibility;
+    }
+
+    private void OnChartPeriodClick(string period)
+    {
+        if (_chartPeriod == period) return;
+        _chartPeriod = period;
+        StyleChartButtons();
+        UpdateChartLegend();
+        _ = RefreshInsightsAsync();
+    }
+
+    private void OnChartColorClick(string color)
+    {
+        if (_chartColor == color) return;
+        _chartColor = color;
+        StyleChartButtons();
+        UpdateChartLegend();
+        DrawDailyChart();
+    }
+
+    private void UpdateChartLegend()
+    {
+        _chartLegend.Children.Clear();
+        if (_chartPeriod == "profile")
+        {
+            _chartLegend.Children.Add(LegendSquare(NormalBarBrush));
+            _chartLegend.Children.Add(InsightText("Média 30 dias", 12, "TextSecondary", 12));
+            _chartLegend.Children.Add(LegendSquare("AccentText"));
+            _chartLegend.Children.Add(InsightText("Hoje", 12, "TextSecondary"));
+        }
+        else if (_chartColor == "intensity")
+        {
+            _chartLegend.Children.Add(LegendSquare(LowBarBrush));
+            _chartLegend.Children.Add(InsightText("Baixo", 12, "TextSecondary", 10));
+            _chartLegend.Children.Add(LegendSquare(NormalBarBrush));
+            _chartLegend.Children.Add(InsightText("Normal", 12, "TextSecondary", 10));
+            _chartLegend.Children.Add(LegendSquare(HighBarBrush));
+            _chartLegend.Children.Add(InsightText("Alto", 12, "TextSecondary", 10));
+            _chartLegend.Children.Add(LegendSquare(VeryHighBarBrush));
+            _chartLegend.Children.Add(InsightText("Muito alto", 12, "TextSecondary"));
+        }
+        else
+        {
+            _chartLegend.Children.Add(LegendSquare("BarEst"));
+            _chartLegend.Children.Add(InsightText("Estimado", 12, "TextSecondary", 12));
+            _chartLegend.Children.Add(LegendSquare("BarMea"));
+            _chartLegend.Children.Add(InsightText("Medido", 12, "TextSecondary"));
+        }
+    }
+
+    // ---------- atualização dos dados ----------
+    private async Task RefreshInsightsAsync()
+    {
+        await _insightsGate.WaitAsync();
+        try
+        {
+            if (!_wideLayout) return;
+            BuildInsightCards();
+            _insightsError = null;
+            var now = DateTime.Now;
+            var today = now.Date;
+            var rate = _settings.EffectiveRateRsKwh;
+
+            // 1) gráfico principal, no período escolhido
+            await LoadChartDataAsync(now, rate);
+
+            // 2) mês atual × mês passado e ciclo atual × ciclo anterior (só dias completos, para hoje não puxar a conta para baixo)
+            _compareRows.Clear();
+            var monthStart = new DateTime(today.Year, today.Month, 1);
+            var prevMonth = monthStart.AddMonths(-1);
+            var kMonth = Math.Min(today.Day - 1, DateTime.DaysInMonth(prevMonth.Year, prevMonth.Month));
+            if (kMonth >= 1)
+            {
+                _compareRows.Add(new CompareRow("Mês atual × mês passado", kMonth,
+                    await TotalsAsync(monthStart, kMonth, rate), await TotalsAsync(prevMonth, kMonth, rate)));
+            }
+            var period = BillingCycle.Current(now, _settings);
+            var prevCycle = InsightMath.PreviousCycle(period, _settings);
+            var kCycle = Math.Min(Math.Max(0, period.DayNumber(now) - 1), prevCycle.TotalDays);
+            if (kCycle >= 1)
+            {
+                _compareRows.Add(new CompareRow("Ciclo atual × ciclo anterior", kCycle,
+                    await TotalsAsync(period.Start, kCycle, rate), await TotalsAsync(prevCycle.Start, kCycle, rate)));
+            }
+            _compareBody.Children.Clear();
+            if (_compareRows.Count == 0) _compareBody.Children.Add(InsightText("Ainda não há um dia completo para comparar.", 12, "TextMuted"));
+            foreach (var row in _compareRows) _compareBody.Children.Add(BuildCompareBlock(row));
+
+            // 3) simulação da conta por bandeira (mesma projeção do cartão Ciclo da conta)
+            var cycleRows = await _repo.GetRangeAsync(period.Start, period.EndExclusive);
+            var cycleBuckets = UsageCalculator.Daily(cycleRows, period.Start, period.TotalDays, rate);
+            var cycleWithData = cycleBuckets.Count(b => b.HasData);
+            _flagProjectedKwh = cycleWithData > 0 ? cycleBuckets.Sum(b => b.TotalKwh) / cycleWithData * period.TotalDays : 0;
+            _flagRows = InsightMath.FlagSimulation(_settings, _flagProjectedKwh);
+            BuildFlagBody(period);
+
+            // 4) consumo por fonte (rosca): PC (estimado + tomadas do PC) e cada outro aparelho
+            await LoadSourcesAsync(now, cycleRows, rate);
+        }
+        catch (Exception ex)
+        {
+            _insightsError = ex.Message;
+        }
+        finally
+        {
+            _insightsGate.Release();
+        }
+    }
+
+    // ---------- consumo por fonte (rosca) ----------
+    private void StyleSourceButtons()
+    {
+        foreach (var b in _sourceButtons) b.Style = (Style)FindResource((string)b.Tag == _sourcePeriod ? "AccentButton" : "SoftButton");
+    }
+
+    private void OnSourcePeriodClick(string period)
+    {
+        if (_sourcePeriod == period) return;
+        _sourcePeriod = period;
+        StyleSourceButtons();
+        _ = RefreshInsightsAsync();
+    }
+
+    /// <summary>A rosca só aparece com 2 ou mais fontes: há algum "Outro aparelho" cadastrado ou o ciclo já tem consumo de 2 fontes.</summary>
+    private static bool SourceCardVisible(IReadOnlyList<PlugConfig> plugs, IReadOnlyList<SourceTotal> cycleSources) =>
+        plugs.Any(p => !p.MeasuresPc) || cycleSources.Count >= 2;
+
+    /// <summary>Até 4 fatias: as 3 maiores e, havendo mais fontes, "Outras (n)" com o resto. Os percentuais somam 100.</summary>
+    private static IReadOnlyList<SourceSlice> MakeSourceSlices(IReadOnlyList<SourceTotal> sources)
+    {
+        var total = sources.Sum(t => t.Kwh);
+        if (total <= 0) return Array.Empty<SourceSlice>();
+        const int maxSlices = 4;
+        var ordered = sources.OrderByDescending(t => t.Kwh).ToList();
+        var head = ordered.Count > maxSlices ? ordered.Take(maxSlices - 1).ToList() : ordered;
+        var slices = new List<SourceSlice>();
+        foreach (var item in head) slices.Add(new SourceSlice(item.Name, item.IsPc, item.Kwh, item.CostRs, item.Kwh / total * 100));
+        if (ordered.Count > maxSlices)
+        {
+            var rest = ordered.Skip(maxSlices - 1).ToList();
+            var restKwh = rest.Sum(t => t.Kwh);
+            slices.Add(new SourceSlice("Outras (" + rest.Count + ")", false, restKwh, rest.Sum(t => t.CostRs), restKwh / total * 100));
+        }
+        return slices;
+    }
+
+    private async Task LoadSourcesAsync(DateTime now, IEnumerable<PowerSample> cycleRows, double rate)
+    {
+        var today = now.Date;
+        var cycleSources = UsageCalculator.BySource(cycleRows, _settings.Plugs, rate);
+        if (!SourceCardVisible(_settings.Plugs, cycleSources))
+        {
+            ApplySources(Array.Empty<SourceTotal>(), false);
+            return;
+        }
+        var monthStart = new DateTime(today.Year, today.Month, 1);
+        IReadOnlyList<SourceTotal> shown = _sourcePeriod switch
+        {
+            "today" => UsageCalculator.BySource(await _repo.GetRangeAsync(today, today.AddDays(1)), _settings.Plugs, rate),
+            "month" => UsageCalculator.BySource(await _repo.GetRangeAsync(monthStart, monthStart.AddMonths(1)), _settings.Plugs, rate),
+            _ => cycleSources
+        };
+        ApplySources(shown, true);
+    }
+
+    private void ApplySources(IReadOnlyList<SourceTotal> sources, bool visible)
+    {
+        _sourceCard.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+        _sourceSlices = visible ? MakeSourceSlices(sources) : Array.Empty<SourceSlice>();
+        DrawSourceDonut();
+    }
+
+    private void DrawSourceDonut()
+    {
+        _sourceCanvas.Children.Clear();
+        _sourceLegend.Children.Clear();
+        if (_sourceSlices.Count == 0)
+        {
+            if (_sourceCard.Visibility == Visibility.Visible) _sourceLegend.Children.Add(InsightText("Sem consumo neste período.", 12, "TextMuted"));
+            return;
+        }
+
+        const double outer = 36, inner = 21, center = 36;
+        static Point P(double radius, double degrees) =>
+            new(center + radius * Math.Cos(degrees * Math.PI / 180), center + radius * Math.Sin(degrees * Math.PI / 180));
+
+        var start = -90.0; // a primeira fatia começa no topo, no sentido horário
+        for (var i = 0; i < _sourceSlices.Count; i++)
+        {
+            var slice = _sourceSlices[i];
+            var brush = new SolidColorBrush(SourcePalette[i % SourcePalette.Length]);
+            brush.Freeze();
+            var sweep = Math.Min(359.99, slice.Percent / 100.0 * 360.0);
+            if (sweep > 0.05)
+            {
+                var geometry = new StreamGeometry();
+                using (var ctx = geometry.Open())
+                {
+                    ctx.BeginFigure(P(outer, start), true, true);
+                    ctx.ArcTo(P(outer, start + sweep), new Size(outer, outer), 0, sweep > 180, SweepDirection.Clockwise, true, false);
+                    ctx.LineTo(P(inner, start + sweep), true, false);
+                    ctx.ArcTo(P(inner, start), new Size(inner, inner), 0, sweep > 180, SweepDirection.Counterclockwise, true, false);
+                }
+                geometry.Freeze();
+                _sourceCanvas.Children.Add(new System.Windows.Shapes.Path
+                {
+                    Data = geometry,
+                    Fill = brush,
+                    ToolTip = $"{slice.Name}: {F(slice.Kwh, "0.00")} kWh, {Money(slice.CostRs)} ({F(slice.Percent, "0")}%)"
+                });
+            }
+            start += slice.Percent / 100.0 * 360.0;
+
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 1, 0, 1) };
+            row.Children.Add(LegendSquare(brush));
+            var name = slice.Name.Length > 22 ? slice.Name[..21] + "…" : slice.Name;
+            row.Children.Add(InsightText(name, 12, "TextPrimary", 8, true));
+            row.Children.Add(InsightText($"{F(slice.Kwh, "0.00")} kWh · {Money(slice.CostRs)} · {F(slice.Percent, "0")}%", 12, "TextSecondary"));
+            _sourceLegend.Children.Add(row);
+        }
+    }
+
+    private async Task<UsageTotals> TotalsAsync(DateTime from, int days, double rate) =>
+        UsageCalculator.Totals(await _repo.GetRangeAsync(from.Date, from.Date.AddDays(days)), rate);
+
+    /// <summary>Carrega as barras do período escolhido: 30 dias, mês atual (um bloco por dia) ou 12 meses (um bloco por mês).</summary>
+    private async Task LoadChartDataAsync(DateTime now, double rate)
+    {
+        var today = now.Date;
+        if (_chartPeriod == "profile")
+        {
+            await LoadProfileDataAsync(now, rate);
+            return;
+        }
+        DayBucket[] buckets;
+        DateTime[] dates;
+        int excludeIndex; // a barra em andamento (hoje ou o mês atual) não entra na média das cores
+        string title;
+        string unit;
+        if (_chartPeriod == "12m")
+        {
+            var firstMonth = new DateTime(today.Year, today.Month, 1).AddMonths(-11);
+            var byYear = new Dictionary<int, MonthTotal[]>();
+            foreach (var year in new[] { firstMonth.Year, today.Year }.Distinct()) byYear[year] = await _repo.GetMonthlyAsync(year, rate);
+            dates = Enumerable.Range(0, 12).Select(i => firstMonth.AddMonths(i)).ToArray();
+            buckets = dates.Select(d =>
+            {
+                var m = byYear[d.Year].FirstOrDefault(x => x.Month == d.Month);
+                return m is null ? new DayBucket(0, 0, 0, false, false) : new DayBucket(m.EstimatedKwh, m.MeasuredKwh, m.CostRs, m.EstimatedKwh > 0, m.MeasuredKwh > 0);
+            }).ToArray();
+            excludeIndex = 11;
+            unit = "mês";
+            title = "Consumo por mês · 12 meses · " + Money(buckets.Sum(b => b.CostRs));
+        }
+        else if (_chartPeriod == "month")
+        {
+            var monthStart = new DateTime(today.Year, today.Month, 1);
+            var days = DateTime.DaysInMonth(today.Year, today.Month);
+            var rows = await _repo.GetRangeAsync(monthStart, monthStart.AddMonths(1));
+            buckets = UsageCalculator.Daily(rows, monthStart, days, rate);
+            dates = Enumerable.Range(0, days).Select(i => monthStart.AddDays(i)).ToArray();
+            excludeIndex = today.Day - 1;
+            unit = "dia";
+            title = "Consumo por dia · " + Cap(Pt.DateTimeFormat.GetMonthName(today.Month)) + " de " + today.Year.ToString(Pt);
+        }
+        else
+        {
+            var start = today.AddDays(-29);
+            var rows = await _repo.GetRangeAsync(start, today.AddDays(1));
+            buckets = UsageCalculator.Daily(rows, start, 30, rate);
+            dates = Enumerable.Range(0, 30).Select(i => start.AddDays(i)).ToArray();
+            excludeIndex = 29;
+            unit = "dia";
+            title = "Consumo por dia · últimos 30 dias";
+        }
+
+        _dailyBuckets = buckets;
+        _barDates = dates;
+        _dailyStart = dates[0];
+        _barLevels = BarIntensities(buckets, excludeIndex);
+        _chartTitle.Text = title;
+
+        var withData = buckets.Where(b => b.HasData).ToArray();
+        _dailyAverage = withData.Length > 0 ? withData.Average(b => b.TotalKwh) : 0;
+        var topIndex = -1;
+        for (var i = 0; i < buckets.Length; i++)
+        {
+            if (buckets[i].HasData && (topIndex < 0 || buckets[i].TotalKwh > buckets[topIndex].TotalKwh)) topIndex = i;
+        }
+        _dailyTipDefault = topIndex < 0 ? "Sem registros neste período."
+            : _chartPeriod == "12m" ? "Passe o mouse numa barra para ver o consumo e o custo do mês."
+            : "Passe o mouse numa barra; clique para ver o dia hora a hora.";
+        _dailyTip.Text = _dailyTipDefault;
+
+        var topName = topIndex < 0 ? "" : _chartPeriod == "12m" ? MonthLabel(dates[topIndex]) : dates[topIndex].ToString("dd/MM", Pt);
+        var summary = topIndex < 0 ? "" : "Linha tracejada: média de " + F(_dailyAverage, "0.00") + " kWh por " + unit + " com dados. Maior consumo: "
+                      + topName + ", " + F(buckets[topIndex].TotalKwh, "0.00") + " kWh.";
+        var completeWithData = withData.Length - (excludeIndex >= 0 && excludeIndex < buckets.Length && buckets[excludeIndex].HasData ? 1 : 0);
+        if (_chartColor == "intensity" && completeWithData < 3)
+            summary += " Cores por intensidade precisam de pelo menos 3 " + (unit == "mês" ? "meses completos" : "dias completos") + " com dados.";
+        _dailySummary.Text = summary;
+        DrawDailyChart();
+    }
+
+    /// <summary>
+    /// Perfil por hora: média de cada hora do dia nos 30 dias anteriores a hoje (só o tempo com registro em cada hora)
+    /// e o mesmo cálculo só para hoje, que é desenhado por cima.
+    /// </summary>
+    private async Task LoadProfileDataAsync(DateTime now, double rate)
+    {
+        var today = now.Date;
+        var start = today.AddDays(-30);
+        var previousRows = await _repo.GetRangeAsync(start, today);
+        var todayRows = await _repo.GetRangeAsync(today, today.AddDays(1));
+        _profileAvg = UsageCalculator.HourProfile(previousRows, start, 30, rate);
+        _profileToday = UsageCalculator.HourProfile(todayRows, today, 1, rate);
+        var daysWithData = UsageCalculator.Daily(previousRows, start, 30, rate).Count(b => b.HasData);
+
+        _chartTitle.Text = "Perfil por hora · média dos últimos 30 dias";
+        var peak = -1;
+        for (var h = 0; h < 24; h++)
+        {
+            if (_profileAvg[h].HasData && (peak < 0 || _profileAvg[h].AvgKwhPerHour > _profileAvg[peak].AvgKwhPerHour)) peak = h;
+        }
+        _dailyTipDefault = peak < 0 ? "Sem registros nos dias anteriores a hoje para montar o perfil."
+            : "Passe o mouse numa barra para ver a média da hora e o consumo de hoje.";
+        _dailyTip.Text = _dailyTipDefault;
+        _dailySummary.Text = peak < 0 ? ""
+            : "Média de kWh por hora nos " + daysWithData + (daysWithData == 1 ? " dia" : " dias") + " antes de hoje (só o tempo com registro). Barra fina: hoje. Pico às "
+              + peak.ToString("00", Pt) + "h: " + F(_profileAvg[peak].AvgKwhPerHour, "0.00") + " kWh/h.";
+        DrawDailyChart();
+    }
+
+    private void DrawProfileChart()
+    {
+        var w = _dailyCanvas.ActualWidth;
+        var h = _dailyCanvas.ActualHeight;
+        if (_profileAvg.Length != 24 || _profileToday.Length != 24 || w < 50 || h < 10) return;
+
+        var slot = w / 24;
+        var barW = Math.Max(2, slot - 4);
+        var todayW = Math.Max(2, barW * 0.5);
+        var max = 0.001;
+        for (var i = 0; i < 24; i++) max = Math.Max(max, Math.Max(_profileAvg[i].AvgKwhPerHour, _profileToday[i].AvgKwhPerHour));
+
+        for (var i = 0; i < 24; i++)
+        {
+            if (i % 3 == 0)
+            {
+                var label = InsightText(i + "h", 11, "TextMuted");
+                Canvas.SetLeft(label, Math.Min(i * slot, w - 24));
+                _dailyLabels.Children.Add(label);
+            }
+
+            var hit = new Rectangle { Width = slot, Height = h, Fill = Brushes.Transparent, Tag = i };
+            Canvas.SetLeft(hit, i * slot);
+            Canvas.SetBottom(hit, 0);
+            hit.MouseEnter += OnProfileBarEnter;
+            hit.MouseLeave += (_, _) => _dailyTip.Text = _dailyTipDefault;
+            _dailyCanvas.Children.Add(hit);
+
+            AddInsightBar(_dailyCanvas, i * slot + 2, barW, 0, _profileAvg[i].AvgKwhPerHour / max * (h - 4), NormalBarBrush);
+            AddInsightBar(_dailyCanvas, i * slot + 2 + (barW - todayW) / 2, todayW, 0, _profileToday[i].AvgKwhPerHour / max * (h - 4), "AccentText");
+        }
+    }
+
+    private void OnProfileBarEnter(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: int hour } || hour < 0 || hour > 23 || _profileAvg.Length != 24) return;
+        var avg = _profileAvg[hour];
+        var todayBucket = _profileToday[hour];
+        var name = hour.ToString("00", Pt) + "h–" + ((hour + 1) % 24).ToString("00", Pt) + "h: ";
+        var avgText = avg.HasData
+            ? "média " + F(avg.AvgKwhPerHour, "0.000") + " kWh/h (≈ " + F(avg.AvgWatts, "0") + " W), " + Money(avg.AvgCostPerHour) + "/h"
+            : "sem registros nos dias anteriores";
+        var todayText = todayBucket.HasData ? " · hoje " + F(todayBucket.AvgKwhPerHour, "0.000") + " kWh/h" : " · hoje sem registro";
+        _dailyTip.Text = name + avgText + todayText;
+    }
+
+    /// <summary>
+    /// Nível de cada barra em relação à média das barras completas com dados (a barra em andamento fica de fora):
+    /// -1 abaixo, 0 normal, 1 acima, 2 bem acima. Com menos de 3 barras de referência não há nível (tudo 0), como no calendário.
+    /// </summary>
+    private static int[] BarIntensities(IReadOnlyList<DayBucket> buckets, int excludeIndex)
+    {
+        var levels = new int[buckets.Count];
+        var refs = buckets.Where((b, i) => b.HasData && i != excludeIndex).ToArray();
+        if (refs.Length < 3) return levels;
+        var average = refs.Average(b => b.TotalKwh);
+        for (var i = 0; i < levels.Length; i++)
+        {
+            if (i != excludeIndex && buckets[i].HasData) levels[i] = DayIntensity(buckets[i].TotalKwh, average, refs.Length);
+        }
+        return levels;
+    }
+
+    // ---------- gráfico ----------
+    private void DrawDailyChart()
+    {
+        if (!_insightsBuilt) return;
+        _dailyCanvas.Children.Clear();
+        _dailyLabels.Children.Clear();
+        if (_chartPeriod == "profile")
+        {
+            DrawProfileChart();
+            return;
+        }
+        var n = _dailyBuckets.Length;
+        var w = _dailyCanvas.ActualWidth;
+        var h = _dailyCanvas.ActualHeight;
+        if (n == 0 || w < 50 || h < 10) return;
+
+        var slot = w / n;
+        var barW = Math.Max(2, slot - 3);
+        var max = Math.Max(0.001, _dailyBuckets.Max(b => b.TotalKwh));
+        var byMonth = _chartPeriod == "12m";
+
+        for (var i = 0; i < n; i++)
+        {
+            var date = _barDates[i];
+            var bucket = _dailyBuckets[i];
+
+            if (byMonth || i % 5 == 0 || i == n - 1)
+            {
+                var label = InsightText(byMonth ? MonthLabel(date) : date.ToString("dd/MM", Pt), 11, "TextMuted");
+                Canvas.SetLeft(label, Math.Min(i * slot, w - 34));
+                _dailyLabels.Children.Add(label);
+            }
+
+            // área invisível da barra inteira: a dica funciona também sem registro, e (por dia) o clique abre o dia hora a hora
+            var hit = new Rectangle { Width = slot, Height = h, Fill = Brushes.Transparent, Tag = i };
+            Canvas.SetLeft(hit, i * slot);
+            Canvas.SetBottom(hit, 0);
+            hit.MouseEnter += OnDailyBarEnter;
+            hit.MouseLeave += (_, _) => _dailyTip.Text = _dailyTipDefault;
+            if (bucket.HasData && !byMonth)
+            {
+                hit.Cursor = System.Windows.Input.Cursors.Hand;
+                hit.MouseLeftButtonUp += (_, _) => _ = OpenDayDialogAsync(date);
+            }
+            _dailyCanvas.Children.Add(hit);
+
+            var left = i * slot + 1.5;
+            if (_chartColor == "intensity")
+            {
+                AddInsightBar(_dailyCanvas, left, barW, 0, bucket.TotalKwh / max * (h - 4), IntensityBrush(_barLevels[i]));
+            }
+            else
+            {
+                var measuredH = bucket.MeasuredKwh / max * (h - 4);
+                var estimatedH = bucket.EstimatedKwh / max * (h - 4);
+                AddInsightBar(_dailyCanvas, left, barW, 0, measuredH, "BarMea");
+                AddInsightBar(_dailyCanvas, left, barW, measuredH, estimatedH, "BarEst");
+            }
+        }
+
+        if (_dailyAverage > 0)
+        {
+            var y = h - _dailyAverage / max * (h - 4);
+            var line = new Line { X1 = 0, X2 = w, Y1 = y, Y2 = y, StrokeThickness = 1, StrokeDashArray = new DoubleCollection { 4, 3 }, IsHitTestVisible = false };
+            line.SetResourceReference(Shape.StrokeProperty, "TextMuted");
+            _dailyCanvas.Children.Add(line);
+        }
+    }
+
+    private static void AddInsightBar(Canvas canvas, double left, double barW, double bottom, double height, string brushKey)
+    {
+        var rect = NewBar(left, barW, bottom, height);
+        if (rect is null) return;
+        rect.SetResourceReference(Shape.FillProperty, brushKey);
+        canvas.Children.Add(rect);
+    }
+
+    private static void AddInsightBar(Canvas canvas, double left, double barW, double bottom, double height, Brush fill)
+    {
+        var rect = NewBar(left, barW, bottom, height);
+        if (rect is null) return;
+        rect.Fill = fill;
+        canvas.Children.Add(rect);
+    }
+
+    private static Rectangle? NewBar(double left, double barW, double bottom, double height)
+    {
+        if (height <= 0) return null;
+        var rect = new Rectangle { Width = barW, Height = Math.Max(1.0, height), RadiusX = 2, RadiusY = 2, IsHitTestVisible = false };
+        Canvas.SetLeft(rect, left);
+        Canvas.SetBottom(rect, bottom);
+        return rect;
+    }
+
+    private void OnDailyBarEnter(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: int index } || index < 0 || index >= _dailyBuckets.Length) return;
+        var b = _dailyBuckets[index];
+        var date = _barDates[index];
+        var name = _chartPeriod == "12m" ? Cap(date.ToString("MMMM 'de' yyyy", Pt)) : date.ToString("ddd dd/MM", Pt);
+        _dailyTip.Text = b.HasData ? name + ": " + F(b.TotalKwh, "0.000") + " kWh, " + Money(b.CostRs) : name + ": sem registro";
+    }
+
+    // ---------- comparação com o período anterior ----------
+    private StackPanel BuildCompareBlock(CompareRow row)
+    {
+        var block = new StackPanel { Margin = new Thickness(0, 0, 0, 8) };
+        block.Children.Add(InsightText(row.Title, 12, "TextPrimary", 0, true));
+        block.Children.Add(InsightText("Primeiros " + row.Days + (row.Days == 1 ? " dia completo" : " dias completos") + " de cada período", 11, "TextMuted"));
+
+        if (row.Previous.Samples == 0 || row.Previous.TotalKwh <= 0)
+        {
+            var now = InsightText("Atual: " + F(row.Current.TotalKwh, "0.00") + " kWh · " + Money(row.Current.CostRs), 12, "TextPrimary");
+            now.Margin = new Thickness(0, 6, 0, 0);
+            block.Children.Add(now);
+            var none = InsightText("Sem registros no período anterior para comparar. Quando houver, a variação aparece aqui.", 12, "TextMuted");
+            none.TextWrapping = TextWrapping.Wrap;
+            none.Margin = new Thickness(0, 2, 0, 0);
+            block.Children.Add(none);
+            return block;
+        }
+
+        var g = InsightGrid(4, 1.0);
+        Put(g, InsightText("", 11, "TextMuted"), 0, 0);
+        Put(g, InsightText("Atual", 11, "TextMuted"), 0, 1);
+        Put(g, InsightText("Anterior", 11, "TextMuted"), 0, 2);
+        Put(g, InsightText("Variação", 11, "TextMuted"), 0, 3);
+        Put(g, InsightText("Consumo", 12, "TextSecondary"), 1, 0);
+        Put(g, InsightText(F(row.Current.TotalKwh, "0.00") + " kWh", 12, "TextPrimary"), 1, 1);
+        Put(g, InsightText(F(row.Previous.TotalKwh, "0.00") + " kWh", 12, "TextPrimary"), 1, 2);
+        Put(g, DeltaText(row.Current.TotalKwh, row.Previous.TotalKwh), 1, 3);
+        Put(g, InsightText("Custo", 12, "TextSecondary"), 2, 0);
+        Put(g, InsightText(Money(row.Current.CostRs), 12, "TextPrimary"), 2, 1);
+        Put(g, InsightText(Money(row.Previous.CostRs), 12, "TextPrimary"), 2, 2);
+        Put(g, DeltaText(row.Current.CostRs, row.Previous.CostRs), 2, 3);
+        block.Children.Add(g);
+        return block;
+    }
+
+    // consumo maior que o período anterior fica vermelho, menor fica verde, e variação pequena é "igual"
+    private static TextBlock DeltaText(double current, double previous)
+    {
+        var pct = InsightMath.PercentChange(current, previous);
+        if (pct is null) return InsightText("—", 12, "TextMuted");
+        if (Math.Abs(pct.Value) < 3) return InsightText("≈ igual", 12, "TextSecondary");
+        var up = pct.Value > 0;
+        return InsightText((up ? "+" : "−") + F(Math.Abs(pct.Value), "0") + "%", 12, up ? "ErrText" : "OkText", 0, true);
+    }
+
+    // ---------- simulação por bandeira (faixa na largura toda) ----------
+    private void BuildFlagBody(BillingPeriod period)
+    {
+        _flagBody.Children.Clear();
+        string? message = null;
+        if (_settings.RateIncludesAll) message = "A tarifa informada já inclui a bandeira e os tributos, então não dá para separar a bandeira. Para simular, informe a tarifa sem bandeira em Impostos.";
+        else if (_settings.TariffRsKwh <= 0) message = "Informe a tarifa em Impostos para simular a conta em cada bandeira.";
+        else if (_flagRows.Count == 0) message = "Ainda não há medições neste ciclo para projetar a conta.";
+        if (message is not null)
+        {
+            var text = InsightText(message, 12, "TextMuted");
+            text.TextWrapping = TextWrapping.Wrap;
+            _flagBody.Children.Add(text);
+            return;
+        }
+
+        var strip = new UniformGrid { Columns = 3 };
+        var green = _flagRows[0].CostRs;
+        for (var i = 0; i < _flagRows.Count; i++)
+        {
+            var flag = _flagRows[i];
+            var inUse = _settings.ActiveFlag == flag.Key;
+            var cell = new StackPanel { Margin = new Thickness(i == 0 ? 0 : 12, 0, 0, 0) };
+
+            var head = new StackPanel { Orientation = Orientation.Horizontal };
+            var dot = new Ellipse { Width = 9, Height = 9, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center };
+            dot.Fill = new SolidColorBrush(flag.Key switch
+            {
+                "green" => Color.FromRgb(0x2E, 0xE8, 0x6A),
+                "yellow" => Color.FromRgb(0xFF, 0xD6, 0x0A),
+                _ => Color.FromRgb(0xFF, 0x45, 0x3A)
+            });
+            head.Children.Add(dot);
+            head.Children.Add(InsightText(flag.Label + (inUse ? " · em uso" : ""), 12, "TextPrimary", 0, inUse));
+            cell.Children.Add(head);
+
+            var cost = InsightText(Money(flag.CostRs), 16, "TextPrimary", 0, true);
+            cost.Margin = new Thickness(0, 2, 0, 0);
+            cell.Children.Add(cost);
+            cell.Children.Add(InsightText("R$ " + F(flag.RateRsKwh, "0.0000") + "/kWh" + (i == 0 ? "" : " · + " + Money(flag.CostRs - green) + " sobre a verde"), 11, "TextMuted"));
+            strip.Children.Add(cell);
+        }
+        _flagBody.Children.Add(strip);
+
+        var caption = InsightText(
+            "Projeção do ciclo de " + period.Start.ToString("dd/MM", Pt) + " a " + period.EndInclusive.ToString("dd/MM", Pt) + ": " + F(_flagProjectedKwh, "0.0")
+            + " kWh (média dos dias com dados vezes os dias do ciclo). Preços com ICMS e PIS/COFINS embutidos.", 11, "TextMuted");
+        caption.TextWrapping = TextWrapping.Wrap;
+        caption.Margin = new Thickness(0, 4, 0, 0);
+        _flagBody.Children.Add(caption);
+    }
+}

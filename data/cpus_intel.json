@@ -1,0 +1,3387 @@
+{
+ "intel celeron g1610": {
+  "nome": "Intel Celeron G1610",
+  "familia": "Celeron",
+  "tdp": 55.0
+ },
+ "intel celeron g1620": {
+  "nome": "Intel Celeron G1620",
+  "familia": "Celeron",
+  "tdp": 55.0
+ },
+ "intel celeron g1630": {
+  "nome": "Intel Celeron G1630",
+  "familia": "Celeron",
+  "tdp": 55.0
+ },
+ "intel celeron g1820": {
+  "nome": "Intel Celeron G1820",
+  "familia": "Celeron",
+  "tdp": 53.0
+ },
+ "intel celeron g1830": {
+  "nome": "Intel Celeron G1830",
+  "familia": "Celeron",
+  "tdp": 53.0
+ },
+ "intel celeron g1840": {
+  "nome": "Intel Celeron G1840",
+  "familia": "Celeron",
+  "tdp": 53.0
+ },
+ "intel celeron g1850": {
+  "nome": "Intel Celeron G1850",
+  "familia": "Celeron",
+  "tdp": 53.0
+ },
+ "intel celeron g3900": {
+  "nome": "Intel Celeron G3900",
+  "familia": "Celeron",
+  "tdp": 51.0
+ },
+ "intel celeron g3920": {
+  "nome": "Intel Celeron G3920",
+  "familia": "Celeron",
+  "tdp": 51.0
+ },
+ "intel celeron g3930": {
+  "nome": "Intel Celeron G3930",
+  "familia": "Celeron",
+  "tdp": 51.0
+ },
+ "intel celeron g3950": {
+  "nome": "Intel Celeron G3950",
+  "familia": "Celeron",
+  "tdp": 51.0
+ },
+ "intel celeron g4900": {
+  "nome": "Intel Celeron G4900",
+  "familia": "Celeron",
+  "tdp": 54.0
+ },
+ "intel celeron g4920": {
+  "nome": "Intel Celeron G4920",
+  "familia": "Celeron",
+  "tdp": 54.0
+ },
+ "intel celeron g530": {
+  "nome": "Intel Celeron G530",
+  "familia": "Celeron",
+  "tdp": 65.0
+ },
+ "intel celeron g540": {
+  "nome": "Intel Celeron G540",
+  "familia": "Celeron",
+  "tdp": 65.0
+ },
+ "intel celeron g550": {
+  "nome": "Intel Celeron G550",
+  "familia": "Celeron",
+  "tdp": 65.0
+ },
+ "intel celeron g5900": {
+  "nome": "Intel Celeron G5900",
+  "familia": "Celeron",
+  "tdp": 58.0
+ },
+ "intel celeron g5920": {
+  "nome": "Intel Celeron G5920",
+  "familia": "Celeron",
+  "tdp": 58.0
+ },
+ "intel celeron g6900": {
+  "nome": "Intel Celeron G6900",
+  "familia": "Celeron",
+  "tdp": 46.0
+ },
+ "intel celeron j1800": {
+  "nome": "Intel Celeron J1800",
+  "familia": "Celeron",
+  "tdp": 10.0
+ },
+ "intel celeron j1900": {
+  "nome": "Intel Celeron J1900",
+  "familia": "Celeron",
+  "tdp": 10.0
+ },
+ "intel celeron j4005": {
+  "nome": "Intel Celeron J4005",
+  "familia": "Celeron",
+  "tdp": 10.0
+ },
+ "intel celeron j4105": {
+  "nome": "Intel Celeron J4105",
+  "familia": "Celeron",
+  "tdp": 10.0
+ },
+ "intel celeron j4125": {
+  "nome": "Intel Celeron J4125",
+  "familia": "Celeron",
+  "tdp": 10.0
+ },
+ "intel celeron n4000": {
+  "nome": "Intel Celeron N4000",
+  "familia": "Celeron",
+  "tdp": 6.0
+ },
+ "intel celeron n4020": {
+  "nome": "Intel Celeron N4020",
+  "familia": "Celeron",
+  "tdp": 6.0
+ },
+ "intel celeron n4100": {
+  "nome": "Intel Celeron N4100",
+  "familia": "Celeron",
+  "tdp": 6.0
+ },
+ "intel celeron n5095": {
+  "nome": "Intel Celeron N5095",
+  "familia": "Celeron",
+  "tdp": 15.0
+ },
+ "intel celeron n5105": {
+  "nome": "Intel Celeron N5105",
+  "familia": "Celeron",
+  "tdp": 10.0
+ },
+ "intel core i3-1005g1": {
+  "nome": "Intel Core i3-1005G1",
+  "familia": "Core i3",
+  "tdp": 15.0
+ },
+ "intel core i3-10100": {
+  "nome": "Intel Core i3-10100",
+  "familia": "Core i3",
+  "tdp": 65.0
+ },
+ "intel core i3-10100f": {
+  "nome": "Intel Core i3-10100F",
+  "familia": "Core i3",
+  "tdp": 65.0
+ },
+ "intel core i3-10110u": {
+  "nome": "Intel Core i3-10110U",
+  "familia": "Core i3",
+  "tdp": 15.0
+ },
+ "intel core i3-10300": {
+  "nome": "Intel Core i3-10300",
+  "familia": "Core i3",
+  "tdp": 65.0
+ },
+ "intel core i3-10320": {
+  "nome": "Intel Core i3-10320",
+  "familia": "Core i3",
+  "tdp": 65.0
+ },
+ "intel core i3-1115g4": {
+  "nome": "Intel Core i3-1115G4",
+  "familia": "Core i3",
+  "tdp": 28.0
+ },
+ "intel core i3-1125g4": {
+  "nome": "Intel Core i3-1125G4",
+  "familia": "Core i3",
+  "tdp": 28.0
+ },
+ "intel core i3-12100": {
+  "nome": "Intel Core i3-12100",
+  "familia": "Core i3",
+  "tdp": 60.0
+ },
+ "intel core i3-12100f": {
+  "nome": "Intel Core i3-12100F",
+  "familia": "Core i3",
+  "tdp": 58.0
+ },
+ "intel core i3-12300": {
+  "nome": "Intel Core i3-12300",
+  "familia": "Core i3",
+  "tdp": 60.0
+ },
+ "intel core i3-13100": {
+  "nome": "Intel Core i3-13100",
+  "familia": "Core i3",
+  "tdp": 60.0
+ },
+ "intel core i3-13100f": {
+  "nome": "Intel Core i3-13100F",
+  "familia": "Core i3",
+  "tdp": 58.0
+ },
+ "intel core i3-14100f": {
+  "nome": "Intel Core i3-14100F",
+  "familia": "Core i3",
+  "tdp": 58.0
+ },
+ "intel core i3-2100": {
+  "nome": "Intel Core i3-2100",
+  "familia": "Core i3",
+  "tdp": 65.0
+ },
+ "intel core i3-2120": {
+  "nome": "Intel Core i3-2120",
+  "familia": "Core i3",
+  "tdp": 65.0
+ },
+ "intel core i3-2130": {
+  "nome": "Intel Core i3-2130",
+  "familia": "Core i3",
+  "tdp": 65.0
+ },
+ "intel core i3-2310m": {
+  "nome": "Intel Core i3-2310M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3-2330m": {
+  "nome": "Intel Core i3-2330M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3-3110m": {
+  "nome": "Intel Core i3-3110M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3-3220": {
+  "nome": "Intel Core i3-3220",
+  "familia": "Core i3",
+  "tdp": 55.0
+ },
+ "intel core i3-3240": {
+  "nome": "Intel Core i3-3240",
+  "familia": "Core i3",
+  "tdp": 55.0
+ },
+ "intel core i3-3250": {
+  "nome": "Intel Core i3-3250",
+  "familia": "Core i3",
+  "tdp": 55.0
+ },
+ "intel core i3-330m": {
+  "nome": "Intel Core i3-330M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3-330um": {
+  "nome": "Intel Core i3-330UM",
+  "familia": "Core i3",
+  "tdp": 18.0
+ },
+ "intel core i3-350m": {
+  "nome": "Intel Core i3-350M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3-370m": {
+  "nome": "Intel Core i3-370M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3-380m": {
+  "nome": "Intel Core i3-380M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3-380um": {
+  "nome": "Intel Core i3-380UM",
+  "familia": "Core i3",
+  "tdp": 18.0
+ },
+ "intel core i3-390m": {
+  "nome": "Intel Core i3-390M",
+  "familia": "Core i3",
+  "tdp": 35.0
+ },
+ "intel core i3-4000m": {
+  "nome": "Intel Core i3-4000M",
+  "familia": "Core i3",
+  "tdp": 37.0
+ },
+ "intel core i3-4005u": {
+  "nome": "Intel Core i3-4005U",
+  "familia": "Core i3",
+  "tdp": 15.0
+ },
+ "intel core i3-4130": {
+  "nome": "Intel Core i3-4130",
+  "familia": "Core i3",
+  "tdp": 54.0
+ },
+ "intel core i3-4150": {
+  "nome": "Intel Core i3-4150",
+  "familia": "Core i3",
+  "tdp": 54.0
+ },
+ "intel core i3-4160": {
+  "nome": "Intel Core i3-4160",
+  "familia": "Core i3",
+  "tdp": 54.0
+ },
+ "intel core i3-4170": {
+  "nome": "Intel Core i3-4170",
+  "familia": "Core i3",
+  "tdp": 54.0
+ },
+ "intel core i3-4330": {
+  "nome": "Intel Core i3-4330",
+  "familia": "Core i3",
+  "tdp": 54.0
+ },
+ "intel core i3-4350": {
+  "nome": "Intel Core i3-4350",
+  "familia": "Core i3",
+  "tdp": 54.0
+ },
+ "intel core i3-4360": {
+  "nome": "Intel Core i3-4360",
+  "familia": "Core i3",
+  "tdp": 54.0
+ },
+ "intel core i3-530": {
+  "nome": "Intel Core i3-530",
+  "familia": "Core i3",
+  "tdp": 73.0
+ },
+ "intel core i3-540": {
+  "nome": "Intel Core i3-540",
+  "familia": "Core i3",
+  "tdp": 73.0
+ },
+ "intel core i3-550": {
+  "nome": "Intel Core i3-550",
+  "familia": "Core i3",
+  "tdp": 73.0
+ },
+ "intel core i3-560": {
+  "nome": "Intel Core i3-560",
+  "familia": "Core i3",
+  "tdp": 73.0
+ },
+ "intel core i3-6100": {
+  "nome": "Intel Core i3-6100",
+  "familia": "Core i3",
+  "tdp": 51.0
+ },
+ "intel core i3-6100u": {
+  "nome": "Intel Core i3-6100U",
+  "familia": "Core i3",
+  "tdp": 15.0
+ },
+ "intel core i3-6300": {
+  "nome": "Intel Core i3-6300",
+  "familia": "Core i3",
+  "tdp": 51.0
+ },
+ "intel core i3-6320": {
+  "nome": "Intel Core i3-6320",
+  "familia": "Core i3",
+  "tdp": 51.0
+ },
+ "intel core i3-7100": {
+  "nome": "Intel Core i3-7100",
+  "familia": "Core i3",
+  "tdp": 51.0
+ },
+ "intel core i3-7100u": {
+  "nome": "Intel Core i3-7100U",
+  "familia": "Core i3",
+  "tdp": 15.0
+ },
+ "intel core i3-7300": {
+  "nome": "Intel Core i3-7300",
+  "familia": "Core i3",
+  "tdp": 51.0
+ },
+ "intel core i3-7320": {
+  "nome": "Intel Core i3-7320",
+  "familia": "Core i3",
+  "tdp": 51.0
+ },
+ "intel core i3-7350k": {
+  "nome": "Intel Core i3-7350K",
+  "familia": "Core i3",
+  "tdp": 60.0
+ },
+ "intel core i3-8100": {
+  "nome": "Intel Core i3-8100",
+  "familia": "Core i3",
+  "tdp": 65.0
+ },
+ "intel core i3-8130u": {
+  "nome": "Intel Core i3-8130U",
+  "familia": "Core i3",
+  "tdp": 15.0
+ },
+ "intel core i3-8300": {
+  "nome": "Intel Core i3-8300",
+  "familia": "Core i3",
+  "tdp": 62.0
+ },
+ "intel core i3-8350k": {
+  "nome": "Intel Core i3-8350K",
+  "familia": "Core i3",
+  "tdp": 91.0
+ },
+ "intel core i3-9100": {
+  "nome": "Intel Core i3-9100",
+  "familia": "Core i3",
+  "tdp": 65.0
+ },
+ "intel core i3-9300": {
+  "nome": "Intel Core i3-9300",
+  "familia": "Core i3",
+  "tdp": 62.0
+ },
+ "intel core i3-9350k": {
+  "nome": "Intel Core i3-9350K",
+  "familia": "Core i3",
+  "tdp": 91.0
+ },
+ "intel core i3-n305": {
+  "nome": "Intel Core i3-N305",
+  "familia": "Core",
+  "tdp": 15.0
+ },
+ "intel core i5-10210u": {
+  "nome": "Intel Core i5-10210U",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-10300h": {
+  "nome": "Intel Core i5-10300H",
+  "familia": "Core i5 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i5-1035g1": {
+  "nome": "Intel Core i5-1035G1",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-1035g4": {
+  "nome": "Intel Core i5-1035G4",
+  "familia": "Core i5",
+  "tdp": 15.0
+ },
+ "intel core i5-1035g7": {
+  "nome": "Intel Core i5-1035G7",
+  "familia": "Core i5",
+  "tdp": 15.0
+ },
+ "intel core i5-10400": {
+  "nome": "Intel Core i5-10400",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-10400f": {
+  "nome": "Intel Core i5-10400F",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-10500": {
+  "nome": "Intel Core i5-10500",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-10600": {
+  "nome": "Intel Core i5-10600",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-10600k": {
+  "nome": "Intel Core i5-10600K",
+  "familia": "Core i5",
+  "tdp": 125.0
+ },
+ "intel core i5-10600kf": {
+  "nome": "Intel Core i5-10600KF",
+  "familia": "Core i5",
+  "tdp": 125.0
+ },
+ "intel core i5-1135g7": {
+  "nome": "Intel Core i5-1135G7",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-11400": {
+  "nome": "Intel Core i5-11400",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-11400f": {
+  "nome": "Intel Core i5-11400F",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-11400h": {
+  "nome": "Intel Core i5-11400H",
+  "familia": "Core i5 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i5-1145g7": {
+  "nome": "Intel Core i5-1145G7",
+  "familia": "Core i5",
+  "tdp": 28.0
+ },
+ "intel core i5-11500": {
+  "nome": "Intel Core i5-11500",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-1155g7": {
+  "nome": "Intel Core i5-1155G7",
+  "familia": "Core i5",
+  "tdp": 28.0
+ },
+ "intel core i5-11600": {
+  "nome": "Intel Core i5-11600",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-11600k": {
+  "nome": "Intel Core i5-11600K",
+  "familia": "Core i5",
+  "tdp": 125.0
+ },
+ "intel core i5-11600kf": {
+  "nome": "Intel Core i5-11600KF",
+  "familia": "Core i5",
+  "tdp": 125.0
+ },
+ "intel core i5-1235u": {
+  "nome": "Intel Core i5-1235U",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-12400": {
+  "nome": "Intel Core i5-12400",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-12400f": {
+  "nome": "Intel Core i5-12400F",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-1240p": {
+  "nome": "Intel Core i5-1240P",
+  "familia": "Core i5",
+  "tdp": 28.0
+ },
+ "intel core i5-12450h": {
+  "nome": "Intel Core i5-12450H",
+  "familia": "Core i5 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i5-1245u": {
+  "nome": "Intel Core i5-1245U",
+  "familia": "Core i5",
+  "tdp": 15.0
+ },
+ "intel core i5-12500": {
+  "nome": "Intel Core i5-12500",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-12500h": {
+  "nome": "Intel Core i5-12500H",
+  "familia": "Core i5 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i5-12600": {
+  "nome": "Intel Core i5-12600",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-12600k": {
+  "nome": "Intel Core i5-12600K",
+  "familia": "Core i5",
+  "tdp": 125.0
+ },
+ "intel core i5-12600kf": {
+  "nome": "Intel Core i5-12600KF",
+  "familia": "Core i5",
+  "tdp": 125.0
+ },
+ "intel core i5-1335u": {
+  "nome": "Intel Core i5-1335U",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-13400": {
+  "nome": "Intel Core i5-13400",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-13400f": {
+  "nome": "Intel Core i5-13400F",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-1340p": {
+  "nome": "Intel Core i5-1340P",
+  "familia": "Core i5 mobile",
+  "tdp": 28.0
+ },
+ "intel core i5-13420h": {
+  "nome": "Intel Core i5-13420H",
+  "familia": "Core i5 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i5-13450hx": {
+  "nome": "Intel Core i5-13450HX",
+  "familia": "Core i5 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i5-1345u": {
+  "nome": "Intel Core i5-1345U",
+  "familia": "Core i5",
+  "tdp": 15.0
+ },
+ "intel core i5-13500": {
+  "nome": "Intel Core i5-13500",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-13500h": {
+  "nome": "Intel Core i5-13500H",
+  "familia": "Core i5 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i5-13500hx": {
+  "nome": "Intel Core i5-13500HX",
+  "familia": "Core i5 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i5-13600": {
+  "nome": "Intel Core i5-13600",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-13600k": {
+  "nome": "Intel Core i5-13600K",
+  "familia": "Core i5",
+  "tdp": 125.0
+ },
+ "intel core i5-13600kf": {
+  "nome": "Intel Core i5-13600KF",
+  "familia": "Core i5",
+  "tdp": 125.0
+ },
+ "intel core i5-14400": {
+  "nome": "Intel Core i5-14400",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-14400f": {
+  "nome": "Intel Core i5-14400F",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-14450hx": {
+  "nome": "Intel Core i5-14450HX",
+  "familia": "Core i5 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i5-14500": {
+  "nome": "Intel Core i5-14500",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-14500hx": {
+  "nome": "Intel Core i5-14500HX",
+  "familia": "Core i5 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i5-14600k": {
+  "nome": "Intel Core i5-14600K",
+  "familia": "Core i5",
+  "tdp": 125.0
+ },
+ "intel core i5-14600kf": {
+  "nome": "Intel Core i5-14600KF",
+  "familia": "Core i5",
+  "tdp": 125.0
+ },
+ "intel core i5-2300": {
+  "nome": "Intel Core i5-2300",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5-2310": {
+  "nome": "Intel Core i5-2310",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5-2320": {
+  "nome": "Intel Core i5-2320",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5-2400": {
+  "nome": "Intel Core i5-2400",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5-2430m": {
+  "nome": "Intel Core i5-2430M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-2500": {
+  "nome": "Intel Core i5-2500",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5-2500k": {
+  "nome": "Intel Core i5-2500K",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5-2520m": {
+  "nome": "Intel Core i5-2520M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-2540m": {
+  "nome": "Intel Core i5-2540M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-3210m": {
+  "nome": "Intel Core i5-3210M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-3230m": {
+  "nome": "Intel Core i5-3230M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-3320m": {
+  "nome": "Intel Core i5-3320M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-3330": {
+  "nome": "Intel Core i5-3330",
+  "familia": "Core i5",
+  "tdp": 77.0
+ },
+ "intel core i5-3450": {
+  "nome": "Intel Core i5-3450",
+  "familia": "Core i5",
+  "tdp": 77.0
+ },
+ "intel core i5-3470": {
+  "nome": "Intel Core i5-3470",
+  "familia": "Core i5",
+  "tdp": 77.0
+ },
+ "intel core i5-3470s": {
+  "nome": "Intel Core i5-3470S",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-3550": {
+  "nome": "Intel Core i5-3550",
+  "familia": "Core i5",
+  "tdp": 77.0
+ },
+ "intel core i5-3570": {
+  "nome": "Intel Core i5-3570",
+  "familia": "Core i5",
+  "tdp": 77.0
+ },
+ "intel core i5-3570k": {
+  "nome": "Intel Core i5-3570K",
+  "familia": "Core i5",
+  "tdp": 77.0
+ },
+ "intel core i5-4200m": {
+  "nome": "Intel Core i5-4200M",
+  "familia": "Core i5",
+  "tdp": 37.0
+ },
+ "intel core i5-4200u": {
+  "nome": "Intel Core i5-4200U",
+  "familia": "Core i5",
+  "tdp": 15.0
+ },
+ "intel core i5-4210h": {
+  "nome": "Intel Core i5-4210H",
+  "familia": "Core i5",
+  "tdp": 47.0
+ },
+ "intel core i5-4210u": {
+  "nome": "Intel Core i5-4210U",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-430m": {
+  "nome": "Intel Core i5-430M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-430um": {
+  "nome": "Intel Core i5-430UM",
+  "familia": "Core i5",
+  "tdp": 18.0
+ },
+ "intel core i5-4430": {
+  "nome": "Intel Core i5-4430",
+  "familia": "Core i5",
+  "tdp": 84.0
+ },
+ "intel core i5-4440": {
+  "nome": "Intel Core i5-4440",
+  "familia": "Core i5",
+  "tdp": 84.0
+ },
+ "intel core i5-4460": {
+  "nome": "Intel Core i5-4460",
+  "familia": "Core i5",
+  "tdp": 84.0
+ },
+ "intel core i5-450m": {
+  "nome": "Intel Core i5-450M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-4570": {
+  "nome": "Intel Core i5-4570",
+  "familia": "Core i5",
+  "tdp": 84.0
+ },
+ "intel core i5-4570s": {
+  "nome": "Intel Core i5-4570S",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-4590": {
+  "nome": "Intel Core i5-4590",
+  "familia": "Core i5",
+  "tdp": 84.0
+ },
+ "intel core i5-4590s": {
+  "nome": "Intel Core i5-4590S",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-460m": {
+  "nome": "Intel Core i5-460M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-4670": {
+  "nome": "Intel Core i5-4670",
+  "familia": "Core i5",
+  "tdp": 84.0
+ },
+ "intel core i5-4670k": {
+  "nome": "Intel Core i5-4670K",
+  "familia": "Core i5",
+  "tdp": 84.0
+ },
+ "intel core i5-4670s": {
+  "nome": "Intel Core i5-4670S",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-4690": {
+  "nome": "Intel Core i5-4690",
+  "familia": "Core i5",
+  "tdp": 84.0
+ },
+ "intel core i5-4690k": {
+  "nome": "Intel Core i5-4690K",
+  "familia": "Core i5",
+  "tdp": 88.0
+ },
+ "intel core i5-4690s": {
+  "nome": "Intel Core i5-4690S",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-470um": {
+  "nome": "Intel Core i5-470UM",
+  "familia": "Core i5",
+  "tdp": 18.0
+ },
+ "intel core i5-480m": {
+  "nome": "Intel Core i5-480M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-5200u": {
+  "nome": "Intel Core i5-5200U",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-520m": {
+  "nome": "Intel Core i5-520M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-520um": {
+  "nome": "Intel Core i5-520UM",
+  "familia": "Core i5",
+  "tdp": 18.0
+ },
+ "intel core i5-540m": {
+  "nome": "Intel Core i5-540M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-540um": {
+  "nome": "Intel Core i5-540UM",
+  "familia": "Core i5",
+  "tdp": 18.0
+ },
+ "intel core i5-560m": {
+  "nome": "Intel Core i5-560M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-560um": {
+  "nome": "Intel Core i5-560UM",
+  "familia": "Core i5",
+  "tdp": 18.0
+ },
+ "intel core i5-5675c": {
+  "nome": "Intel Core i5-5675C",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-580m": {
+  "nome": "Intel Core i5-580M",
+  "familia": "Core i5",
+  "tdp": 35.0
+ },
+ "intel core i5-6200u": {
+  "nome": "Intel Core i5-6200U",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-6300hq": {
+  "nome": "Intel Core i5-6300HQ",
+  "familia": "Core i5",
+  "tdp": 45.0
+ },
+ "intel core i5-6300u": {
+  "nome": "Intel Core i5-6300U",
+  "familia": "Core i5",
+  "tdp": 15.0
+ },
+ "intel core i5-6400": {
+  "nome": "Intel Core i5-6400",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-650": {
+  "nome": "Intel Core i5-650",
+  "familia": "Core i5",
+  "tdp": 73.0
+ },
+ "intel core i5-6500": {
+  "nome": "Intel Core i5-6500",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-655k": {
+  "nome": "Intel Core i5-655K",
+  "familia": "Core i5",
+  "tdp": 73.0
+ },
+ "intel core i5-660": {
+  "nome": "Intel Core i5-660",
+  "familia": "Core i5",
+  "tdp": 73.0
+ },
+ "intel core i5-6600": {
+  "nome": "Intel Core i5-6600",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-6600k": {
+  "nome": "Intel Core i5-6600K",
+  "familia": "Core i5",
+  "tdp": 91.0
+ },
+ "intel core i5-661": {
+  "nome": "Intel Core i5-661",
+  "familia": "Core i5",
+  "tdp": 87.0
+ },
+ "intel core i5-670": {
+  "nome": "Intel Core i5-670",
+  "familia": "Core i5",
+  "tdp": 73.0
+ },
+ "intel core i5-680": {
+  "nome": "Intel Core i5-680",
+  "familia": "Core i5",
+  "tdp": 73.0
+ },
+ "intel core i5-7200u": {
+  "nome": "Intel Core i5-7200U",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-7300u": {
+  "nome": "Intel Core i5-7300U",
+  "familia": "Core i5",
+  "tdp": 15.0
+ },
+ "intel core i5-7400": {
+  "nome": "Intel Core i5-7400",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-750": {
+  "nome": "Intel Core i5-750",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5-7500": {
+  "nome": "Intel Core i5-7500",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-750s": {
+  "nome": "Intel Core i5-750S",
+  "familia": "Core i5",
+  "tdp": 82.0
+ },
+ "intel core i5-760": {
+  "nome": "Intel Core i5-760",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5-7600": {
+  "nome": "Intel Core i5-7600",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-7600k": {
+  "nome": "Intel Core i5-7600K",
+  "familia": "Core i5",
+  "tdp": 91.0
+ },
+ "intel core i5-8250u": {
+  "nome": "Intel Core i5-8250U",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-8265u": {
+  "nome": "Intel Core i5-8265U",
+  "familia": "Core i5 mobile",
+  "tdp": 15.0
+ },
+ "intel core i5-8300h": {
+  "nome": "Intel Core i5-8300H",
+  "familia": "Core i5 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i5-8350u": {
+  "nome": "Intel Core i5-8350U",
+  "familia": "Core i5",
+  "tdp": 15.0
+ },
+ "intel core i5-8400": {
+  "nome": "Intel Core i5-8400",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-8500": {
+  "nome": "Intel Core i5-8500",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-8600": {
+  "nome": "Intel Core i5-8600",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-8600k": {
+  "nome": "Intel Core i5-8600K",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i5-9300h": {
+  "nome": "Intel Core i5-9300H",
+  "familia": "Core i5 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i5-9400": {
+  "nome": "Intel Core i5-9400",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-9400f": {
+  "nome": "Intel Core i5-9400F",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-9500": {
+  "nome": "Intel Core i5-9500",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-9600": {
+  "nome": "Intel Core i5-9600",
+  "familia": "Core i5",
+  "tdp": 65.0
+ },
+ "intel core i5-9600k": {
+  "nome": "Intel Core i5-9600K",
+  "familia": "Core i5",
+  "tdp": 95.0
+ },
+ "intel core i7-10510u": {
+  "nome": "Intel Core i7-10510U",
+  "familia": "Core i7 mobile",
+  "tdp": 15.0
+ },
+ "intel core i7-1065g7": {
+  "nome": "Intel Core i7-1065G7",
+  "familia": "Core i7",
+  "tdp": 15.0
+ },
+ "intel core i7-10700": {
+  "nome": "Intel Core i7-10700",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-10700f": {
+  "nome": "Intel Core i7-10700F",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-10700k": {
+  "nome": "Intel Core i7-10700K",
+  "familia": "Core i7",
+  "tdp": 125.0
+ },
+ "intel core i7-10700kf": {
+  "nome": "Intel Core i7-10700KF",
+  "familia": "Core i7",
+  "tdp": 125.0
+ },
+ "intel core i7-10750h": {
+  "nome": "Intel Core i7-10750H",
+  "familia": "Core i7 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i7-1165g7": {
+  "nome": "Intel Core i7-1165G7",
+  "familia": "Core i7 mobile",
+  "tdp": 28.0
+ },
+ "intel core i7-11700": {
+  "nome": "Intel Core i7-11700",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-11700f": {
+  "nome": "Intel Core i7-11700F",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-11700k": {
+  "nome": "Intel Core i7-11700K",
+  "familia": "Core i7",
+  "tdp": 125.0
+ },
+ "intel core i7-11700kf": {
+  "nome": "Intel Core i7-11700KF",
+  "familia": "Core i7",
+  "tdp": 125.0
+ },
+ "intel core i7-11800h": {
+  "nome": "Intel Core i7-11800H",
+  "familia": "Core i7 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i7-1185g7": {
+  "nome": "Intel Core i7-1185G7",
+  "familia": "Core i7",
+  "tdp": 28.0
+ },
+ "intel core i7-1195g7": {
+  "nome": "Intel Core i7-1195G7",
+  "familia": "Core i7",
+  "tdp": 28.0
+ },
+ "intel core i7-1255u": {
+  "nome": "Intel Core i7-1255U",
+  "familia": "Core i7 mobile",
+  "tdp": 15.0
+ },
+ "intel core i7-1260p": {
+  "nome": "Intel Core i7-1260P",
+  "familia": "Core i7",
+  "tdp": 28.0
+ },
+ "intel core i7-1265u": {
+  "nome": "Intel Core i7-1265U",
+  "familia": "Core i7",
+  "tdp": 15.0
+ },
+ "intel core i7-12700": {
+  "nome": "Intel Core i7-12700",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-12700f": {
+  "nome": "Intel Core i7-12700F",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-12700h": {
+  "nome": "Intel Core i7-12700H",
+  "familia": "Core i7 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i7-12700k": {
+  "nome": "Intel Core i7-12700K",
+  "familia": "Core i7",
+  "tdp": 125.0
+ },
+ "intel core i7-12700kf": {
+  "nome": "Intel Core i7-12700KF",
+  "familia": "Core i7",
+  "tdp": 125.0
+ },
+ "intel core i7-1355u": {
+  "nome": "Intel Core i7-1355U",
+  "familia": "Core i7 mobile",
+  "tdp": 15.0
+ },
+ "intel core i7-1360p": {
+  "nome": "Intel Core i7-1360P",
+  "familia": "Core i7",
+  "tdp": 28.0
+ },
+ "intel core i7-13620h": {
+  "nome": "Intel Core i7-13620H",
+  "familia": "Core i7 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i7-13650hx": {
+  "nome": "Intel Core i7-13650HX",
+  "familia": "Core i7 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i7-1365u": {
+  "nome": "Intel Core i7-1365U",
+  "familia": "Core i7",
+  "tdp": 15.0
+ },
+ "intel core i7-13700": {
+  "nome": "Intel Core i7-13700",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-13700f": {
+  "nome": "Intel Core i7-13700F",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-13700h": {
+  "nome": "Intel Core i7-13700H",
+  "familia": "Core i7 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i7-13700hx": {
+  "nome": "Intel Core i7-13700HX",
+  "familia": "Core i7 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i7-13700k": {
+  "nome": "Intel Core i7-13700K",
+  "familia": "Core i7",
+  "tdp": 125.0
+ },
+ "intel core i7-13700kf": {
+  "nome": "Intel Core i7-13700KF",
+  "familia": "Core i7",
+  "tdp": 125.0
+ },
+ "intel core i7-1370p": {
+  "nome": "Intel Core i7-1370P",
+  "familia": "Core i7",
+  "tdp": 28.0
+ },
+ "intel core i7-13850hx": {
+  "nome": "Intel Core i7-13850HX",
+  "familia": "Core i7 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i7-14650hx": {
+  "nome": "Intel Core i7-14650HX",
+  "familia": "Core i7 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i7-14700": {
+  "nome": "Intel Core i7-14700",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-14700f": {
+  "nome": "Intel Core i7-14700F",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-14700hx": {
+  "nome": "Intel Core i7-14700HX",
+  "familia": "Core i7 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i7-14700k": {
+  "nome": "Intel Core i7-14700K",
+  "familia": "Core i7",
+  "tdp": 125.0
+ },
+ "intel core i7-14700kf": {
+  "nome": "Intel Core i7-14700KF",
+  "familia": "Core i7",
+  "tdp": 125.0
+ },
+ "intel core i7-2600": {
+  "nome": "Intel Core i7-2600",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7-2600k": {
+  "nome": "Intel Core i7-2600K",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7-2630qm": {
+  "nome": "Intel Core i7-2630QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7-2670qm": {
+  "nome": "Intel Core i7-2670QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7-2700k": {
+  "nome": "Intel Core i7-2700K",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7-2760qm": {
+  "nome": "Intel Core i7-2760QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7-3610qm": {
+  "nome": "Intel Core i7-3610QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7-3630qm": {
+  "nome": "Intel Core i7-3630QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7-3770": {
+  "nome": "Intel Core i7-3770",
+  "familia": "Core i7",
+  "tdp": 77.0
+ },
+ "intel core i7-3770k": {
+  "nome": "Intel Core i7-3770K",
+  "familia": "Core i7",
+  "tdp": 77.0
+ },
+ "intel core i7-4510u": {
+  "nome": "Intel Core i7-4510U",
+  "familia": "Core i7 mobile",
+  "tdp": 15.0
+ },
+ "intel core i7-4700mq": {
+  "nome": "Intel Core i7-4700MQ",
+  "familia": "Core i7",
+  "tdp": 47.0
+ },
+ "intel core i7-4710hq": {
+  "nome": "Intel Core i7-4710HQ",
+  "familia": "Core i7",
+  "tdp": 47.0
+ },
+ "intel core i7-4770": {
+  "nome": "Intel Core i7-4770",
+  "familia": "Core i7",
+  "tdp": 84.0
+ },
+ "intel core i7-4770k": {
+  "nome": "Intel Core i7-4770K",
+  "familia": "Core i7",
+  "tdp": 84.0
+ },
+ "intel core i7-4770s": {
+  "nome": "Intel Core i7-4770S",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-4790": {
+  "nome": "Intel Core i7-4790",
+  "familia": "Core i7",
+  "tdp": 84.0
+ },
+ "intel core i7-4790k": {
+  "nome": "Intel Core i7-4790K",
+  "familia": "Core i7",
+  "tdp": 88.0
+ },
+ "intel core i7-4790s": {
+  "nome": "Intel Core i7-4790S",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-5500u": {
+  "nome": "Intel Core i7-5500U",
+  "familia": "Core i7 mobile",
+  "tdp": 15.0
+ },
+ "intel core i7-5775c": {
+  "nome": "Intel Core i7-5775C",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-620lm": {
+  "nome": "Intel Core i7-620LM",
+  "familia": "Core i7",
+  "tdp": 25.0
+ },
+ "intel core i7-620m": {
+  "nome": "Intel Core i7-620M",
+  "familia": "Core i7",
+  "tdp": 35.0
+ },
+ "intel core i7-620um": {
+  "nome": "Intel Core i7-620UM",
+  "familia": "Core i7",
+  "tdp": 18.0
+ },
+ "intel core i7-640lm": {
+  "nome": "Intel Core i7-640LM",
+  "familia": "Core i7",
+  "tdp": 25.0
+ },
+ "intel core i7-640m": {
+  "nome": "Intel Core i7-640M",
+  "familia": "Core i7",
+  "tdp": 35.0
+ },
+ "intel core i7-640um": {
+  "nome": "Intel Core i7-640UM",
+  "familia": "Core i7",
+  "tdp": 18.0
+ },
+ "intel core i7-6500u": {
+  "nome": "Intel Core i7-6500U",
+  "familia": "Core i7 mobile",
+  "tdp": 15.0
+ },
+ "intel core i7-6600u": {
+  "nome": "Intel Core i7-6600U",
+  "familia": "Core i7",
+  "tdp": 15.0
+ },
+ "intel core i7-660um": {
+  "nome": "Intel Core i7-660UM",
+  "familia": "Core i7",
+  "tdp": 18.0
+ },
+ "intel core i7-6700": {
+  "nome": "Intel Core i7-6700",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-6700hq": {
+  "nome": "Intel Core i7-6700HQ",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7-6700k": {
+  "nome": "Intel Core i7-6700K",
+  "familia": "Core i7",
+  "tdp": 91.0
+ },
+ "intel core i7-720qm": {
+  "nome": "Intel Core i7-720QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7-740qm": {
+  "nome": "Intel Core i7-740QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7-7500u": {
+  "nome": "Intel Core i7-7500U",
+  "familia": "Core i7 mobile",
+  "tdp": 15.0
+ },
+ "intel core i7-7600u": {
+  "nome": "Intel Core i7-7600U",
+  "familia": "Core i7",
+  "tdp": 15.0
+ },
+ "intel core i7-7700": {
+  "nome": "Intel Core i7-7700",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-7700hq": {
+  "nome": "Intel Core i7-7700HQ",
+  "familia": "Core i7 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i7-7700k": {
+  "nome": "Intel Core i7-7700K",
+  "familia": "Core i7",
+  "tdp": 91.0
+ },
+ "intel core i7-820qm": {
+  "nome": "Intel Core i7-820QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7-840qm": {
+  "nome": "Intel Core i7-840QM",
+  "familia": "Core i7",
+  "tdp": 45.0
+ },
+ "intel core i7-8550u": {
+  "nome": "Intel Core i7-8550U",
+  "familia": "Core i7 mobile",
+  "tdp": 15.0
+ },
+ "intel core i7-8565u": {
+  "nome": "Intel Core i7-8565U",
+  "familia": "Core i7 mobile",
+  "tdp": 15.0
+ },
+ "intel core i7-860": {
+  "nome": "Intel Core i7-860",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7-860s": {
+  "nome": "Intel Core i7-860S",
+  "familia": "Core i7",
+  "tdp": 82.0
+ },
+ "intel core i7-8650u": {
+  "nome": "Intel Core i7-8650U",
+  "familia": "Core i7",
+  "tdp": 15.0
+ },
+ "intel core i7-870": {
+  "nome": "Intel Core i7-870",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7-8700": {
+  "nome": "Intel Core i7-8700",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-8700k": {
+  "nome": "Intel Core i7-8700K",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7-870s": {
+  "nome": "Intel Core i7-870S",
+  "familia": "Core i7",
+  "tdp": 82.0
+ },
+ "intel core i7-8750h": {
+  "nome": "Intel Core i7-8750H",
+  "familia": "Core i7 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i7-875k": {
+  "nome": "Intel Core i7-875K",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7-880": {
+  "nome": "Intel Core i7-880",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7-920": {
+  "nome": "Intel Core i7-920",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7-920xm": {
+  "nome": "Intel Core i7-920XM",
+  "familia": "Core i7",
+  "tdp": 55.0
+ },
+ "intel core i7-930": {
+  "nome": "Intel Core i7-930",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7-940": {
+  "nome": "Intel Core i7-940",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7-940xm": {
+  "nome": "Intel Core i7-940XM",
+  "familia": "Core i7",
+  "tdp": 55.0
+ },
+ "intel core i7-950": {
+  "nome": "Intel Core i7-950",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7-960": {
+  "nome": "Intel Core i7-960",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7-965": {
+  "nome": "Intel Core i7-965",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7-970": {
+  "nome": "Intel Core i7-970",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7-9700": {
+  "nome": "Intel Core i7-9700",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-9700f": {
+  "nome": "Intel Core i7-9700F",
+  "familia": "Core i7",
+  "tdp": 65.0
+ },
+ "intel core i7-9700k": {
+  "nome": "Intel Core i7-9700K",
+  "familia": "Core i7",
+  "tdp": 95.0
+ },
+ "intel core i7-975": {
+  "nome": "Intel Core i7-975",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7-9750h": {
+  "nome": "Intel Core i7-9750H",
+  "familia": "Core i7 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i7-980": {
+  "nome": "Intel Core i7-980",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7-980x": {
+  "nome": "Intel Core i7-980X",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i7-990x": {
+  "nome": "Intel Core i7-990X",
+  "familia": "Core i7",
+  "tdp": 130.0
+ },
+ "intel core i9-10850k": {
+  "nome": "Intel Core i9-10850K",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-10900": {
+  "nome": "Intel Core i9-10900",
+  "familia": "Core i9",
+  "tdp": 65.0
+ },
+ "intel core i9-10900k": {
+  "nome": "Intel Core i9-10900K",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-10900kf": {
+  "nome": "Intel Core i9-10900KF",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-10980hk": {
+  "nome": "Intel Core i9-10980HK",
+  "familia": "Core i9 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i9-11900": {
+  "nome": "Intel Core i9-11900",
+  "familia": "Core i9",
+  "tdp": 65.0
+ },
+ "intel core i9-11900f": {
+  "nome": "Intel Core i9-11900F",
+  "familia": "Core i9",
+  "tdp": 65.0
+ },
+ "intel core i9-11900h": {
+  "nome": "Intel Core i9-11900H",
+  "familia": "Core i9 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i9-11900k": {
+  "nome": "Intel Core i9-11900K",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-11900kf": {
+  "nome": "Intel Core i9-11900KF",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-12900": {
+  "nome": "Intel Core i9-12900",
+  "familia": "Core i9",
+  "tdp": 65.0
+ },
+ "intel core i9-12900h": {
+  "nome": "Intel Core i9-12900H",
+  "familia": "Core i9 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i9-12900k": {
+  "nome": "Intel Core i9-12900K",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-12900kf": {
+  "nome": "Intel Core i9-12900KF",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-12900ks": {
+  "nome": "Intel Core i9-12900KS",
+  "familia": "Core i9",
+  "tdp": 150.0
+ },
+ "intel core i9-13900": {
+  "nome": "Intel Core i9-13900",
+  "familia": "Core i9",
+  "tdp": 65.0
+ },
+ "intel core i9-13900f": {
+  "nome": "Intel Core i9-13900F",
+  "familia": "Core i9",
+  "tdp": 65.0
+ },
+ "intel core i9-13900h": {
+  "nome": "Intel Core i9-13900H",
+  "familia": "Core i9 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i9-13900hx": {
+  "nome": "Intel Core i9-13900HX",
+  "familia": "Core i9 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i9-13900k": {
+  "nome": "Intel Core i9-13900K",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-13900kf": {
+  "nome": "Intel Core i9-13900KF",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-13900ks": {
+  "nome": "Intel Core i9-13900KS",
+  "familia": "Core i9",
+  "tdp": 150.0
+ },
+ "intel core i9-13980hx": {
+  "nome": "Intel Core i9-13980HX",
+  "familia": "Core i9 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i9-14900": {
+  "nome": "Intel Core i9-14900",
+  "familia": "Core i9",
+  "tdp": 65.0
+ },
+ "intel core i9-14900f": {
+  "nome": "Intel Core i9-14900F",
+  "familia": "Core i9",
+  "tdp": 65.0
+ },
+ "intel core i9-14900hx": {
+  "nome": "Intel Core i9-14900HX",
+  "familia": "Core i9 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core i9-14900k": {
+  "nome": "Intel Core i9-14900K",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-14900kf": {
+  "nome": "Intel Core i9-14900KF",
+  "familia": "Core i9",
+  "tdp": 125.0
+ },
+ "intel core i9-14900ks": {
+  "nome": "Intel Core i9-14900KS",
+  "familia": "Core i9",
+  "tdp": 150.0
+ },
+ "intel core i9-9880h": {
+  "nome": "Intel Core i9-9880H",
+  "familia": "Core i9 mobile H",
+  "tdp": 45.0
+ },
+ "intel core i9-9900": {
+  "nome": "Intel Core i9-9900",
+  "familia": "Core i9",
+  "tdp": 65.0
+ },
+ "intel core i9-9900k": {
+  "nome": "Intel Core i9-9900K",
+  "familia": "Core i9",
+  "tdp": 95.0
+ },
+ "intel core i9-9900kf": {
+  "nome": "Intel Core i9-9900KF",
+  "familia": "Core i9",
+  "tdp": 95.0
+ },
+ "intel core i9-9900ks": {
+  "nome": "Intel Core i9-9900KS",
+  "familia": "Core i9",
+  "tdp": 127.0
+ },
+ "intel core ultra 5 225": {
+  "nome": "Intel Core Ultra 5 225",
+  "familia": "Core Ultra 5",
+  "tdp": 65.0
+ },
+ "intel core ultra 5 225f": {
+  "nome": "Intel Core Ultra 5 225F",
+  "familia": "Core Ultra 5",
+  "tdp": 65.0
+ },
+ "intel core ultra 5 228v": {
+  "nome": "Intel Core Ultra 5 228V",
+  "familia": "Core Ultra 5 mobile V",
+  "tdp": 17.0
+ },
+ "intel core ultra 5 235h": {
+  "nome": "Intel Core Ultra 5 235H",
+  "familia": "Core Ultra 5 mobile H",
+  "tdp": 28.0
+ },
+ "intel core ultra 5 235hx": {
+  "nome": "Intel Core Ultra 5 235HX",
+  "familia": "Core Ultra 5 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core ultra 5 235u": {
+  "nome": "Intel Core Ultra 5 235U",
+  "familia": "Core Ultra 5 mobile U",
+  "tdp": 15.0
+ },
+ "intel core ultra 5 236v": {
+  "nome": "Intel Core Ultra 5 236V",
+  "familia": "Core Ultra 5 mobile V",
+  "tdp": 17.0
+ },
+ "intel core ultra 5 238v": {
+  "nome": "Intel Core Ultra 5 238V",
+  "familia": "Core Ultra 5 mobile V",
+  "tdp": 17.0
+ },
+ "intel core ultra 5 245h": {
+  "nome": "Intel Core Ultra 5 245H",
+  "familia": "Core Ultra 5 mobile H",
+  "tdp": 28.0
+ },
+ "intel core ultra 5 245hx": {
+  "nome": "Intel Core Ultra 5 245HX",
+  "familia": "Core Ultra 5 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core ultra 5 245k": {
+  "nome": "Intel Core Ultra 5 245K",
+  "familia": "Core Ultra 5",
+  "tdp": 125.0
+ },
+ "intel core ultra 5 245kf": {
+  "nome": "Intel Core Ultra 5 245KF",
+  "familia": "Core Ultra 5",
+  "tdp": 125.0
+ },
+ "intel core ultra 7 255h": {
+  "nome": "Intel Core Ultra 7 255H",
+  "familia": "Core Ultra 7 mobile H",
+  "tdp": 28.0
+ },
+ "intel core ultra 7 255hx": {
+  "nome": "Intel Core Ultra 7 255HX",
+  "familia": "Core Ultra 7 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core ultra 7 255u": {
+  "nome": "Intel Core Ultra 7 255U",
+  "familia": "Core Ultra 7 mobile U",
+  "tdp": 15.0
+ },
+ "intel core ultra 7 256v": {
+  "nome": "Intel Core Ultra 7 256V",
+  "familia": "Core Ultra 7 mobile V",
+  "tdp": 17.0
+ },
+ "intel core ultra 7 258v": {
+  "nome": "Intel Core Ultra 7 258V",
+  "familia": "Core Ultra 7 mobile V",
+  "tdp": 17.0
+ },
+ "intel core ultra 7 265": {
+  "nome": "Intel Core Ultra 7 265",
+  "familia": "Core Ultra 7",
+  "tdp": 65.0
+ },
+ "intel core ultra 7 265f": {
+  "nome": "Intel Core Ultra 7 265F",
+  "familia": "Core Ultra 7",
+  "tdp": 65.0
+ },
+ "intel core ultra 7 265h": {
+  "nome": "Intel Core Ultra 7 265H",
+  "familia": "Core Ultra 7 mobile H",
+  "tdp": 28.0
+ },
+ "intel core ultra 7 265hx": {
+  "nome": "Intel Core Ultra 7 265HX",
+  "familia": "Core Ultra 7 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core ultra 7 265k": {
+  "nome": "Intel Core Ultra 7 265K",
+  "familia": "Core Ultra 7",
+  "tdp": 125.0
+ },
+ "intel core ultra 7 265kf": {
+  "nome": "Intel Core Ultra 7 265KF",
+  "familia": "Core Ultra 7",
+  "tdp": 125.0
+ },
+ "intel core ultra 7 265u": {
+  "nome": "Intel Core Ultra 7 265U",
+  "familia": "Core Ultra 7 mobile U",
+  "tdp": 15.0
+ },
+ "intel core ultra 7 266v": {
+  "nome": "Intel Core Ultra 7 266V",
+  "familia": "Core Ultra 7 mobile V",
+  "tdp": 17.0
+ },
+ "intel core ultra 7 268v": {
+  "nome": "Intel Core Ultra 7 268V",
+  "familia": "Core Ultra 7 mobile V",
+  "tdp": 17.0
+ },
+ "intel core ultra 9 275hx": {
+  "nome": "Intel Core Ultra 9 275HX",
+  "familia": "Core Ultra 9 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core ultra 9 285": {
+  "nome": "Intel Core Ultra 9 285",
+  "familia": "Core Ultra 9",
+  "tdp": 65.0
+ },
+ "intel core ultra 9 285h": {
+  "nome": "Intel Core Ultra 9 285H",
+  "familia": "Core Ultra 9 mobile H",
+  "tdp": 45.0
+ },
+ "intel core ultra 9 285hx": {
+  "nome": "Intel Core Ultra 9 285HX",
+  "familia": "Core Ultra 9 mobile HX",
+  "tdp": 55.0
+ },
+ "intel core ultra 9 285k": {
+  "nome": "Intel Core Ultra 9 285K",
+  "familia": "Core Ultra 9",
+  "tdp": 125.0
+ },
+ "intel core ultra 9 288v": {
+  "nome": "Intel Core Ultra 9 288V",
+  "familia": "Core Ultra 9 mobile V",
+  "tdp": 30.0
+ },
+ "intel n100": {
+  "nome": "Intel N100",
+  "familia": "Core",
+  "tdp": 6.0
+ },
+ "intel n200": {
+  "nome": "Intel N200",
+  "familia": "Core",
+  "tdp": 6.0
+ },
+ "intel pentium g2010": {
+  "nome": "Intel Pentium G2010",
+  "familia": "Pentium",
+  "tdp": 55.0
+ },
+ "intel pentium g2020": {
+  "nome": "Intel Pentium G2020",
+  "familia": "Pentium",
+  "tdp": 55.0
+ },
+ "intel pentium g2030": {
+  "nome": "Intel Pentium G2030",
+  "familia": "Pentium",
+  "tdp": 55.0
+ },
+ "intel pentium g2120": {
+  "nome": "Intel Pentium G2120",
+  "familia": "Pentium",
+  "tdp": 55.0
+ },
+ "intel pentium g2130": {
+  "nome": "Intel Pentium G2130",
+  "familia": "Pentium",
+  "tdp": 55.0
+ },
+ "intel pentium g2140": {
+  "nome": "Intel Pentium G2140",
+  "familia": "Pentium",
+  "tdp": 55.0
+ },
+ "intel pentium g3220": {
+  "nome": "Intel Pentium G3220",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g3240": {
+  "nome": "Intel Pentium G3240",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g3250": {
+  "nome": "Intel Pentium G3250",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g3258": {
+  "nome": "Intel Pentium G3258",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g3260": {
+  "nome": "Intel Pentium G3260",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g3420": {
+  "nome": "Intel Pentium G3420",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g3430": {
+  "nome": "Intel Pentium G3430",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g3440": {
+  "nome": "Intel Pentium G3440",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g3450": {
+  "nome": "Intel Pentium G3450",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g3460": {
+  "nome": "Intel Pentium G3460",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g3470": {
+  "nome": "Intel Pentium G3470",
+  "familia": "Pentium",
+  "tdp": 53.0
+ },
+ "intel pentium g4400": {
+  "nome": "Intel Pentium G4400",
+  "familia": "Pentium",
+  "tdp": 54.0
+ },
+ "intel pentium g4500": {
+  "nome": "Intel Pentium G4500",
+  "familia": "Pentium",
+  "tdp": 51.0
+ },
+ "intel pentium g4520": {
+  "nome": "Intel Pentium G4520",
+  "familia": "Pentium",
+  "tdp": 51.0
+ },
+ "intel pentium g4560": {
+  "nome": "Intel Pentium G4560",
+  "familia": "Pentium",
+  "tdp": 54.0
+ },
+ "intel pentium g4600": {
+  "nome": "Intel Pentium G4600",
+  "familia": "Pentium",
+  "tdp": 51.0
+ },
+ "intel pentium g4620": {
+  "nome": "Intel Pentium G4620",
+  "familia": "Pentium",
+  "tdp": 51.0
+ },
+ "intel pentium g5400": {
+  "nome": "Intel Pentium G5400",
+  "familia": "Pentium",
+  "tdp": 58.0
+ },
+ "intel pentium g5420": {
+  "nome": "Intel Pentium G5420",
+  "familia": "Pentium",
+  "tdp": 54.0
+ },
+ "intel pentium g5500": {
+  "nome": "Intel Pentium G5500",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium g5600": {
+  "nome": "Intel Pentium G5600",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium g5620": {
+  "nome": "Intel Pentium G5620",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium g620": {
+  "nome": "Intel Pentium G620",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium g630": {
+  "nome": "Intel Pentium G630",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium g640": {
+  "nome": "Intel Pentium G640",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium g645": {
+  "nome": "Intel Pentium G645",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium g840": {
+  "nome": "Intel Pentium G840",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium g850": {
+  "nome": "Intel Pentium G850",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium g860": {
+  "nome": "Intel Pentium G860",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium g870": {
+  "nome": "Intel Pentium G870",
+  "familia": "Pentium",
+  "tdp": 65.0
+ },
+ "intel pentium gold g6400": {
+  "nome": "Intel Pentium Gold G6400",
+  "familia": "Pentium",
+  "tdp": 58.0
+ },
+ "intel pentium gold g6405": {
+  "nome": "Intel Pentium Gold G6405",
+  "familia": "Pentium",
+  "tdp": 58.0
+ },
+ "intel pentium gold g6500": {
+  "nome": "Intel Pentium Gold G6500",
+  "familia": "Pentium",
+  "tdp": 58.0
+ },
+ "intel pentium gold g6505": {
+  "nome": "Intel Pentium Gold G6505",
+  "familia": "Pentium",
+  "tdp": 58.0
+ },
+ "intel pentium gold g6600": {
+  "nome": "Intel Pentium Gold G6600",
+  "familia": "Pentium",
+  "tdp": 58.0
+ },
+ "intel pentium gold g6605": {
+  "nome": "Intel Pentium Gold G6605",
+  "familia": "Pentium",
+  "tdp": 58.0
+ },
+ "intel pentium gold g7400": {
+  "nome": "Intel Pentium Gold G7400",
+  "familia": "Pentium",
+  "tdp": 46.0
+ },
+ "intel pentium gold g7400t": {
+  "nome": "Intel Pentium Gold G7400T",
+  "familia": "Pentium",
+  "tdp": 35.0
+ },
+ "intel pentium silver j5005": {
+  "nome": "Intel Pentium Silver J5005",
+  "familia": "Pentium",
+  "tdp": 10.0
+ },
+ "intel pentium silver n5000": {
+  "nome": "Intel Pentium Silver N5000",
+  "familia": "Pentium",
+  "tdp": 6.0
+ },
+ "intel xeon bronze 3104": {
+  "nome": "Intel Xeon Bronze 3104",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon bronze 3106": {
+  "nome": "Intel Xeon Bronze 3106",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon bronze 3204": {
+  "nome": "Intel Xeon Bronze 3204",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon e-2124": {
+  "nome": "Intel Xeon E-2124",
+  "familia": "Xeon",
+  "tdp": 71.0
+ },
+ "intel xeon e-2124g": {
+  "nome": "Intel Xeon E-2124G",
+  "familia": "Xeon",
+  "tdp": 71.0
+ },
+ "intel xeon e-2134": {
+  "nome": "Intel Xeon E-2134",
+  "familia": "Xeon",
+  "tdp": 71.0
+ },
+ "intel xeon e-2136": {
+  "nome": "Intel Xeon E-2136",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e-2144g": {
+  "nome": "Intel Xeon E-2144G",
+  "familia": "Xeon",
+  "tdp": 71.0
+ },
+ "intel xeon e-2146g": {
+  "nome": "Intel Xeon E-2146G",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e-2176g": {
+  "nome": "Intel Xeon E-2176G",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e-2186g": {
+  "nome": "Intel Xeon E-2186G",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e-2224": {
+  "nome": "Intel Xeon E-2224",
+  "familia": "Xeon",
+  "tdp": 71.0
+ },
+ "intel xeon e-2234": {
+  "nome": "Intel Xeon E-2234",
+  "familia": "Xeon",
+  "tdp": 71.0
+ },
+ "intel xeon e-2236": {
+  "nome": "Intel Xeon E-2236",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e-2274g": {
+  "nome": "Intel Xeon E-2274G",
+  "familia": "Xeon",
+  "tdp": 83.0
+ },
+ "intel xeon e-2276g": {
+  "nome": "Intel Xeon E-2276G",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e-2278g": {
+  "nome": "Intel Xeon E-2278G",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1220": {
+  "nome": "Intel Xeon E3-1220",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1220 v2": {
+  "nome": "Intel Xeon E3-1220 v2",
+  "familia": "Xeon",
+  "tdp": 69.0
+ },
+ "intel xeon e3-1220 v3": {
+  "nome": "Intel Xeon E3-1220 v3",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1220 v5": {
+  "nome": "Intel Xeon E3-1220 v5",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1220 v6": {
+  "nome": "Intel Xeon E3-1220 v6",
+  "familia": "Xeon",
+  "tdp": 72.0
+ },
+ "intel xeon e3-1225": {
+  "nome": "Intel Xeon E3-1225",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e3-1225 v2": {
+  "nome": "Intel Xeon E3-1225 v2",
+  "familia": "Xeon",
+  "tdp": 77.0
+ },
+ "intel xeon e3-1225 v3": {
+  "nome": "Intel Xeon E3-1225 v3",
+  "familia": "Xeon",
+  "tdp": 84.0
+ },
+ "intel xeon e3-1225 v5": {
+  "nome": "Intel Xeon E3-1225 v5",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1225 v6": {
+  "nome": "Intel Xeon E3-1225 v6",
+  "familia": "Xeon",
+  "tdp": 73.0
+ },
+ "intel xeon e3-1226 v3": {
+  "nome": "Intel Xeon E3-1226 v3",
+  "familia": "Xeon",
+  "tdp": 84.0
+ },
+ "intel xeon e3-1230": {
+  "nome": "Intel Xeon E3-1230",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1230 v2": {
+  "nome": "Intel Xeon E3-1230 v2",
+  "familia": "Xeon",
+  "tdp": 69.0
+ },
+ "intel xeon e3-1230 v3": {
+  "nome": "Intel Xeon E3-1230 v3",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1230 v5": {
+  "nome": "Intel Xeon E3-1230 v5",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1230 v6": {
+  "nome": "Intel Xeon E3-1230 v6",
+  "familia": "Xeon",
+  "tdp": 72.0
+ },
+ "intel xeon e3-1231 v3": {
+  "nome": "Intel Xeon E3-1231 v3",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1235": {
+  "nome": "Intel Xeon E3-1235",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e3-1240": {
+  "nome": "Intel Xeon E3-1240",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1240 v2": {
+  "nome": "Intel Xeon E3-1240 v2",
+  "familia": "Xeon",
+  "tdp": 69.0
+ },
+ "intel xeon e3-1240 v3": {
+  "nome": "Intel Xeon E3-1240 v3",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1240 v5": {
+  "nome": "Intel Xeon E3-1240 v5",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1240 v6": {
+  "nome": "Intel Xeon E3-1240 v6",
+  "familia": "Xeon",
+  "tdp": 72.0
+ },
+ "intel xeon e3-1241 v3": {
+  "nome": "Intel Xeon E3-1241 v3",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1245": {
+  "nome": "Intel Xeon E3-1245",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e3-1245 v2": {
+  "nome": "Intel Xeon E3-1245 v2",
+  "familia": "Xeon",
+  "tdp": 77.0
+ },
+ "intel xeon e3-1245 v3": {
+  "nome": "Intel Xeon E3-1245 v3",
+  "familia": "Xeon",
+  "tdp": 84.0
+ },
+ "intel xeon e3-1245 v5": {
+  "nome": "Intel Xeon E3-1245 v5",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1245 v6": {
+  "nome": "Intel Xeon E3-1245 v6",
+  "familia": "Xeon",
+  "tdp": 73.0
+ },
+ "intel xeon e3-1246 v3": {
+  "nome": "Intel Xeon E3-1246 v3",
+  "familia": "Xeon",
+  "tdp": 84.0
+ },
+ "intel xeon e3-1270": {
+  "nome": "Intel Xeon E3-1270",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1270 v2": {
+  "nome": "Intel Xeon E3-1270 v2",
+  "familia": "Xeon",
+  "tdp": 69.0
+ },
+ "intel xeon e3-1270 v3": {
+  "nome": "Intel Xeon E3-1270 v3",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1270 v5": {
+  "nome": "Intel Xeon E3-1270 v5",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1270 v6": {
+  "nome": "Intel Xeon E3-1270 v6",
+  "familia": "Xeon",
+  "tdp": 72.0
+ },
+ "intel xeon e3-1271 v3": {
+  "nome": "Intel Xeon E3-1271 v3",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1275": {
+  "nome": "Intel Xeon E3-1275",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e3-1275 v2": {
+  "nome": "Intel Xeon E3-1275 v2",
+  "familia": "Xeon",
+  "tdp": 77.0
+ },
+ "intel xeon e3-1275 v3": {
+  "nome": "Intel Xeon E3-1275 v3",
+  "familia": "Xeon",
+  "tdp": 84.0
+ },
+ "intel xeon e3-1275 v5": {
+  "nome": "Intel Xeon E3-1275 v5",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1275 v6": {
+  "nome": "Intel Xeon E3-1275 v6",
+  "familia": "Xeon",
+  "tdp": 73.0
+ },
+ "intel xeon e3-1280": {
+  "nome": "Intel Xeon E3-1280",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e3-1280 v3": {
+  "nome": "Intel Xeon E3-1280 v3",
+  "familia": "Xeon",
+  "tdp": 82.0
+ },
+ "intel xeon e3-1280 v5": {
+  "nome": "Intel Xeon E3-1280 v5",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e3-1280 v6": {
+  "nome": "Intel Xeon E3-1280 v6",
+  "familia": "Xeon",
+  "tdp": 72.0
+ },
+ "intel xeon e3-1281 v3": {
+  "nome": "Intel Xeon E3-1281 v3",
+  "familia": "Xeon",
+  "tdp": 82.0
+ },
+ "intel xeon e5-1620": {
+  "nome": "Intel Xeon E5-1620",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-1620 v2": {
+  "nome": "Intel Xeon E5-1620 v2",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-1620 v3": {
+  "nome": "Intel Xeon E5-1620 v3",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon e5-1620 v4": {
+  "nome": "Intel Xeon E5-1620 v4",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon e5-1650": {
+  "nome": "Intel Xeon E5-1650",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-1650 v2": {
+  "nome": "Intel Xeon E5-1650 v2",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-1650 v3": {
+  "nome": "Intel Xeon E5-1650 v3",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon e5-1650 v4": {
+  "nome": "Intel Xeon E5-1650 v4",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon e5-1660": {
+  "nome": "Intel Xeon E5-1660",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-1660 v2": {
+  "nome": "Intel Xeon E5-1660 v2",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-1660 v3": {
+  "nome": "Intel Xeon E5-1660 v3",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon e5-1660 v4": {
+  "nome": "Intel Xeon E5-1660 v4",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon e5-1680 v3": {
+  "nome": "Intel Xeon E5-1680 v3",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon e5-1680 v4": {
+  "nome": "Intel Xeon E5-1680 v4",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon e5-2603": {
+  "nome": "Intel Xeon E5-2603",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5-2603 v3": {
+  "nome": "Intel Xeon E5-2603 v3",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon e5-2603 v4": {
+  "nome": "Intel Xeon E5-2603 v4",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon e5-2609": {
+  "nome": "Intel Xeon E5-2609",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5-2609 v2": {
+  "nome": "Intel Xeon E5-2609 v2",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5-2609 v3": {
+  "nome": "Intel Xeon E5-2609 v3",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon e5-2609 v4": {
+  "nome": "Intel Xeon E5-2609 v4",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon e5-2620": {
+  "nome": "Intel Xeon E5-2620",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e5-2620 v2": {
+  "nome": "Intel Xeon E5-2620 v2",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5-2620 v3": {
+  "nome": "Intel Xeon E5-2620 v3",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon e5-2620 v4": {
+  "nome": "Intel Xeon E5-2620 v4",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon e5-2630": {
+  "nome": "Intel Xeon E5-2630",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e5-2630 v2": {
+  "nome": "Intel Xeon E5-2630 v2",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5-2630 v3": {
+  "nome": "Intel Xeon E5-2630 v3",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon e5-2630 v4": {
+  "nome": "Intel Xeon E5-2630 v4",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon e5-2640": {
+  "nome": "Intel Xeon E5-2640",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e5-2640 v2": {
+  "nome": "Intel Xeon E5-2640 v2",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e5-2640 v3": {
+  "nome": "Intel Xeon E5-2640 v3",
+  "familia": "Xeon",
+  "tdp": 90.0
+ },
+ "intel xeon e5-2640 v4": {
+  "nome": "Intel Xeon E5-2640 v4",
+  "familia": "Xeon",
+  "tdp": 90.0
+ },
+ "intel xeon e5-2643": {
+  "nome": "Intel Xeon E5-2643",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-2643 v2": {
+  "nome": "Intel Xeon E5-2643 v2",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-2643 v3": {
+  "nome": "Intel Xeon E5-2643 v3",
+  "familia": "Xeon",
+  "tdp": 135.0
+ },
+ "intel xeon e5-2650": {
+  "nome": "Intel Xeon E5-2650",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e5-2650 v2": {
+  "nome": "Intel Xeon E5-2650 v2",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e5-2650 v3": {
+  "nome": "Intel Xeon E5-2650 v3",
+  "familia": "Xeon",
+  "tdp": 105.0
+ },
+ "intel xeon e5-2650 v4": {
+  "nome": "Intel Xeon E5-2650 v4",
+  "familia": "Xeon",
+  "tdp": 105.0
+ },
+ "intel xeon e5-2650l v2": {
+  "nome": "Intel Xeon E5-2650L v2",
+  "familia": "Xeon",
+  "tdp": 70.0
+ },
+ "intel xeon e5-2650l v3": {
+  "nome": "Intel Xeon E5-2650L v3",
+  "familia": "Xeon",
+  "tdp": 65.0
+ },
+ "intel xeon e5-2660": {
+  "nome": "Intel Xeon E5-2660",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e5-2660 v2": {
+  "nome": "Intel Xeon E5-2660 v2",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon e5-2660 v3": {
+  "nome": "Intel Xeon E5-2660 v3",
+  "familia": "Xeon",
+  "tdp": 105.0
+ },
+ "intel xeon e5-2660 v4": {
+  "nome": "Intel Xeon E5-2660 v4",
+  "familia": "Xeon",
+  "tdp": 105.0
+ },
+ "intel xeon e5-2666 v3": {
+  "nome": "Intel Xeon E5-2666 v3",
+  "familia": "Xeon",
+  "tdp": 135.0
+ },
+ "intel xeon e5-2667": {
+  "nome": "Intel Xeon E5-2667",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-2667 v2": {
+  "nome": "Intel Xeon E5-2667 v2",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-2667 v3": {
+  "nome": "Intel Xeon E5-2667 v3",
+  "familia": "Xeon",
+  "tdp": 135.0
+ },
+ "intel xeon e5-2667 v4": {
+  "nome": "Intel Xeon E5-2667 v4",
+  "familia": "Xeon",
+  "tdp": 135.0
+ },
+ "intel xeon e5-2670": {
+  "nome": "Intel Xeon E5-2670",
+  "familia": "Xeon",
+  "tdp": 115.0
+ },
+ "intel xeon e5-2670 v2": {
+  "nome": "Intel Xeon E5-2670 v2",
+  "familia": "Xeon",
+  "tdp": 115.0
+ },
+ "intel xeon e5-2670 v3": {
+  "nome": "Intel Xeon E5-2670 v3",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon e5-2673 v3": {
+  "nome": "Intel Xeon E5-2673 v3",
+  "familia": "Xeon",
+  "tdp": 110.0
+ },
+ "intel xeon e5-2676 v3": {
+  "nome": "Intel Xeon E5-2676 v3",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon e5-2678 v3": {
+  "nome": "Intel Xeon E5-2678 v3",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon e5-2680": {
+  "nome": "Intel Xeon E5-2680",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-2680 v2": {
+  "nome": "Intel Xeon E5-2680 v2",
+  "familia": "Xeon",
+  "tdp": 115.0
+ },
+ "intel xeon e5-2680 v3": {
+  "nome": "Intel Xeon E5-2680 v3",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon e5-2680 v4": {
+  "nome": "Intel Xeon E5-2680 v4",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon e5-2686 v4": {
+  "nome": "Intel Xeon E5-2686 v4",
+  "familia": "Xeon",
+  "tdp": 145.0
+ },
+ "intel xeon e5-2687w": {
+  "nome": "Intel Xeon E5-2687W",
+  "familia": "Xeon",
+  "tdp": 150.0
+ },
+ "intel xeon e5-2687w v3": {
+  "nome": "Intel Xeon E5-2687W v3",
+  "familia": "Xeon",
+  "tdp": 160.0
+ },
+ "intel xeon e5-2690": {
+  "nome": "Intel Xeon E5-2690",
+  "familia": "Xeon",
+  "tdp": 135.0
+ },
+ "intel xeon e5-2690 v2": {
+  "nome": "Intel Xeon E5-2690 v2",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-2690 v3": {
+  "nome": "Intel Xeon E5-2690 v3",
+  "familia": "Xeon",
+  "tdp": 135.0
+ },
+ "intel xeon e5-2690 v4": {
+  "nome": "Intel Xeon E5-2690 v4",
+  "familia": "Xeon",
+  "tdp": 135.0
+ },
+ "intel xeon e5-2695 v3": {
+  "nome": "Intel Xeon E5-2695 v3",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon e5-2695 v4": {
+  "nome": "Intel Xeon E5-2695 v4",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon e5-2696 v3": {
+  "nome": "Intel Xeon E5-2696 v3",
+  "familia": "Xeon",
+  "tdp": 145.0
+ },
+ "intel xeon e5-2697 v2": {
+  "nome": "Intel Xeon E5-2697 v2",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon e5-2697 v3": {
+  "nome": "Intel Xeon E5-2697 v3",
+  "familia": "Xeon",
+  "tdp": 145.0
+ },
+ "intel xeon e5-2697 v4": {
+  "nome": "Intel Xeon E5-2697 v4",
+  "familia": "Xeon",
+  "tdp": 145.0
+ },
+ "intel xeon e5-2698 v3": {
+  "nome": "Intel Xeon E5-2698 v3",
+  "familia": "Xeon",
+  "tdp": 135.0
+ },
+ "intel xeon e5-2698 v4": {
+  "nome": "Intel Xeon E5-2698 v4",
+  "familia": "Xeon",
+  "tdp": 135.0
+ },
+ "intel xeon e5-2699 v3": {
+  "nome": "Intel Xeon E5-2699 v3",
+  "familia": "Xeon",
+  "tdp": 145.0
+ },
+ "intel xeon e5-2699 v4": {
+  "nome": "Intel Xeon E5-2699 v4",
+  "familia": "Xeon",
+  "tdp": 145.0
+ },
+ "intel xeon e5405": {
+  "nome": "Intel Xeon E5405",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5410": {
+  "nome": "Intel Xeon E5410",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5420": {
+  "nome": "Intel Xeon E5420",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5430": {
+  "nome": "Intel Xeon E5430",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5440": {
+  "nome": "Intel Xeon E5440",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5450": {
+  "nome": "Intel Xeon E5450",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5620": {
+  "nome": "Intel Xeon E5620",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5630": {
+  "nome": "Intel Xeon E5630",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5640": {
+  "nome": "Intel Xeon E5640",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5645": {
+  "nome": "Intel Xeon E5645",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon e5649": {
+  "nome": "Intel Xeon E5649",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon gold 5118": {
+  "nome": "Intel Xeon Gold 5118",
+  "familia": "Xeon",
+  "tdp": 105.0
+ },
+ "intel xeon gold 5120": {
+  "nome": "Intel Xeon Gold 5120",
+  "familia": "Xeon",
+  "tdp": 105.0
+ },
+ "intel xeon gold 5218": {
+  "nome": "Intel Xeon Gold 5218",
+  "familia": "Xeon",
+  "tdp": 125.0
+ },
+ "intel xeon gold 6130": {
+  "nome": "Intel Xeon Gold 6130",
+  "familia": "Xeon",
+  "tdp": 125.0
+ },
+ "intel xeon gold 6132": {
+  "nome": "Intel Xeon Gold 6132",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon gold 6138": {
+  "nome": "Intel Xeon Gold 6138",
+  "familia": "Xeon",
+  "tdp": 125.0
+ },
+ "intel xeon gold 6140": {
+  "nome": "Intel Xeon Gold 6140",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon gold 6148": {
+  "nome": "Intel Xeon Gold 6148",
+  "familia": "Xeon",
+  "tdp": 150.0
+ },
+ "intel xeon gold 6230": {
+  "nome": "Intel Xeon Gold 6230",
+  "familia": "Xeon",
+  "tdp": 125.0
+ },
+ "intel xeon gold 6240": {
+  "nome": "Intel Xeon Gold 6240",
+  "familia": "Xeon",
+  "tdp": 150.0
+ },
+ "intel xeon gold 6248": {
+  "nome": "Intel Xeon Gold 6248",
+  "familia": "Xeon",
+  "tdp": 150.0
+ },
+ "intel xeon l5420": {
+  "nome": "Intel Xeon L5420",
+  "familia": "Xeon",
+  "tdp": 50.0
+ },
+ "intel xeon l5630": {
+  "nome": "Intel Xeon L5630",
+  "familia": "Xeon",
+  "tdp": 40.0
+ },
+ "intel xeon l5640": {
+  "nome": "Intel Xeon L5640",
+  "familia": "Xeon",
+  "tdp": 60.0
+ },
+ "intel xeon silver 4108": {
+  "nome": "Intel Xeon Silver 4108",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon silver 4110": {
+  "nome": "Intel Xeon Silver 4110",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon silver 4112": {
+  "nome": "Intel Xeon Silver 4112",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon silver 4114": {
+  "nome": "Intel Xeon Silver 4114",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon silver 4116": {
+  "nome": "Intel Xeon Silver 4116",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon silver 4208": {
+  "nome": "Intel Xeon Silver 4208",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon silver 4210": {
+  "nome": "Intel Xeon Silver 4210",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon silver 4214": {
+  "nome": "Intel Xeon Silver 4214",
+  "familia": "Xeon",
+  "tdp": 85.0
+ },
+ "intel xeon silver 4216": {
+  "nome": "Intel Xeon Silver 4216",
+  "familia": "Xeon",
+  "tdp": 100.0
+ },
+ "intel xeon w-1250": {
+  "nome": "Intel Xeon W-1250",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon w-1270": {
+  "nome": "Intel Xeon W-1270",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon w-1290": {
+  "nome": "Intel Xeon W-1290",
+  "familia": "Xeon",
+  "tdp": 80.0
+ },
+ "intel xeon w-2102": {
+  "nome": "Intel Xeon W-2102",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon w-2104": {
+  "nome": "Intel Xeon W-2104",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon w-2123": {
+  "nome": "Intel Xeon W-2123",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon w-2125": {
+  "nome": "Intel Xeon W-2125",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon w-2133": {
+  "nome": "Intel Xeon W-2133",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon w-2135": {
+  "nome": "Intel Xeon W-2135",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon w-2145": {
+  "nome": "Intel Xeon W-2145",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon w-2155": {
+  "nome": "Intel Xeon W-2155",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon w-2195": {
+  "nome": "Intel Xeon W-2195",
+  "familia": "Xeon",
+  "tdp": 140.0
+ },
+ "intel xeon w-2223": {
+  "nome": "Intel Xeon W-2223",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon w-2225": {
+  "nome": "Intel Xeon W-2225",
+  "familia": "Xeon",
+  "tdp": 105.0
+ },
+ "intel xeon w-2235": {
+  "nome": "Intel Xeon W-2235",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon w-2245": {
+  "nome": "Intel Xeon W-2245",
+  "familia": "Xeon",
+  "tdp": 155.0
+ },
+ "intel xeon w-2255": {
+  "nome": "Intel Xeon W-2255",
+  "familia": "Xeon",
+  "tdp": 165.0
+ },
+ "intel xeon w-2265": {
+  "nome": "Intel Xeon W-2265",
+  "familia": "Xeon",
+  "tdp": 165.0
+ },
+ "intel xeon w-2275": {
+  "nome": "Intel Xeon W-2275",
+  "familia": "Xeon",
+  "tdp": 165.0
+ },
+ "intel xeon w-2295": {
+  "nome": "Intel Xeon W-2295",
+  "familia": "Xeon",
+  "tdp": 165.0
+ },
+ "intel xeon w3520": {
+  "nome": "Intel Xeon W3520",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon w3530": {
+  "nome": "Intel Xeon W3530",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon w3550": {
+  "nome": "Intel Xeon W3550",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon w3565": {
+  "nome": "Intel Xeon W3565",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon w3570": {
+  "nome": "Intel Xeon W3570",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon w3580": {
+  "nome": "Intel Xeon W3580",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon w3670": {
+  "nome": "Intel Xeon W3670",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon w3680": {
+  "nome": "Intel Xeon W3680",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon w3690": {
+  "nome": "Intel Xeon W3690",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon x3430": {
+  "nome": "Intel Xeon X3430",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x3440": {
+  "nome": "Intel Xeon X3440",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x3450": {
+  "nome": "Intel Xeon X3450",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x3460": {
+  "nome": "Intel Xeon X3460",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x3470": {
+  "nome": "Intel Xeon X3470",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x3480": {
+  "nome": "Intel Xeon X3480",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x5450": {
+  "nome": "Intel Xeon X5450",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon x5460": {
+  "nome": "Intel Xeon X5460",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon x5470": {
+  "nome": "Intel Xeon X5470",
+  "familia": "Xeon",
+  "tdp": 120.0
+ },
+ "intel xeon x5550": {
+  "nome": "Intel Xeon X5550",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x5560": {
+  "nome": "Intel Xeon X5560",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x5570": {
+  "nome": "Intel Xeon X5570",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x5650": {
+  "nome": "Intel Xeon X5650",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x5660": {
+  "nome": "Intel Xeon X5660",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x5670": {
+  "nome": "Intel Xeon X5670",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x5675": {
+  "nome": "Intel Xeon X5675",
+  "familia": "Xeon",
+  "tdp": 95.0
+ },
+ "intel xeon x5680": {
+  "nome": "Intel Xeon X5680",
+  "familia": "Xeon",
+  "tdp": 130.0
+ },
+ "intel xeon x5690": {
+  "nome": "Intel Xeon X5690",
+  "familia": "Xeon",
+  "tdp": 130.0
+ }
+}

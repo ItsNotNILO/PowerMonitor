@@ -1,0 +1,200 @@
+<Application x:Class="PowerMonitor.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+             Startup="OnStartup">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Themes/Dark.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+
+      <!-- Densidade da tela: estes são os valores do modo COMPACTO (padrão). Em janelas bem altas o código troca por valores
+           mais soltos (ApplyDensity em MainWindow.xaml.cs). -->
+      <Thickness x:Key="DenOuterMargin">6</Thickness>
+      <Thickness x:Key="DenOuterPad">14,10</Thickness>
+      <Thickness x:Key="DenGap">0,0,0,8</Thickness>
+      <Thickness x:Key="DenBigPad">14,8</Thickness>
+      <Thickness x:Key="DenCardPad">10,6</Thickness>
+      <Thickness x:Key="DenChartPad">12,8</Thickness>
+      <Thickness x:Key="DenProjMargin">2,0,0,6</Thickness>
+      <Thickness x:Key="DenTipMargin">0,4,0,4</Thickness>
+      <sys:Double x:Key="DenTipHeight">16</sys:Double>
+      <sys:Double x:Key="DenChartHeight">76</sys:Double>
+      <sys:Double x:Key="DenBigFont">30</sys:Double>
+      <Thickness x:Key="DenHistPad">10,8</Thickness>
+      <Thickness x:Key="DenWeekPad">0,3</Thickness>
+      <Thickness x:Key="DenLegendMargin">2,6,0,0</Thickness>
+      <Thickness x:Key="DenFootPad">12,6</Thickness>
+      <Thickness x:Key="DenFootMargin">0,8,0,0</Thickness>
+      <sys:Double x:Key="DenStatFont">15</sys:Double>
+      <sys:Double x:Key="DenCellHeight">48</sys:Double>
+      <sys:Double x:Key="DenCellFont">11</sys:Double>
+      <sys:Double x:Key="DenCellSmallFont">10</sys:Double>
+      <Thickness x:Key="DenCellPad">4,2</Thickness>
+
+      <Style x:Key="Field" TargetType="TextBox">
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource TextPrimary}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="TextBox">
+              <Border Background="{DynamicResource InputBg}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="10,0">
+                <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="PasswordField" TargetType="PasswordBox">
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="PasswordBox">
+              <Border Background="{DynamicResource InputBg}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="10,0">
+                <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="SoftButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Bd" Background="{DynamicResource BgSub}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Bd" Property="Opacity" Value="0.85"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="AccentButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Bd" Background="{DynamicResource AccentBg}" BorderBrush="{DynamicResource AccentText}" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Bd" Property="Opacity" Value="0.85"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- menus (botão direito) no padrão do Windows: cantos arredondados e cores do tema do Windows -->
+      <Style x:Key="PmContextMenu" TargetType="ContextMenu">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="HasDropShadow" Value="True"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ContextMenu">
+              <Border Background="{DynamicResource WinMenuBack}" BorderBrush="{DynamicResource WinMenuBorder}"
+                      BorderThickness="1" CornerRadius="10" Padding="4" Margin="6">
+                <Border.Effect>
+                  <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.35"/>
+                </Border.Effect>
+                <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="PmMenuItem" TargetType="MenuItem">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Foreground" Value="{DynamicResource WinMenuFore}"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="MenuItem">
+              <Border x:Name="Bd" CornerRadius="6" Background="Transparent" Padding="8,6" Margin="0,1" SnapsToDevicePixels="True">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="22"/>
+                    <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <Path x:Name="Check" Visibility="Collapsed" Stroke="{DynamicResource WinMenuCheck}" StrokeThickness="2"
+                        StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M1,6 L5,10 L12,2"
+                        VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                  <ContentPresenter Grid.Column="1" ContentSource="Header" VerticalAlignment="Center"
+                                    TextElement.Foreground="{TemplateBinding Foreground}"/>
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                </Trigger>
+                <Trigger Property="IsHighlighted" Value="True">
+                  <Setter TargetName="Bd" Property="Background" Value="{DynamicResource WinMenuHover}"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- abas (Geral e uma por tomada) no visual do painel -->
+      <Style x:Key="PmTabControl" TargetType="TabControl">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="TabControl">
+              <DockPanel>
+                <!-- a linha de botões de tomada (PlugChipBar) entra no ChipHost; os cabeçalhos das abas ficam sempre escondidos -->
+                <Border x:Name="ChipHost" DockPanel.Dock="Top" Margin="0,0,0,8" Visibility="Collapsed"/>
+                <WrapPanel x:Name="HeaderPanel" DockPanel.Dock="Top" IsItemsHost="True" Visibility="Collapsed"/>
+                <ContentPresenter ContentSource="SelectedContent"/>
+              </DockPanel>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="PmTabItem" TargetType="TabItem">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="TabItem">
+              <Border x:Name="Bd" CornerRadius="8" Padding="14,6" Margin="0,0,6,6" Cursor="Hand"
+                      Background="{DynamicResource BgSub}" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+                <ContentPresenter x:Name="Cp" ContentSource="Header" TextElement.Foreground="{DynamicResource TextSecondary}"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                  <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBg}"/>
+                  <Setter TargetName="Cp" Property="TextElement.Foreground" Value="{DynamicResource AccentText}"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

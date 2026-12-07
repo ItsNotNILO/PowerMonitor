@@ -1,0 +1,41 @@
+<Window x:Class="PowerMonitor.Desktop.PlugsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tomadas inteligentes" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource BgCard}" Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Segoe UI" FontSize="13">
+  <StackPanel Margin="20,16,20,16">
+    <TextBlock Text="Tomadas inteligentes" FontSize="15" FontWeight="Medium" Margin="0,0,0,6"/>
+    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,12"
+               Text="Cadastre quantas tomadas quiser e dê um nome a cada uma. O painel mostra uma aba para cada tomada e uma aba Geral com a soma de todas, por hora, por dia e por mês. Sem nenhuma tomada, o consumo é estimado só para o PC escaneado."/>
+
+    <ListBox x:Name="PlugList" MinHeight="110" MaxHeight="220" Foreground="Black"
+             SelectionChanged="OnSelect" MouseDoubleClick="OnListDoubleClick"/>
+
+    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+      <Button x:Name="AddButton" Content="Adicionar" Style="{StaticResource SoftButton}" Margin="0,0,8,0" Click="OnAdd"/>
+      <Button x:Name="EditButton" Content="Editar" Style="{StaticResource SoftButton}" Margin="0,0,8,0" Click="OnEdit"/>
+      <Button x:Name="RemoveButton" Content="Remover" Style="{StaticResource SoftButton}" Margin="0,0,8,0" Click="OnRemove"/>
+      <Button x:Name="HistoryButton" Content="Diagnóstico do histórico" Style="{StaticResource SoftButton}" Click="OnHistory"/>
+    </StackPanel>
+
+    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+      <Button x:Name="BuyButton" Content="Comprar tomada" Style="{StaticResource SoftButton}" Margin="0,0,8,0" Click="OnBuy"/>
+      <TextBlock FontSize="12" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center"
+                 Text="Indicação de tomadas compatíveis com o sistema"/>
+    </StackPanel>
+
+    <StackPanel x:Name="BuyPanel" Visibility="Collapsed" Margin="0,8,0,0">
+      <TextBlock FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,8"
+                 Text="Os links são de afiliado: se você comprar por um deles, o programa ganha uma comissão, sem custar nada a mais para você."/>
+    </StackPanel>
+
+    <TextBlock x:Name="InfoText" FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+      <Button Content="Cancelar" Style="{StaticResource SoftButton}" IsCancel="True" Margin="0,0,8,0" Click="OnCancel"/>
+      <Button Content="Salvar" Style="{StaticResource AccentButton}" IsDefault="True" Click="OnSave"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

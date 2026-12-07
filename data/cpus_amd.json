@@ -1,0 +1,2817 @@
+{
+ "3015ce": {
+  "nome": "3015Ce",
+  "familia": "AMD",
+  "tdp": 6.0
+ },
+ "3015e": {
+  "nome": "3015e",
+  "familia": "AMD",
+  "tdp": 6.0
+ },
+ "3020e": {
+  "nome": "3020e",
+  "familia": "AMD",
+  "tdp": 6.0
+ },
+ "athlon silver 3050c": {
+  "nome": "Athlon Silver 3050C",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon 200ge": {
+  "nome": "Athlon 200GE",
+  "familia": "Athlon",
+  "tdp": 35.0
+ },
+ "athlon 220ge": {
+  "nome": "Athlon 220GE",
+  "familia": "Athlon",
+  "tdp": 35.0
+ },
+ "athlon 240ge": {
+  "nome": "Athlon 240GE",
+  "familia": "Athlon",
+  "tdp": 35.0
+ },
+ "athlon 3000g": {
+  "nome": "Athlon 3000G",
+  "familia": "Athlon",
+  "tdp": 35.0
+ },
+ "athlon 300ge": {
+  "nome": "Athlon 300GE",
+  "familia": "Athlon",
+  "tdp": 35.0
+ },
+ "athlon 300u": {
+  "nome": "Athlon 300U",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon 320ge": {
+  "nome": "Athlon 320GE",
+  "familia": "Athlon",
+  "tdp": 35.0
+ },
+ "athlon gold 20": {
+  "nome": "Athlon Gold 20",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon gold 3150c": {
+  "nome": "Athlon Gold 3150C",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon gold 3150g": {
+  "nome": "Athlon Gold 3150G (OEM Only)",
+  "familia": "Athlon",
+  "tdp": 65.0
+ },
+ "athlon gold 3150ge": {
+  "nome": "Athlon Gold 3150GE (OEM Only)",
+  "familia": "Athlon",
+  "tdp": 35.0
+ },
+ "athlon gold 3150u": {
+  "nome": "Athlon Gold 3150U",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon gold 7220c": {
+  "nome": "Athlon Gold 7220C",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon gold 7220u": {
+  "nome": "Athlon Gold 7220U",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon gold pro 3150g": {
+  "nome": "Athlon Gold PRO 3150G",
+  "familia": "Athlon PRO",
+  "tdp": 65.0
+ },
+ "athlon gold pro 3150ge": {
+  "nome": "Athlon Gold PRO 3150GE",
+  "familia": "Athlon PRO",
+  "tdp": 35.0
+ },
+ "athlon pro 200ge": {
+  "nome": "Athlon PRO 200GE",
+  "familia": "Athlon PRO",
+  "tdp": 35.0
+ },
+ "athlon pro 200u mobile": {
+  "nome": "Athlon PRO 200U Mobile Processor with Radeon Vega 3 Graphics",
+  "familia": "Athlon PRO",
+  "tdp": 15.0
+ },
+ "athlon pro 300ge": {
+  "nome": "Athlon PRO 300GE",
+  "familia": "Athlon PRO",
+  "tdp": 35.0
+ },
+ "athlon pro 300u mobile": {
+  "nome": "Athlon PRO 300U Mobile Processor with Radeon Vega 3 Graphics",
+  "familia": "Athlon PRO",
+  "tdp": 15.0
+ },
+ "athlon pro 3045b": {
+  "nome": "Athlon PRO 3045B",
+  "familia": "Athlon PRO",
+  "tdp": 15.0
+ },
+ "athlon pro 3145b": {
+  "nome": "Athlon PRO 3145B",
+  "familia": "Athlon PRO",
+  "tdp": 15.0
+ },
+ "athlon silver 10": {
+  "nome": "Athlon Silver 10",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon silver 3050ge": {
+  "nome": "Athlon Silver 3050GE (OEM Only)",
+  "familia": "Athlon",
+  "tdp": 35.0
+ },
+ "athlon silver 3050u": {
+  "nome": "Athlon Silver 3050U",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon silver 3050e": {
+  "nome": "Athlon Silver 3050e",
+  "familia": "Athlon",
+  "tdp": 6.0
+ },
+ "athlon silver 7120c": {
+  "nome": "Athlon Silver 7120C",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon silver 7120u": {
+  "nome": "Athlon Silver 7120U",
+  "familia": "Athlon",
+  "tdp": 15.0
+ },
+ "athlon silver pro 3125ge": {
+  "nome": "Athlon Silver PRO 3125GE",
+  "familia": "Athlon PRO",
+  "tdp": 35.0
+ },
+ "ryzen 3 110": {
+  "nome": "Ryzen 3 110",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 3 1200": {
+  "nome": "Ryzen 3 1200",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 1300x": {
+  "nome": "Ryzen 3 1300X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 205": {
+  "nome": "Ryzen 3 205",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 3 210": {
+  "nome": "Ryzen 3 210",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 3 2200g": {
+  "nome": "Ryzen 3 2200G with Radeon Vega 8 Graphics",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 2200ge": {
+  "nome": "Ryzen 3 2200GE with Radeon Vega 8 Graphics",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 3 2200u": {
+  "nome": "Ryzen 3 2200U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 2300u": {
+  "nome": "Ryzen 3 2300U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 2300x": {
+  "nome": "Ryzen 3 2300X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 30": {
+  "nome": "Ryzen 3 30",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 3100": {
+  "nome": "Ryzen 3 3100",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 3100u": {
+  "nome": "Ryzen 3 3100U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 3200g": {
+  "nome": "Ryzen 3 3200G with Radeon Vega 8 Graphics",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 3200ge": {
+  "nome": "Ryzen 3 3200GE (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 3 3200u": {
+  "nome": "Ryzen 3 3200U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 3250c": {
+  "nome": "Ryzen 3 3250C",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 3250u": {
+  "nome": "Ryzen 3 3250U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 3300u": {
+  "nome": "Ryzen 3 3300U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 3300x": {
+  "nome": "Ryzen 3 3300X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 3350u": {
+  "nome": "Ryzen 3 3350U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 4100": {
+  "nome": "Ryzen 3 4100",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 4300g": {
+  "nome": "Ryzen 3 4300G (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 4300ge": {
+  "nome": "Ryzen 3 4300GE (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 3 4300u": {
+  "nome": "Ryzen 3 4300U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 5125c": {
+  "nome": "Ryzen 3 5125C",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 5300g": {
+  "nome": "Ryzen 3 5300G (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 5300ge": {
+  "nome": "Ryzen 3 5300GE (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 3 5300u": {
+  "nome": "Ryzen 3 5300U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 5305g": {
+  "nome": "Ryzen 3 5305G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 5305ge": {
+  "nome": "Ryzen 3 5305GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 3 5400u": {
+  "nome": "Ryzen 3 5400U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 5425c": {
+  "nome": "Ryzen 3 5425C",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 5425u": {
+  "nome": "Ryzen 3 5425U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 7320c": {
+  "nome": "Ryzen 3 7320C",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 7320u": {
+  "nome": "Ryzen 3 7320U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 7330u": {
+  "nome": "Ryzen 3 7330U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 3 7335u": {
+  "nome": "Ryzen 3 7335U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 3 7440u": {
+  "nome": "Ryzen 3 7440U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 3 8300g": {
+  "nome": "Ryzen 3 8300G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 8300ge": {
+  "nome": "Ryzen 3 8300GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 3 8305g": {
+  "nome": "Ryzen 3 8305G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 8305ge": {
+  "nome": "Ryzen 3 8305GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 3 8440u": {
+  "nome": "Ryzen 3 8440U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 3 pro 1200": {
+  "nome": "Ryzen 3 PRO 1200",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 3 pro 1300": {
+  "nome": "Ryzen 3 PRO 1300",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 3 pro 205": {
+  "nome": "Ryzen 3 PRO 205",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 3 pro 210": {
+  "nome": "Ryzen 3 PRO 210",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 3 pro 2200g": {
+  "nome": "Ryzen 3 PRO 2200G with Radeon Vega 8 Graphics",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 3 pro 2200ge": {
+  "nome": "Ryzen 3 PRO 2200GE with Radeon Vega 8 Graphics",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 3 pro 2300u": {
+  "nome": "Ryzen 3 PRO 2300U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 3 pro 3200g": {
+  "nome": "Ryzen 3 PRO 3200G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 3 pro 3200ge": {
+  "nome": "Ryzen 3 PRO 3200GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 3 pro 3300u": {
+  "nome": "Ryzen 3 PRO 3300U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 3 pro 4350g": {
+  "nome": "Ryzen 3 PRO 4350G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 3 pro 4350ge": {
+  "nome": "Ryzen 3 PRO 4350GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 3 pro 4355g": {
+  "nome": "Ryzen 3 PRO 4355G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 3 pro 4355ge": {
+  "nome": "Ryzen 3 PRO 4355GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 3 pro 4450u": {
+  "nome": "Ryzen 3 PRO 4450U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 3 pro 5350g": {
+  "nome": "Ryzen 3 PRO 5350G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 3 pro 5350ge": {
+  "nome": "Ryzen 3 PRO 5350GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 3 pro 5355g": {
+  "nome": "Ryzen 3 PRO 5355G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 3 pro 5355ge": {
+  "nome": "Ryzen 3 PRO 5355GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 3 pro 5450u": {
+  "nome": "Ryzen 3 PRO 5450U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 3 pro 5475u": {
+  "nome": "Ryzen 3 PRO 5475U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 3 pro 7330u": {
+  "nome": "Ryzen 3 PRO 7330U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 3 pro 7335u": {
+  "nome": "Ryzen 3 PRO 7335U",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 3 pro 8300g": {
+  "nome": "Ryzen 3 PRO 8300G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 3 pro 8300ge": {
+  "nome": "Ryzen 3 PRO 8300GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 3 pro 8305g": {
+  "nome": "Ryzen 3 PRO 8305G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 3 pro 8305ge": {
+  "nome": "Ryzen 3 PRO 8305GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 125": {
+  "nome": "Ryzen 5 125",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 126": {
+  "nome": "Ryzen 5 126",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 130": {
+  "nome": "Ryzen 5 130",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 1400": {
+  "nome": "Ryzen 5 1400",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 150": {
+  "nome": "Ryzen 5 150",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 1500x": {
+  "nome": "Ryzen 5 1500X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 1600": {
+  "nome": "Ryzen 5 1600",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 1600 (af)": {
+  "nome": "Ryzen 5 1600 (AF)",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 1600x": {
+  "nome": "Ryzen 5 1600X",
+  "familia": "Ryzen",
+  "tdp": 95.0
+ },
+ "ryzen 5 216": {
+  "nome": "Ryzen 5 216",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 220": {
+  "nome": "Ryzen 5 220",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 224": {
+  "nome": "Ryzen 5 224",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 225": {
+  "nome": "Ryzen 5 225",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 230": {
+  "nome": "Ryzen 5 230",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 240": {
+  "nome": "Ryzen 5 240",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 2400g": {
+  "nome": "Ryzen 5 2400G with Radeon RX Vega 11 Graphics",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 2400ge": {
+  "nome": "Ryzen 5 2400GE with Radeon RX Vega 11 Graphics",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 2500u": {
+  "nome": "Ryzen 5 2500U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 2500x": {
+  "nome": "Ryzen 5 2500X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 2600": {
+  "nome": "Ryzen 5 2600",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 2600e": {
+  "nome": "Ryzen 5 2600E",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 2600h": {
+  "nome": "Ryzen 5 2600H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 2600x": {
+  "nome": "Ryzen 5 2600X",
+  "familia": "Ryzen",
+  "tdp": 95.0
+ },
+ "ryzen 5 3400g": {
+  "nome": "Ryzen 5 3400G with Radeon RX Vega 11 Graphics",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 3400ge": {
+  "nome": "Ryzen 5 3400GE (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 3450u": {
+  "nome": "Ryzen 5 3450U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 3500": {
+  "nome": "Ryzen 5 3500",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 3500c": {
+  "nome": "Ryzen 5 3500C",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 3500u": {
+  "nome": "Ryzen 5 3500U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 3501u": {
+  "nome": "Ryzen 5 3501U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 3550h": {
+  "nome": "Ryzen 5 3550H",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 3580u microsoft surface edition": {
+  "nome": "Ryzen 5 3580U Microsoft Surface Edition",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 3600": {
+  "nome": "Ryzen 5 3600",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 3600x": {
+  "nome": "Ryzen 5 3600X",
+  "familia": "Ryzen",
+  "tdp": 95.0
+ },
+ "ryzen 5 3600xt": {
+  "nome": "Ryzen 5 3600XT",
+  "familia": "Ryzen",
+  "tdp": 95.0
+ },
+ "ryzen 5 40": {
+  "nome": "Ryzen 5 40",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 439": {
+  "nome": "Ryzen 5 439",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 4500": {
+  "nome": "Ryzen 5 4500",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 4500u": {
+  "nome": "Ryzen 5 4500U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 4600g": {
+  "nome": "Ryzen 5 4600G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 4600ge": {
+  "nome": "Ryzen 5 4600GE (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 4600h": {
+  "nome": "Ryzen 5 4600H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 4600u": {
+  "nome": "Ryzen 5 4600U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 4680u microsoft surface edition": {
+  "nome": "Ryzen 5 4680U Microsoft Surface Edition",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 5500": {
+  "nome": "Ryzen 5 5500",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5500f": {
+  "nome": "Ryzen 5 5500F",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5500gt": {
+  "nome": "Ryzen 5 5500GT",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5500h": {
+  "nome": "Ryzen 5 5500H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 5500u": {
+  "nome": "Ryzen 5 5500U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 5500x3d": {
+  "nome": "Ryzen 5 5500X3D",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 5 5560u": {
+  "nome": "Ryzen 5 5560U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 5600": {
+  "nome": "Ryzen 5 5600",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5600f": {
+  "nome": "Ryzen 5 5600F",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5600g": {
+  "nome": "Ryzen 5 5600G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5600ge": {
+  "nome": "Ryzen 5 5600GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 5600gt": {
+  "nome": "Ryzen 5 5600GT",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5600h": {
+  "nome": "Ryzen 5 5600H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 5600hs": {
+  "nome": "Ryzen 5 5600HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 5600t": {
+  "nome": "Ryzen 5 5600T",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5600u": {
+  "nome": "Ryzen 5 5600U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 5600x": {
+  "nome": "Ryzen 5 5600X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5600x3d": {
+  "nome": "Ryzen 5 5600X3D",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 5 5600xt": {
+  "nome": "Ryzen 5 5600XT",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5605g": {
+  "nome": "Ryzen 5 5605G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 5605ge": {
+  "nome": "Ryzen 5 5605GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 5625c": {
+  "nome": "Ryzen 5 5625C",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 5625u": {
+  "nome": "Ryzen 5 5625U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 6600h": {
+  "nome": "Ryzen 5 6600H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 6600hs": {
+  "nome": "Ryzen 5 6600HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 6600u": {
+  "nome": "Ryzen 5 6600U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 7235hs": {
+  "nome": "Ryzen 5 7235HS",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 7400": {
+  "nome": "Ryzen 5 7400",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 7400f": {
+  "nome": "Ryzen 5 7400F",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 7430u": {
+  "nome": "Ryzen 5 7430U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 7500": {
+  "nome": "Ryzen 5 7500",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 7500f": {
+  "nome": "Ryzen 5 7500F",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 7500x3d": {
+  "nome": "Ryzen 5 7500X3D",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 7520c": {
+  "nome": "Ryzen 5 7520C",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 7520u": {
+  "nome": "Ryzen 5 7520U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 7525u": {
+  "nome": "Ryzen 5 7525U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 7530u": {
+  "nome": "Ryzen 5 7530U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 5 7533hs": {
+  "nome": "Ryzen 5 7533HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 7535hs": {
+  "nome": "Ryzen 5 7535HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 7535u": {
+  "nome": "Ryzen 5 7535U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 7540u": {
+  "nome": "Ryzen 5 7540U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 7545u": {
+  "nome": "Ryzen 5 7545U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 7600": {
+  "nome": "Ryzen 5 7600",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 7600x": {
+  "nome": "Ryzen 5 7600X",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 5 7600x3d": {
+  "nome": "Ryzen 5 7600X3D",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 7640hs": {
+  "nome": "Ryzen 5 7640HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 7640u": {
+  "nome": "Ryzen 5 7640U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 7645hx": {
+  "nome": "Ryzen 5 7645HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 5 8400f": {
+  "nome": "Ryzen 5 8400F",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 8500g": {
+  "nome": "Ryzen 5 8500G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 8500ge": {
+  "nome": "Ryzen 5 8500GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 8505g": {
+  "nome": "Ryzen 5 8505G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 8505ge": {
+  "nome": "Ryzen 5 8505GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 8540u": {
+  "nome": "Ryzen 5 8540U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 8600g": {
+  "nome": "Ryzen 5 8600G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 8605g": {
+  "nome": "Ryzen 5 8605G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 8640hs": {
+  "nome": "Ryzen 5 8640HS",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 8640u": {
+  "nome": "Ryzen 5 8640U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 5 8645hs": {
+  "nome": "Ryzen 5 8645HS",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 9500f": {
+  "nome": "Ryzen 5 9500F",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 9600": {
+  "nome": "Ryzen 5 9600",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 9600x": {
+  "nome": "Ryzen 5 9600X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 1500": {
+  "nome": "Ryzen 5 PRO 1500",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 1600": {
+  "nome": "Ryzen 5 PRO 1600",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 215": {
+  "nome": "Ryzen 5 PRO 215",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 216": {
+  "nome": "Ryzen 5 PRO 216",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 220": {
+  "nome": "Ryzen 5 PRO 220",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 224": {
+  "nome": "Ryzen 5 PRO 224",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 225": {
+  "nome": "Ryzen 5 PRO 225",
+  "familia": "Ryzen PRO",
+  "tdp": 45.0
+ },
+ "ryzen 5 pro 230": {
+  "nome": "Ryzen 5 PRO 230",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 2400g": {
+  "nome": "Ryzen 5 PRO 2400G with Radeon Vega 11 Graphics",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 2400ge": {
+  "nome": "Ryzen 5 PRO 2400GE with Radeon Vega 11 Graphics",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 2500u": {
+  "nome": "Ryzen 5 PRO 2500U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 5 pro 2600": {
+  "nome": "Ryzen 5 PRO 2600",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 3350g": {
+  "nome": "Ryzen 5 PRO 3350G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 3350ge": {
+  "nome": "Ryzen 5 PRO 3350GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 3400g": {
+  "nome": "Ryzen 5 PRO 3400G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 3400ge": {
+  "nome": "Ryzen 5 PRO 3400GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 3500u": {
+  "nome": "Ryzen 5 PRO 3500U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 5 pro 3600": {
+  "nome": "Ryzen 5 PRO 3600",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 4650g": {
+  "nome": "Ryzen 5 PRO 4650G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 4650ge": {
+  "nome": "Ryzen 5 PRO 4650GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 4650u": {
+  "nome": "Ryzen 5 PRO 4650U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 5 pro 4655g": {
+  "nome": "Ryzen 5 PRO 4655G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 4655ge": {
+  "nome": "Ryzen 5 PRO 4655GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 5645": {
+  "nome": "Ryzen 5 PRO 5645",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 5650g": {
+  "nome": "Ryzen 5 PRO 5650G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 5650ge": {
+  "nome": "Ryzen 5 PRO 5650GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 5650u": {
+  "nome": "Ryzen 5 PRO 5650U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 5 pro 5655g": {
+  "nome": "Ryzen 5 PRO 5655G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 5655ge": {
+  "nome": "Ryzen 5 PRO 5655GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 5675u": {
+  "nome": "Ryzen 5 PRO 5675U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 5 pro 6650h": {
+  "nome": "Ryzen 5 PRO 6650H",
+  "familia": "Ryzen PRO",
+  "tdp": 45.0
+ },
+ "ryzen 5 pro 6650hs": {
+  "nome": "Ryzen 5 PRO 6650HS",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 6650u": {
+  "nome": "Ryzen 5 PRO 6650U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 5 pro 7445": {
+  "nome": "Ryzen 5 PRO 7445",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 7530u": {
+  "nome": "Ryzen 5 PRO 7530U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 5 pro 7535u": {
+  "nome": "Ryzen 5 PRO 7535U",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 7540u": {
+  "nome": "Ryzen 5 PRO 7540U",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 7545u": {
+  "nome": "Ryzen 5 PRO 7545U",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 7640hs": {
+  "nome": "Ryzen 5 PRO 7640HS",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 7640u": {
+  "nome": "Ryzen 5 PRO 7640U",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 7645": {
+  "nome": "Ryzen 5 PRO 7645",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 8500g": {
+  "nome": "Ryzen 5 PRO 8500G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 8500ge": {
+  "nome": "Ryzen 5 PRO 8500GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 8505g": {
+  "nome": "Ryzen 5 PRO 8505G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 8505ge": {
+  "nome": "Ryzen 5 PRO 8505GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 8540u": {
+  "nome": "Ryzen 5 PRO 8540U",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 8600g": {
+  "nome": "Ryzen 5 PRO 8600G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 8600ge": {
+  "nome": "Ryzen 5 PRO 8600GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 8605g": {
+  "nome": "Ryzen 5 PRO 8605G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 8605ge": {
+  "nome": "Ryzen 5 PRO 8605GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 8640hs": {
+  "nome": "Ryzen 5 PRO 8640HS",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 8640u": {
+  "nome": "Ryzen 5 PRO 8640U",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 5 pro 8645hs": {
+  "nome": "Ryzen 5 PRO 8645HS",
+  "familia": "Ryzen PRO",
+  "tdp": 45.0
+ },
+ "ryzen 5 pro 9645": {
+  "nome": "Ryzen 5 PRO 9645",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 9655": {
+  "nome": "Ryzen 5 PRO 9655",
+  "familia": "Ryzen PRO",
+  "tdp": 120.0
+ },
+ "ryzen 7 155": {
+  "nome": "Ryzen 7 155",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 156": {
+  "nome": "Ryzen 7 156",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 160": {
+  "nome": "Ryzen 7 160",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 165": {
+  "nome": "Ryzen 7 165",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 170": {
+  "nome": "Ryzen 7 170",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 1700": {
+  "nome": "Ryzen 7 1700 Processor",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 1700x": {
+  "nome": "Ryzen 7 1700X",
+  "familia": "Ryzen",
+  "tdp": 95.0
+ },
+ "ryzen 7 1800x": {
+  "nome": "Ryzen 7 1800X",
+  "familia": "Ryzen",
+  "tdp": 95.0
+ },
+ "ryzen 7 217": {
+  "nome": "Ryzen 7 217",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 249": {
+  "nome": "Ryzen 7 249",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 250": {
+  "nome": "Ryzen 7 250",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 253": {
+  "nome": "Ryzen 7 253",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 260": {
+  "nome": "Ryzen 7 260",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 2700": {
+  "nome": "Ryzen 7 2700",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 2700e": {
+  "nome": "Ryzen 7 2700E Processor",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 2700u": {
+  "nome": "Ryzen 7 2700U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 2700x": {
+  "nome": "Ryzen 7 2700X",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 7 2800h": {
+  "nome": "Ryzen 7 2800H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 3700c": {
+  "nome": "Ryzen 7 3700C",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 3700u": {
+  "nome": "Ryzen 7 3700U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 3700x": {
+  "nome": "Ryzen 7 3700X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 3750h": {
+  "nome": "Ryzen 7 3750H",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 3780u microsoft surface edition": {
+  "nome": "Ryzen 7 3780U Microsoft Surface Edition",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 3800x": {
+  "nome": "Ryzen 7 3800X",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 7 3800xt": {
+  "nome": "Ryzen 7 3800XT",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 7 449": {
+  "nome": "Ryzen 7 449",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 4700g": {
+  "nome": "Ryzen 7 4700G (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 4700ge": {
+  "nome": "Ryzen 7 4700GE (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 4700le": {
+  "nome": "Ryzen 7 4700LE (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 4700u": {
+  "nome": "Ryzen 7 4700U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 4800h": {
+  "nome": "Ryzen 7 4800H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 4800hs": {
+  "nome": "Ryzen 7 4800HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 4800u": {
+  "nome": "Ryzen 7 4800U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 4980u microsoft surface edition": {
+  "nome": "Ryzen 7 4980U Microsoft Surface Edition",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 5700": {
+  "nome": "Ryzen 7 5700",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 5700g": {
+  "nome": "Ryzen 7 5700G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 5700ge": {
+  "nome": "Ryzen 7 5700GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 5700u": {
+  "nome": "Ryzen 7 5700U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 5700x": {
+  "nome": "Ryzen 7 5700X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 5700x3d": {
+  "nome": "Ryzen 7 5700X3D",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 7 5705g": {
+  "nome": "Ryzen 7 5705G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 5705ge": {
+  "nome": "Ryzen 7 5705GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 5800": {
+  "nome": "Ryzen 7 5800 (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 5800h": {
+  "nome": "Ryzen 7 5800H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 5800hs": {
+  "nome": "Ryzen 7 5800HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 5800u": {
+  "nome": "Ryzen 7 5800U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 5800x": {
+  "nome": "Ryzen 7 5800X",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 7 5800x3d": {
+  "nome": "Ryzen 7 5800X3D",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 7 5800xt": {
+  "nome": "Ryzen 7 5800XT",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 7 5825c": {
+  "nome": "Ryzen 7 5825C",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 5825u": {
+  "nome": "Ryzen 7 5825U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 6800h": {
+  "nome": "Ryzen 7 6800H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 6800hs": {
+  "nome": "Ryzen 7 6800HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 6800u": {
+  "nome": "Ryzen 7 6800U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 7435hs": {
+  "nome": "Ryzen 7 7435HS",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 7445hs": {
+  "nome": "Ryzen 7 7445HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 7700": {
+  "nome": "Ryzen 7 7700",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 7700x": {
+  "nome": "Ryzen 7 7700X",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 7 7700x3d": {
+  "nome": "Ryzen 7 7700X3D",
+  "familia": "Ryzen",
+  "tdp": 120.0
+ },
+ "ryzen 7 7730u": {
+  "nome": "Ryzen 7 7730U",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen 7 7735hs": {
+  "nome": "Ryzen 7 7735HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 7735u": {
+  "nome": "Ryzen 7 7735U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 7736u": {
+  "nome": "Ryzen 7 7736U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 7745hx": {
+  "nome": "Ryzen 7 7745HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 7 7800x3d": {
+  "nome": "Ryzen 7 7800X3D",
+  "familia": "Ryzen",
+  "tdp": 120.0
+ },
+ "ryzen 7 7840hs": {
+  "nome": "Ryzen 7 7840HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 7840hx": {
+  "nome": "Ryzen 7 7840HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 7 7840u": {
+  "nome": "Ryzen 7 7840U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 8700f": {
+  "nome": "Ryzen 7 8700F",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 8700g": {
+  "nome": "Ryzen 7 8700G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 8705g": {
+  "nome": "Ryzen 7 8705G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 8745hs": {
+  "nome": "Ryzen 7 8745HS",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 8745hx": {
+  "nome": "Ryzen 7 8745HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 7 8840hs": {
+  "nome": "Ryzen 7 8840HS",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 8840hx": {
+  "nome": "Ryzen 7 8840HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 7 8840u": {
+  "nome": "Ryzen 7 8840U",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen 7 8845hs": {
+  "nome": "Ryzen 7 8845HS",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 7 9700f": {
+  "nome": "Ryzen 7 9700F",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 9700x": {
+  "nome": "Ryzen 7 9700X",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 9800x3d": {
+  "nome": "Ryzen 7 9800X3D",
+  "familia": "Ryzen",
+  "tdp": 120.0
+ },
+ "ryzen 7 9850x3d": {
+  "nome": "Ryzen 7 9850X3D",
+  "familia": "Ryzen",
+  "tdp": 120.0
+ },
+ "ryzen 7 pro 1700": {
+  "nome": "Ryzen 7 PRO 1700",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 1700x": {
+  "nome": "Ryzen 7 PRO 1700X Processor",
+  "familia": "Ryzen PRO",
+  "tdp": 95.0
+ },
+ "ryzen 7 pro 217": {
+  "nome": "Ryzen 7 PRO 217",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 7 pro 249": {
+  "nome": "Ryzen 7 PRO 249",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 7 pro 250": {
+  "nome": "Ryzen 7 PRO 250",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 7 pro 253": {
+  "nome": "Ryzen 7 PRO 253",
+  "familia": "Ryzen PRO",
+  "tdp": 45.0
+ },
+ "ryzen 7 pro 2700": {
+  "nome": "Ryzen 7 PRO 2700",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 2700u": {
+  "nome": "Ryzen 7 PRO 2700U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 7 pro 2700x": {
+  "nome": "Ryzen 7 PRO 2700X",
+  "familia": "Ryzen PRO",
+  "tdp": 95.0
+ },
+ "ryzen 7 pro 3700": {
+  "nome": "Ryzen 7 PRO 3700",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 3700u": {
+  "nome": "Ryzen 7 PRO 3700U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 7 pro 4750g": {
+  "nome": "Ryzen 7 PRO 4750G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 4750ge": {
+  "nome": "Ryzen 7 PRO 4750GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 7 pro 4750u": {
+  "nome": "Ryzen 7 PRO 4750U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 7 pro 5750g": {
+  "nome": "Ryzen 7 PRO 5750G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 5750ge": {
+  "nome": "Ryzen 7 PRO 5750GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 7 pro 5755g": {
+  "nome": "Ryzen 7 PRO 5755G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 5755ge": {
+  "nome": "Ryzen 7 PRO 5755GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 7 pro 5845": {
+  "nome": "Ryzen 7 PRO 5845",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 5850u": {
+  "nome": "Ryzen 7 PRO 5850U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 7 pro 5875u": {
+  "nome": "Ryzen 7 PRO 5875U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 7 pro 6850h": {
+  "nome": "Ryzen 7 PRO 6850H",
+  "familia": "Ryzen PRO",
+  "tdp": 45.0
+ },
+ "ryzen 7 pro 6850hs": {
+  "nome": "Ryzen 7 PRO 6850HS",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 7 pro 6850u": {
+  "nome": "Ryzen 7 PRO 6850U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 7 pro 6860z": {
+  "nome": "Ryzen 7 PRO 6860Z",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 7 pro 7730u": {
+  "nome": "Ryzen 7 PRO 7730U",
+  "familia": "Ryzen PRO",
+  "tdp": 15.0
+ },
+ "ryzen 7 pro 7735u": {
+  "nome": "Ryzen 7 PRO 7735U",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 7 pro 7745": {
+  "nome": "Ryzen 7 PRO 7745",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 7840hs": {
+  "nome": "Ryzen 7 PRO 7840HS",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 7 pro 7840u": {
+  "nome": "Ryzen 7 PRO 7840U",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 7 pro 8700g": {
+  "nome": "Ryzen 7 PRO 8700G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 8700ge": {
+  "nome": "Ryzen 7 PRO 8700GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 7 pro 8705g": {
+  "nome": "Ryzen 7 PRO 8705G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 8705ge": {
+  "nome": "Ryzen 7 PRO 8705GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 7 pro 8840hs": {
+  "nome": "Ryzen 7 PRO 8840HS",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 7 pro 8840u": {
+  "nome": "Ryzen 7 PRO 8840U",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen 7 pro 8845hs": {
+  "nome": "Ryzen 7 PRO 8845HS",
+  "familia": "Ryzen PRO",
+  "tdp": 45.0
+ },
+ "ryzen 7 pro 9745": {
+  "nome": "Ryzen 7 PRO 9745",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 9755": {
+  "nome": "Ryzen 7 PRO 9755",
+  "familia": "Ryzen PRO",
+  "tdp": 120.0
+ },
+ "ryzen 7 pro 9755x3d": {
+  "nome": "Ryzen 7 PRO 9755X3D",
+  "familia": "Ryzen PRO",
+  "tdp": 120.0
+ },
+ "ryzen 9 180": {
+  "nome": "Ryzen 9 180",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 9 270": {
+  "nome": "Ryzen 9 270",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 9 3900": {
+  "nome": "Ryzen 9 3900",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 9 3900x": {
+  "nome": "Ryzen 9 3900X",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 9 3900xt": {
+  "nome": "Ryzen 9 3900XT",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 9 3950x": {
+  "nome": "Ryzen 9 3950X",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 9 4900h": {
+  "nome": "Ryzen 9 4900H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 9 4900hs": {
+  "nome": "Ryzen 9 4900HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 9 5900": {
+  "nome": "Ryzen 9 5900 (OEM Only)",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 9 5900hs": {
+  "nome": "Ryzen 9 5900HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 9 5900hx": {
+  "nome": "Ryzen 9 5900HX",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 9 5900x": {
+  "nome": "Ryzen 9 5900X",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 9 5900xt": {
+  "nome": "Ryzen 9 5900XT",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 9 5950x": {
+  "nome": "Ryzen 9 5950X",
+  "familia": "Ryzen",
+  "tdp": 105.0
+ },
+ "ryzen 9 5980hs": {
+  "nome": "Ryzen 9 5980HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 9 5980hx": {
+  "nome": "Ryzen 9 5980HX",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 9 6900hs": {
+  "nome": "Ryzen 9 6900HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 9 6900hx": {
+  "nome": "Ryzen 9 6900HX",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 9 6980hs": {
+  "nome": "Ryzen 9 6980HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 9 6980hx": {
+  "nome": "Ryzen 9 6980HX",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 9 7845hx": {
+  "nome": "Ryzen 9 7845HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 9 7900": {
+  "nome": "Ryzen 9 7900",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 9 7900x": {
+  "nome": "Ryzen 9 7900X",
+  "familia": "Ryzen",
+  "tdp": 170.0
+ },
+ "ryzen 9 7900x3d": {
+  "nome": "Ryzen 9 7900X3D",
+  "familia": "Ryzen",
+  "tdp": 120.0
+ },
+ "ryzen 9 7940hs": {
+  "nome": "Ryzen 9 7940HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 9 7940hx": {
+  "nome": "Ryzen 9 7940HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 9 7945hx": {
+  "nome": "Ryzen 9 7945HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 9 7945hx3d": {
+  "nome": "Ryzen 9 7945HX3D",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 9 7950x": {
+  "nome": "Ryzen 9 7950X",
+  "familia": "Ryzen",
+  "tdp": 170.0
+ },
+ "ryzen 9 7950x3d": {
+  "nome": "Ryzen 9 7950X3D",
+  "familia": "Ryzen",
+  "tdp": 120.0
+ },
+ "ryzen 9 8940hx": {
+  "nome": "Ryzen 9 8940HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 9 8945hs": {
+  "nome": "Ryzen 9 8945HS",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 9 8945hx": {
+  "nome": "Ryzen 9 8945HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 9 9850hx": {
+  "nome": "Ryzen 9 9850HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 9 9900x": {
+  "nome": "Ryzen 9 9900X",
+  "familia": "Ryzen",
+  "tdp": 120.0
+ },
+ "ryzen 9 9900x3d": {
+  "nome": "Ryzen 9 9900X3D",
+  "familia": "Ryzen",
+  "tdp": 120.0
+ },
+ "ryzen 9 9950x": {
+  "nome": "Ryzen 9 9950X",
+  "familia": "Ryzen",
+  "tdp": 170.0
+ },
+ "ryzen 9 9950x3d": {
+  "nome": "Ryzen 9 9950X3D",
+  "familia": "Ryzen",
+  "tdp": 170.0
+ },
+ "ryzen 9 9950x3d2 dual edition": {
+  "nome": "Ryzen 9 9950X3D2 Dual Edition",
+  "familia": "Ryzen",
+  "tdp": 200.0
+ },
+ "ryzen 9 9955hx": {
+  "nome": "Ryzen 9 9955HX",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 9 9955hx3d": {
+  "nome": "Ryzen 9 9955HX3D",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen 9 pro 3900": {
+  "nome": "Ryzen 9 PRO 3900",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 9 pro 5945": {
+  "nome": "Ryzen 9 PRO 5945",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 9 pro 6950h": {
+  "nome": "Ryzen 9 PRO 6950H",
+  "familia": "Ryzen PRO",
+  "tdp": 45.0
+ },
+ "ryzen 9 pro 6950hs": {
+  "nome": "Ryzen 9 PRO 6950HS",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 9 pro 7940hs": {
+  "nome": "Ryzen 9 PRO 7940HS",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 9 pro 7945": {
+  "nome": "Ryzen 9 PRO 7945",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 9 pro 8945hs": {
+  "nome": "Ryzen 9 PRO 8945HS",
+  "familia": "Ryzen PRO",
+  "tdp": 45.0
+ },
+ "ryzen 9 pro 9945": {
+  "nome": "Ryzen 9 PRO 9945",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 9 pro 9955": {
+  "nome": "Ryzen 9 PRO 9955",
+  "familia": "Ryzen PRO",
+  "tdp": 120.0
+ },
+ "ryzen 9 pro 9965": {
+  "nome": "Ryzen 9 PRO 9965",
+  "familia": "Ryzen PRO",
+  "tdp": 170.0
+ },
+ "ryzen 9 pro 9965x3d": {
+  "nome": "Ryzen 9 PRO 9965X3D",
+  "familia": "Ryzen PRO",
+  "tdp": 170.0
+ },
+ "ryzen ai 5 330": {
+  "nome": "Ryzen AI 5 330",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 5 340": {
+  "nome": "Ryzen AI 5 340",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 5 430": {
+  "nome": "Ryzen AI 5 430",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 5 435": {
+  "nome": "Ryzen AI 5 435",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 5 435g": {
+  "nome": "Ryzen AI 5 435G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen ai 5 435ge": {
+  "nome": "Ryzen AI 5 435GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen ai 5 440g": {
+  "nome": "Ryzen AI 5 440G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen ai 5 440ge": {
+  "nome": "Ryzen AI 5 440GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen ai 5 pro 340": {
+  "nome": "Ryzen AI 5 PRO 340",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 5 pro 435": {
+  "nome": "Ryzen AI 5 PRO 435",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 5 pro 435g": {
+  "nome": "Ryzen AI 5 PRO 435G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen ai 5 pro 435ge": {
+  "nome": "Ryzen AI 5 PRO 435GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen ai 5 pro 440": {
+  "nome": "Ryzen AI 5 PRO 440",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 5 pro 440g": {
+  "nome": "Ryzen AI 5 PRO 440G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen ai 5 pro 440ge": {
+  "nome": "Ryzen AI 5 PRO 440GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen ai 7 345": {
+  "nome": "Ryzen AI 7 345",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 350": {
+  "nome": "Ryzen AI 7 350",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 445": {
+  "nome": "Ryzen AI 7 445",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 450": {
+  "nome": "Ryzen AI 7 450",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 450g": {
+  "nome": "Ryzen AI 7 450G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen ai 7 450ge": {
+  "nome": "Ryzen AI 7 450GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen ai 7 pro 350": {
+  "nome": "Ryzen AI 7 PRO 350",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 pro 360": {
+  "nome": "Ryzen AI 7 PRO 360",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 pro 450": {
+  "nome": "Ryzen AI 7 PRO 450",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 pro 450g": {
+  "nome": "Ryzen AI 7 PRO 450G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen ai 7 pro 450ge": {
+  "nome": "Ryzen AI 7 PRO 450GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen ai 9 365": {
+  "nome": "Ryzen AI 9 365",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 465": {
+  "nome": "Ryzen AI 9 465",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 hx 370": {
+  "nome": "Ryzen AI 9 HX 370",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 hx 375": {
+  "nome": "Ryzen AI 9 HX 375",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 hx 470": {
+  "nome": "Ryzen AI 9 HX 470",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 hx 475": {
+  "nome": "Ryzen AI 9 HX 475",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 hx pro 370": {
+  "nome": "Ryzen AI 9 HX PRO 370",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 hx pro 375": {
+  "nome": "Ryzen AI 9 HX PRO 375",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 hx pro 470": {
+  "nome": "Ryzen AI 9 HX PRO 470",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 hx pro 475": {
+  "nome": "Ryzen AI 9 HX PRO 475",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 pro 465": {
+  "nome": "Ryzen AI 9 PRO 465",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai max 385": {
+  "nome": "Ryzen AI Max 385",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen ai max 390": {
+  "nome": "Ryzen AI Max 390",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen ai max pro 380": {
+  "nome": "Ryzen AI Max PRO 380",
+  "familia": "Ryzen PRO",
+  "tdp": 55.0
+ },
+ "ryzen ai max pro 385": {
+  "nome": "Ryzen AI Max PRO 385",
+  "familia": "Ryzen PRO",
+  "tdp": 55.0
+ },
+ "ryzen ai max pro 390": {
+  "nome": "Ryzen AI Max PRO 390",
+  "familia": "Ryzen PRO",
+  "tdp": 55.0
+ },
+ "ryzen ai max pro 485": {
+  "nome": "Ryzen AI Max PRO 485",
+  "familia": "Ryzen PRO",
+  "tdp": 55.0
+ },
+ "ryzen ai max pro 490": {
+  "nome": "Ryzen AI Max PRO 490",
+  "familia": "Ryzen PRO",
+  "tdp": 55.0
+ },
+ "ryzen ai max+ 388": {
+  "nome": "Ryzen AI Max+ 388",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen ai max+ 392": {
+  "nome": "Ryzen AI Max+ 392",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen ai max+ 395": {
+  "nome": "Ryzen AI Max+ 395",
+  "familia": "Ryzen",
+  "tdp": 55.0
+ },
+ "ryzen ai max+ pro 395": {
+  "nome": "Ryzen AI Max+ PRO 395",
+  "familia": "Ryzen PRO",
+  "tdp": 55.0
+ },
+ "ryzen ai z2 extreme": {
+  "nome": "Ryzen AI Z2 Extreme",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen threadripper 1900x": {
+  "nome": "Ryzen Threadripper 1900X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 180.0
+ },
+ "ryzen threadripper 1920x": {
+  "nome": "Ryzen Threadripper 1920X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 180.0
+ },
+ "ryzen threadripper 1950x": {
+  "nome": "Ryzen Threadripper 1950X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 180.0
+ },
+ "ryzen threadripper 2920x": {
+  "nome": "Ryzen Threadripper 2920X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 180.0
+ },
+ "ryzen threadripper 2950x": {
+  "nome": "Ryzen Threadripper 2950X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 180.0
+ },
+ "ryzen threadripper 2970wx": {
+  "nome": "Ryzen Threadripper 2970WX",
+  "familia": "Ryzen Threadripper",
+  "tdp": 250.0
+ },
+ "ryzen threadripper 2990wx": {
+  "nome": "Ryzen Threadripper 2990WX",
+  "familia": "Ryzen Threadripper",
+  "tdp": 250.0
+ },
+ "ryzen threadripper 3960x": {
+  "nome": "Ryzen Threadripper 3960X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 280.0
+ },
+ "ryzen threadripper 3970x": {
+  "nome": "Ryzen Threadripper 3970X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 280.0
+ },
+ "ryzen threadripper 3990x": {
+  "nome": "Ryzen Threadripper 3990X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 280.0
+ },
+ "ryzen threadripper 7960x": {
+  "nome": "Ryzen Threadripper 7960X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 350.0
+ },
+ "ryzen threadripper 7970x": {
+  "nome": "Ryzen Threadripper 7970X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 350.0
+ },
+ "ryzen threadripper 7980x": {
+  "nome": "Ryzen Threadripper 7980X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 350.0
+ },
+ "ryzen threadripper 9960x": {
+  "nome": "Ryzen Threadripper 9960X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 350.0
+ },
+ "ryzen threadripper 9970x": {
+  "nome": "Ryzen Threadripper 9970X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 350.0
+ },
+ "ryzen threadripper 9980x": {
+  "nome": "Ryzen Threadripper 9980X",
+  "familia": "Ryzen Threadripper",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 3945wx": {
+  "nome": "Ryzen Threadripper PRO 3945WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 280.0
+ },
+ "ryzen threadripper pro 3955wx": {
+  "nome": "Ryzen Threadripper PRO 3955WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 280.0
+ },
+ "ryzen threadripper pro 3975wx": {
+  "nome": "Ryzen Threadripper PRO 3975WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 280.0
+ },
+ "ryzen threadripper pro 3995wx": {
+  "nome": "Ryzen Threadripper PRO 3995WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 280.0
+ },
+ "ryzen threadripper pro 5945wx": {
+  "nome": "Ryzen Threadripper PRO 5945WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 280.0
+ },
+ "ryzen threadripper pro 5955wx": {
+  "nome": "Ryzen Threadripper PRO 5955WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 280.0
+ },
+ "ryzen threadripper pro 5965wx": {
+  "nome": "Ryzen Threadripper PRO 5965WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 280.0
+ },
+ "ryzen threadripper pro 5975wx": {
+  "nome": "Ryzen Threadripper PRO 5975WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 280.0
+ },
+ "ryzen threadripper pro 5995wx": {
+  "nome": "Ryzen Threadripper PRO 5995WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 280.0
+ },
+ "ryzen threadripper pro 7945wx": {
+  "nome": "Ryzen Threadripper PRO 7945WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 7955wx": {
+  "nome": "Ryzen Threadripper PRO 7955WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 7965wx": {
+  "nome": "Ryzen Threadripper PRO 7965WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 7975wx": {
+  "nome": "Ryzen Threadripper PRO 7975WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 7985wx": {
+  "nome": "Ryzen Threadripper PRO 7985WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 7995wx": {
+  "nome": "Ryzen Threadripper PRO 7995WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 9945wx": {
+  "nome": "Ryzen Threadripper PRO 9945WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 9955wx": {
+  "nome": "Ryzen Threadripper PRO 9955WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 9965wx": {
+  "nome": "Ryzen Threadripper PRO 9965WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 9975wx": {
+  "nome": "Ryzen Threadripper PRO 9975WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 9985wx": {
+  "nome": "Ryzen Threadripper PRO 9985WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen threadripper pro 9995wx": {
+  "nome": "Ryzen Threadripper PRO 9995WX",
+  "familia": "Ryzen Threadripper PRO",
+  "tdp": 350.0
+ },
+ "ryzen z1": {
+  "nome": "Ryzen Z1",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen z1 extreme": {
+  "nome": "Ryzen Z1 Extreme",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen z2": {
+  "nome": "Ryzen Z2",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen z2 a": {
+  "nome": "Ryzen Z2 A",
+  "familia": "Ryzen",
+  "tdp": 15.0
+ },
+ "ryzen z2 extreme": {
+  "nome": "Ryzen Z2 Extreme",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen z2 go": {
+  "nome": "Ryzen Z2 Go",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai max+ pro 495": {
+  "nome": "Ryzen AI Max+ PRO 495",
+  "familia": "Ryzen PRO",
+  "tdp": 55.0
+ },
+ "ryzen 7 8695g": {
+  "nome": "Ryzen 7 8695G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 7 8695f": {
+  "nome": "Ryzen 7 8695F",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 8595g": {
+  "nome": "Ryzen 5 8595G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 8495g": {
+  "nome": "Ryzen 5 8495G",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 5 8495ge": {
+  "nome": "Ryzen 5 8495GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 8395f": {
+  "nome": "Ryzen 5 8395F",
+  "familia": "Ryzen",
+  "tdp": 65.0
+ },
+ "ryzen 3 8295ge": {
+  "nome": "Ryzen 3 8295GE",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 pro 8695g": {
+  "nome": "Ryzen 7 PRO 8695G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 7 pro 8695ge": {
+  "nome": "Ryzen 7 PRO 8695GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 pro 8595g": {
+  "nome": "Ryzen 5 PRO 8595G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 8495g": {
+  "nome": "Ryzen 5 PRO 8495G",
+  "familia": "Ryzen PRO",
+  "tdp": 65.0
+ },
+ "ryzen 5 pro 8495ge": {
+  "nome": "Ryzen 5 PRO 8495GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 3 pro 8295ge": {
+  "nome": "Ryzen 3 PRO 8295GE",
+  "familia": "Ryzen PRO",
+  "tdp": 35.0
+ },
+ "ryzen 5 4600hs": {
+  "nome": "Ryzen 5 4600HS",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 7735h": {
+  "nome": "Ryzen 7 7735H",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 7435h": {
+  "nome": "Ryzen 7 7435H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 5 7535h": {
+  "nome": "Ryzen 5 7535H",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 7235h": {
+  "nome": "Ryzen 5 7235H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen 9 7940h": {
+  "nome": "Ryzen 9 7940H",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 7840h": {
+  "nome": "Ryzen 7 7840H",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 5 7640h": {
+  "nome": "Ryzen 5 7640H",
+  "familia": "Ryzen",
+  "tdp": 35.0
+ },
+ "ryzen 7 8745h": {
+  "nome": "Ryzen 7 8745H",
+  "familia": "Ryzen",
+  "tdp": 45.0
+ },
+ "ryzen ai 5 h 430": {
+  "nome": "Ryzen AI 5 H 430",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 5 h 435": {
+  "nome": "Ryzen AI 5 H 435",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 5 h pro 435": {
+  "nome": "Ryzen AI 5 H PRO 435",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 5 h pro 440": {
+  "nome": "Ryzen AI 5 H PRO 440",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 h 445": {
+  "nome": "Ryzen AI 7 H 445",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 h pro 445": {
+  "nome": "Ryzen AI 7 H PRO 445",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 h 450": {
+  "nome": "Ryzen AI 7 H 450",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 7 h pro 450": {
+  "nome": "Ryzen AI 7 H PRO 450",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 h 465": {
+  "nome": "Ryzen AI 9 H 465",
+  "familia": "Ryzen",
+  "tdp": 28.0
+ },
+ "ryzen ai 9 h pro 465": {
+  "nome": "Ryzen AI 9 H PRO 465",
+  "familia": "Ryzen PRO",
+  "tdp": 28.0
+ }
+}

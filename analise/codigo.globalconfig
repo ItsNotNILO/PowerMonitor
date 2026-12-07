@@ -1,0 +1,16 @@
+# Regras ligadas so durante a analise (analisar-codigo.cmd). Todas apontam codigo que nao e usado.
+is_global = true
+
+# usings que nao fazem nada
+dotnet_diagnostic.IDE0005.severity = warning
+# membro privado que ninguem usa
+dotnet_diagnostic.IDE0051.severity = warning
+# membro privado que e gravado mas nunca lido
+dotnet_diagnostic.IDE0052.severity = warning
+# valor atribuido e nunca usado
+dotnet_diagnostic.IDE0059.severity = warning
+# parametro que o metodo nao usa (so metodos nao publicos, para nao acusar eventos e interfaces)
+dotnet_diagnostic.IDE0060.severity = warning
+dotnet_code_quality_unused_parameters = non_public
+# supressao de aviso que nao esta suprimindo nada
+dotnet_diagnostic.IDE0079.severity = warning

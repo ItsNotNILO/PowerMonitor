@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PowerMonitor</AssemblyName>
+    <RootNamespace>PowerMonitor.Desktop</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\PowerMonitor_Escuro.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WinForms só é usado em TrayController.cs; evita nomes ambíguos (Application, MessageBox...) no resto -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\data\cpus_*.json" Link="data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\*.png" />
+    <Resource Include="Assets\*.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PowerMonitor.Core\PowerMonitor.Core.csproj" />
+    <ProjectReference Include="..\PowerMonitor.Sensors\PowerMonitor.Sensors.csproj" />
+    <ProjectReference Include="..\PowerMonitor.Data\PowerMonitor.Data.csproj" />
+    <ProjectReference Include="..\PowerMonitor.Tapo\PowerMonitor.Tapo.csproj" />
+  </ItemGroup>
+</Project>

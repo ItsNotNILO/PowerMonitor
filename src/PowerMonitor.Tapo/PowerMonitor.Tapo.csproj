@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- biblioteca de terceiros (MIT) que fala o protocolo TPAP das tomadas Tapo com firmware novo -->
+    <PackageReference Include="KasaTapoClient" Version="2.2.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PowerMonitor.Core\PowerMonitor.Core.csproj" />
+  </ItemGroup>
+</Project>

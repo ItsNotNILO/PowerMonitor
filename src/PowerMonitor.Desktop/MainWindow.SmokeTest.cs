@@ -933,7 +933,9 @@ public partial class MainWindow
                     WidgetBadgeIs("Medido", "OkBg", "OkText"),
                     _widget is null ? "(sem widget)" : _widget.BadgeTextValue);
 
-                // ----- 13.17: transparência do widget (controle em Configurações, 20–100%, padrão 96%) -----
+                // ----- 13.17: transparência só do fundo do widget (controle em Configurações, 20–100%, padrão 96%) -----
+                // Corrigido2: antes a opacidade ia no cartão inteiro (Root.Opacity) e apagava o texto junto.
+                // Agora só o fundo (BgCard) ganha o alfa; o cartão, os watts e o texto ficam sempre opacos.
                 Check("widget: opacidade padrão é 96%",
                     Math.Abs(new AppSettings().WidgetOpacity - 0.96) < 1e-9,
                     new AppSettings().WidgetOpacity.ToString());
@@ -945,17 +947,26 @@ public partial class MainWindow
                     (new AppSettings() with { WidgetOpacity = 1.5 }).WidgetOpacityClamped.ToString());
                 SetSettingsOpen(true);
                 WidgetOpacitySlider.Value = 50;
-                Check("widget: o controle de transparência aplica 50% no widget e mostra 50%",
-                    WidgetOpacityLabel.Text == "50%" && _widget is not null && Math.Abs(_widget.WidgetOpacity - 0.5) < 1e-9,
-                    WidgetOpacityLabel.Text + " / " + (_widget?.WidgetOpacity.ToString() ?? "(sem widget)"));
+                Check("widget: o controle de transparência aplica 50% só no fundo (alfa 128) e o cartão/texto ficam opacos",
+                    WidgetOpacityLabel.Text == "50%" && _widget is not null && Math.Abs(_widget.WidgetOpacity - 0.5) < 1e-9
+                        && _widget.WidgetBackgroundAlpha == 128 && Math.Abs(_widget.WidgetRootOpacity - 1.0) < 1e-9,
+                    WidgetOpacityLabel.Text + " / alfa=" + (_widget?.WidgetBackgroundAlpha.ToString() ?? "?") + " / root=" + (_widget?.WidgetRootOpacity.ToString() ?? "?"));
+                ApplyTheme("light", false);
+                var bgLightOk = _widget is not null && _widget.WidgetBackgroundColor == Color.FromArgb(128, 255, 255, 255);
+                ApplyTheme("dark", false);
+                var bgDarkOk = _widget is not null && _widget.WidgetBackgroundColor == Color.FromArgb(128, 0x26, 0x26, 0x24);
+                Check("widget: trocar o tema reaplica os 50% no fundo com a cor nova (claro e escuro)",
+                    bgLightOk && bgDarkOk,
+                    (_widget?.WidgetBackgroundColor.ToString() ?? "(sem widget)"));
                 await SaveSettingsAsync();
                 var savedOpacity = (await _repo.LoadAsync()).WidgetOpacity;
                 Check("widget: a opacidade 50% fica gravada e volta ao carregar",
                     Math.Abs(savedOpacity - 0.5) < 1e-9, savedOpacity.ToString());
                 WidgetOpacitySlider.Value = 96;
-                Check("widget: voltar o controle para 96% deixa o widget opaco de novo",
-                    WidgetOpacityLabel.Text == "96%" && _widget is not null && Math.Abs(_widget.WidgetOpacity - 0.96) < 1e-9,
-                    WidgetOpacityLabel.Text + " / " + (_widget?.WidgetOpacity.ToString() ?? "(sem widget)"));
+                Check("widget: voltar o controle para 96% deixa o fundo quase opaco de novo (alfa 245) e o texto opaco",
+                    WidgetOpacityLabel.Text == "96%" && _widget is not null && Math.Abs(_widget.WidgetOpacity - 0.96) < 1e-9
+                        && _widget.WidgetBackgroundAlpha == 245 && Math.Abs(_widget.WidgetRootOpacity - 1.0) < 1e-9,
+                    WidgetOpacityLabel.Text + " / alfa=" + (_widget?.WidgetBackgroundAlpha.ToString() ?? "?"));
                 SetSettingsOpen(false);
                 SetWidgetEnabled(false, false);
 

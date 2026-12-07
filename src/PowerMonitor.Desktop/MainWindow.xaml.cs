@@ -679,6 +679,9 @@ public partial class MainWindow : Window
         TitleBarTheme.ApplyToAll();
 
         foreach (var view in _views.Values) view.Redraw();
+        // O fundo do widget é um pincel explícito com alfa (não DynamicResource): ao trocar o tema,
+        // reaplica com a cor BgCard nova, senão o fundo ficaria com a cor do tema antigo.
+        _widget?.RefreshBackgroundOpacity();
         if (save)
         {
             _settings = _settings with { Theme = theme };
@@ -1085,7 +1088,7 @@ public partial class MainWindow : Window
         ScreenBox.Text = _settings.ScreenSizeInches is { } si ? F(si, "0.#").Replace('.', ',') : "";
         EstimateScreenCheck.IsChecked = _settings.EstimateScreenByBrightness;
         ExcludeBatteryCheck.IsChecked = _settings.ExcludeBatteryConsumption;
-        // Transparência do widget (13.17): o ValueChanged dispara aqui, mas o _loadingUi guarda a atribuição.
+        // Transparência do fundo do widget (13.17): o ValueChanged dispara aqui, mas o _loadingUi guarda a atribuição.
         WidgetOpacitySlider.Value = _settings.WidgetOpacityClamped * 100;
         WidgetOpacityLabel.Text = ((int)Math.Round(_settings.WidgetOpacityClamped * 100)) + "%";
         _loadingUi = false;
@@ -1533,7 +1536,7 @@ public partial class MainWindow : Window
         SettingsButton.Style = (Style)FindResource(open ? "AccentButton" : "SoftButton");
     }
 
-    /// <summary>Transparência do widget (13.17): o controle aplica na hora no widget e grava a configuração.</summary>
+    /// <summary>Transparência só do fundo do widget (13.17 Corrigido2): o controle aplica na hora no widget e grava a configuração.</summary>
     private void OnWidgetOpacityChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         if (_loadingUi || !IsLoaded) return;

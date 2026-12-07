@@ -85,7 +85,7 @@ public sealed record AppSettings
     // widget flutuante
     public bool WidgetEnabled { get; init; }
     public bool WidgetAlwaysOnTop { get; init; }           // padrão: só na área de trabalho, atrás das outras janelas
-    public double WidgetOpacity { get; init; } = 0.96;     // transparência do cartão do widget (0,20 a 1,00; padrão 0,96)
+    public double WidgetOpacity { get; init; } = 0.96;     // transparência só do fundo do cartão do widget (0,20 a 1,00; padrão 0,96) — texto e watts sempre opacos
     public bool TrayBlink { get; init; }                   // ícone da bandeja pisca com a cor da bandeira
     public double? WidgetLeft { get; init; }
     public double? WidgetTop { get; init; }
@@ -118,7 +118,7 @@ public sealed record AppSettings
             ? new PsuProfile(PsuRatedW.Value, PsuCertification)
             : null;
 
-    /// <summary>Transparência do widget limitada a 0,20–1,00 (abaixo de 20% o texto some no papel de parede).</summary>
+    /// <summary>Transparência do fundo do widget limitada a 0,20–1,00 (abaixo de 20% o fundo some e o cartão fica impossível de achar para clicar; o texto não é afetado).</summary>
     public double WidgetOpacityClamped => Math.Clamp(WidgetOpacity, 0.2, 1.0);
 
     /// <summary>Modo do aparelho normalizado: "auto", "desktop" ou "notebook" (qualquer outro valor vira "auto").</summary>

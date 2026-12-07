@@ -36,6 +36,7 @@ public partial class WidgetWindow : Window
     public WidgetWindow()
     {
         InitializeComponent();
+        ApplyBackgroundOpacity();
         _watch.Tick += (_, _) => Watch();
         StateChanged += (_, _) => RestoreIfMinimized();
         Closed += (_, _) =>
@@ -72,11 +73,42 @@ public partial class WidgetWindow : Window
         }
     }
 
-    /// <summary>Transparência do cartão do widget (13.17): 0,20 a 1,00 (1 = opaco). Padrão 0,96.</summary>
+    private double _backgroundOpacity = 0.96;
+
+    /// <summary>
+    /// Transparência só do fundo do cartão do widget (13.17 Corrigido2): 0,20 a 1,00 (1 = fundo opaco).
+    /// O texto, os watts e o selo ficam sempre opacos — só o fundo (BgCard) ganha o alfa. Padrão 0,96.
+    /// Antes a opacidade ia no cartão inteiro (Root.Opacity) e apagava o texto junto; era isso que o usuário
+    /// não queria: transparente era só o fundo.
+    /// </summary>
     public double WidgetOpacity
     {
-        get => Root.Opacity;
-        set => Root.Opacity = Math.Clamp(value, 0.2, 1.0);
+        get => _backgroundOpacity;
+        set
+        {
+            _backgroundOpacity = Math.Clamp(value, 0.2, 1.0);
+            ApplyBackgroundOpacity();
+        }
+    }
+
+    /// <summary>Opacidade do cartão em si (sempre 1: só o fundo é transparente).</summary>
+    public double WidgetRootOpacity => Root.Opacity;
+
+    /// <summary>Alfa do fundo do cartão, para o autoteste (0–255).</summary>
+    public byte WidgetBackgroundAlpha => (Root.Background as SolidColorBrush)?.Color.A ?? 255;
+
+    /// <summary>Cor do fundo do cartão, para o autoteste.</summary>
+    public Color WidgetBackgroundColor => (Root.Background as SolidColorBrush)?.Color ?? Colors.White;
+
+    /// <summary>Reaplica a transparência do fundo com a cor BgCard do tema atual (chamar ao trocar claro/escuro).</summary>
+    public void RefreshBackgroundOpacity() => ApplyBackgroundOpacity();
+
+    private void ApplyBackgroundOpacity()
+    {
+        Root.Opacity = 1;
+        var baseColor = Application.Current?.Resources["BgCard"] is SolidColorBrush b ? b.Color : Colors.White;
+        Root.Background = new SolidColorBrush(Color.FromArgb(
+            (byte)Math.Round(_backgroundOpacity * 255), baseColor.R, baseColor.G, baseColor.B));
     }
 
     public void SendToBottom()

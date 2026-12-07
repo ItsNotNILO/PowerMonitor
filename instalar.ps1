@@ -20,7 +20,11 @@ if ($rodando) {
 }
 
 Write-Host "Publicando em $destino ..."
-& dotnet publish 'src\PowerMonitor.Desktop' -c Release -r win-x64 --self-contained false -o $destino
+# Autocontido (13.17 Corrigido3): o publicar dependente de framework (--self-contained false) pedia para
+# instalar o .NET 10 ao abrir o C:\PowerMonitor\PowerMonitor.exe, mesmo com o Desktop Runtime 10 instalado
+# (o exe da pasta de compilacao rodava normal). O Setup.exe ja era autocontido e nunca pedia nada, entao
+# a instalacao por aqui passa a ser igual a dele: o .NET vai junto, sem depender do runtime da maquina.
+& dotnet publish 'src\PowerMonitor.Desktop' -c Release -r win-x64 --self-contained true -o $destino
 if ($LASTEXITCODE -ne 0) {
     Write-Host 'Falhou ao publicar. Copie o texto acima e envie.' -ForegroundColor Red
     exit 1

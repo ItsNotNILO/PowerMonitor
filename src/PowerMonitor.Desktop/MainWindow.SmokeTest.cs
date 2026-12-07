@@ -1739,7 +1739,7 @@ public partial class MainWindow
                 buyDialog.BuyButton is not null && (string)buyDialog.BuyButton.Content == "Comprar tomada");
             Check("comprar tomada: a lista de tomadas para comprar começa escondida",
                 buyDialog.BuyPanel.Visibility == Visibility.Collapsed);
-            buyDialog.BuyButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            buyDialog.BuyButton?.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var buyButtons = buyDialog.BuyPanel.Children.OfType<Button>().ToList();
             Check("comprar tomada: clicar no botão mostra as 3 tomadas para comprar",
                 buyDialog.BuyPanel.Visibility == Visibility.Visible && buyButtons.Count == 3, buyButtons.Count + " opções");

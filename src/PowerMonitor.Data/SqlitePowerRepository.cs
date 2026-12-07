@@ -355,6 +355,7 @@ public sealed class SqlitePowerRepository : IPowerRepository, ISettingsStore
             Theme = d.TryGetValue("theme", out var themeValue) ? themeValue : null,
             WidgetEnabled = d.TryGetValue("widget_enabled", out var widgetEnabledV) && widgetEnabledV == "1",
             WidgetAlwaysOnTop = d.TryGetValue("widget_topmost", out var widgetTopV) && widgetTopV == "1",
+            WidgetOpacity = Num("widget_opacity", def.WidgetOpacity),
             TrayBlink = d.TryGetValue("tray_blink", out var trayBlinkV) && trayBlinkV == "1",
             WidgetLeft = d.ContainsKey("widget_left") ? Num("widget_left", 0) : null,
             WidgetTop = d.ContainsKey("widget_top") ? Num("widget_top", 0) : null,
@@ -472,6 +473,7 @@ public sealed class SqlitePowerRepository : IPowerRepository, ISettingsStore
         foreach (var legacyKey in new[] { "plug_type", "plug_host", "plug_token", "plug_entity" }) await Put(legacyKey, null);
         await Put("widget_enabled", s.WidgetEnabled ? "1" : "0");
         await Put("widget_topmost", s.WidgetAlwaysOnTop ? "1" : "0");
+        await Put("widget_opacity", Inv(s.WidgetOpacity));
         await Put("tray_blink", s.TrayBlink ? "1" : "0");
         await Put("widget_left", s.WidgetLeft is { } widgetLeft ? Inv(widgetLeft) : null);
         await Put("widget_top", s.WidgetTop is { } widgetTop ? Inv(widgetTop) : null);

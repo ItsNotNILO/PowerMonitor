@@ -72,6 +72,13 @@ public partial class WidgetWindow : Window
         }
     }
 
+    /// <summary>Transparência do cartão do widget (13.17): 0,20 a 1,00 (1 = opaco). Padrão 0,96.</summary>
+    public double WidgetOpacity
+    {
+        get => Root.Opacity;
+        set => Root.Opacity = Math.Clamp(value, 0.2, 1.0);
+    }
+
     public void SendToBottom()
     {
         var hwnd = Handle;

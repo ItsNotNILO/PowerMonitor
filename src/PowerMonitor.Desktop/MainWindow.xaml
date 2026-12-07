@@ -118,6 +118,11 @@
         <Button x:Name="TourButton" Content="Ver o tour de novo" Style="{StaticResource SoftButton}" Height="30" Padding="10,0" Margin="0,0,8,0" Click="OnTourClick" ToolTip="Mostra de novo o tour guiado pelo painel (destaque em cada parte, com explicação)"/>
         <Button x:Name="UpdateButton" Content="Verificar atualizações" Style="{StaticResource SoftButton}" Height="30" Padding="10,0" Margin="0,0,8,0" Click="OnCheckUpdateClick" ToolTip="Verifica no GitHub se há versão nova do PowerMonitor (o programa também verifica sozinho, no máximo 1 vez por dia)"/>
             </WrapPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,14" VerticalAlignment="Center">
+              <TextBlock Text="Transparência do widget" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+              <Slider x:Name="WidgetOpacitySlider" Width="180" Minimum="20" Maximum="100" Value="96" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="OnWidgetOpacityChanged" ToolTip="Quanto o cartão do widget deixa ver através: 20% é bem transparente, 100% é opaco"/>
+              <TextBlock x:Name="WidgetOpacityLabel" Text="96%" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            </StackPanel>
             <TextBlock x:Name="UpdateStatusText" FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
             <Border Height="1" Background="{DynamicResource Line}" Margin="0,0,0,14"/>
             <TextBlock Text="Conta de luz e fonte do PC" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,10"/>

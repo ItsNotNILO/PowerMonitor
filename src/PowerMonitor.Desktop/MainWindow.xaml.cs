@@ -1085,6 +1085,9 @@ public partial class MainWindow : Window
         ScreenBox.Text = _settings.ScreenSizeInches is { } si ? F(si, "0.#").Replace('.', ',') : "";
         EstimateScreenCheck.IsChecked = _settings.EstimateScreenByBrightness;
         ExcludeBatteryCheck.IsChecked = _settings.ExcludeBatteryConsumption;
+        // Transparência do widget (13.17): o ValueChanged dispara aqui, mas o _loadingUi guarda a atribuição.
+        WidgetOpacitySlider.Value = _settings.WidgetOpacityClamped * 100;
+        WidgetOpacityLabel.Text = ((int)Math.Round(_settings.WidgetOpacityClamped * 100)) + "%";
         _loadingUi = false;
         UpdateDeviceModeUi();
         UpdateCalibrationUi();
@@ -1530,6 +1533,18 @@ public partial class MainWindow : Window
         SettingsButton.Style = (Style)FindResource(open ? "AccentButton" : "SoftButton");
     }
 
+    /// <summary>Transparência do widget (13.17): o controle aplica na hora no widget e grava a configuração.</summary>
+    private void OnWidgetOpacityChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (_loadingUi || !IsLoaded) return;
+        var pct = (int)Math.Round(WidgetOpacitySlider.Value);
+        WidgetOpacityLabel.Text = pct + "%";
+        var opacity = pct / 100.0;
+        _settings = _settings with { WidgetOpacity = opacity };
+        if (_widget is not null) _widget.WidgetOpacity = opacity;
+        _ = SaveSettingsAsync();
+    }
+
     public void SetWidgetEnabled(bool on, bool save = true)
     {
         if (on && _widget is null)
@@ -1543,6 +1558,7 @@ public partial class MainWindow : Window
                 _ = SaveSettingsAsync();
             };
             widget.AlwaysOnTop = _settings.WidgetAlwaysOnTop;
+            widget.WidgetOpacity = _settings.WidgetOpacityClamped;
             widget.AlwaysOnTopChanged += alwaysOnTop =>
             {
                 _settings = _settings with { WidgetAlwaysOnTop = alwaysOnTop };

@@ -932,6 +932,31 @@ public partial class MainWindow
                 Check("widget: sem o monitor estimado, o selo do widget volta a Medido com a cor do painel",
                     WidgetBadgeIs("Medido", "OkBg", "OkText"),
                     _widget is null ? "(sem widget)" : _widget.BadgeTextValue);
+
+                // ----- 13.17: transparência do widget (controle em Configurações, 20–100%, padrão 96%) -----
+                Check("widget: opacidade padrão é 96%",
+                    Math.Abs(new AppSettings().WidgetOpacity - 0.96) < 1e-9,
+                    new AppSettings().WidgetOpacity.ToString());
+                Check("widget: opacidade abaixo de 20% é limitada a 20%",
+                    Math.Abs((new AppSettings() with { WidgetOpacity = 0.05 }).WidgetOpacityClamped - 0.2) < 1e-9,
+                    (new AppSettings() with { WidgetOpacity = 0.05 }).WidgetOpacityClamped.ToString());
+                Check("widget: opacidade acima de 100% é limitada a 100%",
+                    Math.Abs((new AppSettings() with { WidgetOpacity = 1.5 }).WidgetOpacityClamped - 1.0) < 1e-9,
+                    (new AppSettings() with { WidgetOpacity = 1.5 }).WidgetOpacityClamped.ToString());
+                SetSettingsOpen(true);
+                WidgetOpacitySlider.Value = 50;
+                Check("widget: o controle de transparência aplica 50% no widget e mostra 50%",
+                    WidgetOpacityLabel.Text == "50%" && _widget is not null && Math.Abs(_widget.WidgetOpacity - 0.5) < 1e-9,
+                    WidgetOpacityLabel.Text + " / " + (_widget?.WidgetOpacity.ToString() ?? "(sem widget)"));
+                await SaveSettingsAsync();
+                var savedOpacity = (await _repo.LoadAsync()).WidgetOpacity;
+                Check("widget: a opacidade 50% fica gravada e volta ao carregar",
+                    Math.Abs(savedOpacity - 0.5) < 1e-9, savedOpacity.ToString());
+                WidgetOpacitySlider.Value = 96;
+                Check("widget: voltar o controle para 96% deixa o widget opaco de novo",
+                    WidgetOpacityLabel.Text == "96%" && _widget is not null && Math.Abs(_widget.WidgetOpacity - 0.96) < 1e-9,
+                    WidgetOpacityLabel.Text + " / " + (_widget?.WidgetOpacity.ToString() ?? "(sem widget)"));
+                SetSettingsOpen(false);
                 SetWidgetEnabled(false, false);
 
                 // ----- Etapa 4: fixar, renomear, ocultar e mostrar de verdade (fica gravado no banco) -----
@@ -1746,17 +1771,17 @@ public partial class MainWindow
                 buyOpened.Count > 2 && buyOpened[2] == "https://s.shopee.com.br/5Audpllbhg?share_channel_code=1",
                 buyOpened.Count > 2 ? buyOpened[2] : "(nada aberto)");
 
-            // ----- 13.16: atualizador automático (GitHub Releases; o repositório ainda não existe — os testes usam HTTP de mentira, nunca tocam na rede) -----
-            Check("atualizador: versão 13.16.1 é mais nova que a atual 13.16.0",
-                UpdateChecker.IsNewer(new Version(13, 16, 1), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão igual (13.16.0) não é atualização",
+            // ----- 13.16: atualizador automático (GitHub Releases; os testes usam HTTP de mentira, nunca tocam na rede) -----
+            Check("atualizador: versão 13.17.1 é mais nova que a atual 13.17.0",
+                UpdateChecker.IsNewer(new Version(13, 17, 1), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão igual (13.17.0) não é atualização",
+                !UpdateChecker.IsNewer(new Version(13, 17, 0), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão mais antiga (13.16.0) não é atualização",
                 !UpdateChecker.IsNewer(new Version(13, 16, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão mais antiga (13.15.0) não é atualização",
-                !UpdateChecker.IsNewer(new Version(13, 15, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: a tag 'v13.16.0' é lida como 13.16.0",
-                UpdateChecker.TryParseVersion("v13.16.0", out var tagV) && tagV == new Version(13, 16, 0));
-            Check("atualizador: a tag '13.16' (sem patch) é lida como 13.16",
-                UpdateChecker.TryParseVersion("13.16", out var tag2) && tag2.Major == 13 && tag2.Minor == 16);
+            Check("atualizador: a tag 'v13.17.0' é lida como 13.17.0",
+                UpdateChecker.TryParseVersion("v13.17.0", out var tagV) && tagV == new Version(13, 17, 0));
+            Check("atualizador: a tag '13.17' (sem patch) é lida como 13.17",
+                UpdateChecker.TryParseVersion("13.17", out var tag2) && tag2.Major == 13 && tag2.Minor == 17);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
             var releaseJson = "{\"tag_name\":\"v13.17.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.17.0/PowerMonitor-Setup.exe\"}]}";

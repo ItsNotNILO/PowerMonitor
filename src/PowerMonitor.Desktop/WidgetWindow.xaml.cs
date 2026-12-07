@@ -76,7 +76,7 @@ public partial class WidgetWindow : Window
     private double _backgroundOpacity = 0.96;
 
     /// <summary>
-    /// Transparência só do fundo do cartão do widget (13.17 Corrigido2): 0,20 a 1,00 (1 = fundo opaco).
+    /// Transparência só do fundo do cartão do widget (13.17 Corrigido2, piso zerado na Corrigido4): 0,00 a 1,00 (1 = fundo opaco).
     /// O texto, os watts e o selo ficam sempre opacos — só o fundo (BgCard) ganha o alfa. Padrão 0,96.
     /// Antes a opacidade ia no cartão inteiro (Root.Opacity) e apagava o texto junto; era isso que o usuário
     /// não queria: transparente era só o fundo.
@@ -86,13 +86,16 @@ public partial class WidgetWindow : Window
         get => _backgroundOpacity;
         set
         {
-            _backgroundOpacity = Math.Clamp(value, 0.2, 1.0);
+            _backgroundOpacity = Math.Clamp(value, 0.0, 1.0);
             ApplyBackgroundOpacity();
         }
     }
 
     /// <summary>Opacidade do cartão em si (sempre 1: só o fundo é transparente).</summary>
     public double WidgetRootOpacity => Root.Opacity;
+
+    /// <summary>Espessura da borda do cartão (13.17 Corrigido4: sem borda — sempre 0), para o autoteste.</summary>
+    public Thickness WidgetBorderThickness => Root.BorderThickness;
 
     /// <summary>Alfa do fundo do cartão, para o autoteste (0–255).</summary>
     public byte WidgetBackgroundAlpha => (Root.Background as SolidColorBrush)?.Color.A ?? 255;

@@ -5,7 +5,7 @@
         Topmost="False" ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize"
         SizeToContent="WidthAndHeight" Foreground="{DynamicResource TextPrimary}"
         FontFamily="Segoe UI" FontSize="13">
-  <Border x:Name="Root" Background="{DynamicResource BgCard}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+  <Border x:Name="Root" Background="{DynamicResource BgCard}"
           CornerRadius="12" Padding="14,10" MinWidth="170"
           ToolTip="Arraste para mover. Botão direito: abrir o painel ou fechar o widget.">
     <Border.ContextMenu>

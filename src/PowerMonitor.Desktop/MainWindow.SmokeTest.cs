@@ -933,15 +933,16 @@ public partial class MainWindow
                     WidgetBadgeIs("Medido", "OkBg", "OkText"),
                     _widget is null ? "(sem widget)" : _widget.BadgeTextValue);
 
-                // ----- 13.17: transparência só do fundo do widget (controle em Configurações, 20–100%, padrão 96%) -----
+                // ----- 13.17: transparência só do fundo do widget (controle em Configurações, 0–100%, padrão 96%) -----
                 // Corrigido2: antes a opacidade ia no cartão inteiro (Root.Opacity) e apagava o texto junto.
                 // Agora só o fundo (BgCard) ganha o alfa; o cartão, os watts e o texto ficam sempre opacos.
+                // Corrigido4: o piso de 20% virou 0% (fundo totalmente transparente) e o cartão perdeu a borda.
                 Check("widget: opacidade padrão é 96%",
                     Math.Abs(new AppSettings().WidgetOpacity - 0.96) < 1e-9,
                     new AppSettings().WidgetOpacity.ToString());
-                Check("widget: opacidade abaixo de 20% é limitada a 20%",
-                    Math.Abs((new AppSettings() with { WidgetOpacity = 0.05 }).WidgetOpacityClamped - 0.2) < 1e-9,
-                    (new AppSettings() with { WidgetOpacity = 0.05 }).WidgetOpacityClamped.ToString());
+                Check("widget: opacidade abaixo de 0% é limitada a 0%",
+                    Math.Abs((new AppSettings() with { WidgetOpacity = -0.5 }).WidgetOpacityClamped - 0.0) < 1e-9,
+                    (new AppSettings() with { WidgetOpacity = -0.5 }).WidgetOpacityClamped.ToString());
                 Check("widget: opacidade acima de 100% é limitada a 100%",
                     Math.Abs((new AppSettings() with { WidgetOpacity = 1.5 }).WidgetOpacityClamped - 1.0) < 1e-9,
                     (new AppSettings() with { WidgetOpacity = 1.5 }).WidgetOpacityClamped.ToString());
@@ -967,6 +968,15 @@ public partial class MainWindow
                     WidgetOpacityLabel.Text == "96%" && _widget is not null && Math.Abs(_widget.WidgetOpacity - 0.96) < 1e-9
                         && _widget.WidgetBackgroundAlpha == 245 && Math.Abs(_widget.WidgetRootOpacity - 1.0) < 1e-9,
                     WidgetOpacityLabel.Text + " / alfa=" + (_widget?.WidgetBackgroundAlpha.ToString() ?? "?"));
+                WidgetOpacitySlider.Value = 0;
+                Check("widget: o controle em 0% deixa o fundo totalmente transparente (alfa 0) e o texto opaco",
+                    WidgetOpacityLabel.Text == "0%" && _widget is not null && Math.Abs(_widget.WidgetOpacity - 0.0) < 1e-9
+                        && _widget.WidgetBackgroundAlpha == 0 && Math.Abs(_widget.WidgetRootOpacity - 1.0) < 1e-9,
+                    WidgetOpacityLabel.Text + " / alfa=" + (_widget?.WidgetBackgroundAlpha.ToString() ?? "?") + " / root=" + (_widget?.WidgetRootOpacity.ToString() ?? "?"));
+                Check("widget: o cartão não tem borda (Corrigido4)",
+                    _widget is not null && _widget.WidgetBorderThickness == new Thickness(0),
+                    _widget is null ? "(sem widget)" : _widget.WidgetBorderThickness.ToString());
+                WidgetOpacitySlider.Value = 96;
                 SetSettingsOpen(false);
                 SetWidgetEnabled(false, false);
 

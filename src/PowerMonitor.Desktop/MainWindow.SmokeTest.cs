@@ -1910,25 +1910,25 @@ public partial class MainWindow
 
             // ----- 13.16: atualizador automático (GitHub Releases; os testes usam HTTP de mentira, nunca tocam na rede) -----
             // 13.19: verificação em toda abertura + a cada 4 h com o app rodando (a decisão é UpdateSchedule.ShouldCheck).
-            Check("atualizador: versão 13.20.1 é mais nova que a atual 13.20.0",
-                UpdateChecker.IsNewer(new Version(13, 20, 1), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão igual (13.20.0) não é atualização",
+            Check("atualizador: versão 13.21.1 é mais nova que a atual 13.21.0",
+                UpdateChecker.IsNewer(new Version(13, 21, 1), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão igual (13.21.0) não é atualização",
+                !UpdateChecker.IsNewer(new Version(13, 21, 0), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão mais antiga (13.20.0) não é atualização",
                 !UpdateChecker.IsNewer(new Version(13, 20, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão mais antiga (13.19.0) não é atualização",
-                !UpdateChecker.IsNewer(new Version(13, 19, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: a tag 'v13.20.0' é lida como 13.20.0",
-                UpdateChecker.TryParseVersion("v13.20.0", out var tagV) && tagV == new Version(13, 20, 0));
-            Check("atualizador: a tag '13.20' (sem patch) é lida como 13.20",
-                UpdateChecker.TryParseVersion("13.20", out var tag2) && tag2.Major == 13 && tag2.Minor == 20);
+            Check("atualizador: a tag 'v13.21.0' é lida como 13.21.0",
+                UpdateChecker.TryParseVersion("v13.21.0", out var tagV) && tagV == new Version(13, 21, 0));
+            Check("atualizador: a tag '13.21' (sem patch) é lida como 13.21",
+                UpdateChecker.TryParseVersion("13.21", out var tag2) && tag2.Major == 13 && tag2.Minor == 20);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
-            var releaseJson = "{\"tag_name\":\"v13.20.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.20.0/PowerMonitor-Setup.exe\"}]}";
+            var releaseJson = "{\"tag_name\":\"v13.21.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.21.0/PowerMonitor-Setup.exe\"}]}";
             Check("atualizador: o JSON da release traz a versão e o link do Setup.exe",
                 UpdateChecker.TryParseRelease(releaseJson, out var relV, out var relUrl)
-                && relV == new Version(13, 20, 0)
-                && relUrl == "https://github.com/x/y/releases/download/v13.20.0/PowerMonitor-Setup.exe",
+                && relV == new Version(13, 21, 0)
+                && relUrl == "https://github.com/x/y/releases/download/v13.21.0/PowerMonitor-Setup.exe",
                 relUrl ?? "(sem link)");
-            var releaseNoAsset = "{\"tag_name\":\"v13.20.0\",\"assets\":[]}";
+            var releaseNoAsset = "{\"tag_name\":\"v13.21.0\",\"assets\":[]}";
             Check("atualizador: release sem o Setup.exe não tem link para baixar",
                 UpdateChecker.TryParseRelease(releaseNoAsset, out _, out var noUrl) && noUrl is null);
             using var offlineClient = new HttpClient(new ThrowingHandler());
@@ -2080,6 +2080,133 @@ public partial class MainWindow
             _settings = _settings with { LiveChartType = "line" };
             StyleChartButtons();
             UpdateChartLegend();
+            await RefreshInsightsAsync();
+
+            // ----- 13.21: seletor Barra/Linha na janela do dia + cor da linha do tempo real -----
+            // janela do dia: padrão, valor desconhecido e ida e volta no banco
+            Check("janela do dia: o padrão é barra",
+                new AppSettings().NormalizedDayChartType == "bar" && new AppSettings().DayChartType == "bar",
+                new AppSettings().DayChartType);
+            Check("janela do dia: valor desconhecido (de versão futura) volta para barra; maiúsculas e espaços não atrapalham",
+                new AppSettings { DayChartType = "pizza" }.NormalizedDayChartType == "bar"
+                && new AppSettings { DayChartType = " Line " }.NormalizedDayChartType == "line"
+                && new AppSettings { DayChartType = "LINE" }.NormalizedDayChartType == "line",
+                new AppSettings { DayChartType = "pizza" }.NormalizedDayChartType);
+            var dayTypeRepo = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-daytype-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await dayTypeRepo.InitializeAsync();
+            await dayTypeRepo.SaveAsync(new AppSettings { DayChartType = "line" });
+            var dayTypeLoaded = await dayTypeRepo.LoadAsync();
+            Check("janela do dia: grava linha no banco e lê linha de volta",
+                dayTypeLoaded.DayChartType == "line" && dayTypeLoaded.NormalizedDayChartType == "line",
+                dayTypeLoaded.DayChartType);
+            var dayTypeRepoFresh = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-daytype-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await dayTypeRepoFresh.InitializeAsync();
+            var dayTypeFresh = await dayTypeRepoFresh.LoadAsync();
+            Check("janela do dia: banco novo (sem a chave) lê barra, o padrão",
+                dayTypeFresh.DayChartType == "bar" && dayTypeFresh.NormalizedDayChartType == "bar",
+                dayTypeFresh.DayChartType);
+
+            // janela do dia: desenho em Barra e em Linha (a janela é mostrada de verdade, como a de recuperado)
+            var dayTypeHours = Enumerable.Range(0, 24)
+                .Select(h => h == 13 ? new HourBucket(0.05, 0.2, 0.5) : h == 14 ? new HourBucket(0.1, 0.15, 0.5) : new HourBucket(0, 0, 0)).ToArray();
+            string? dayCallbackType = null;
+            var dayBarDialog = new DayDialog(new DateTime(2026, 12, 7), dayTypeHours, "bar", t => dayCallbackType = t) { Owner = this };
+            dayBarDialog.Show();
+            await Task.Delay(300);
+            dayBarDialog.UpdateLayout();
+            Check("janela do dia: Barra desenha retângulos e nenhuma linha; o botão Barras fica ativo",
+                dayBarDialog.ChartType == "bar" && dayBarDialog.BarCount == 4 && dayBarDialog.LineCount == 0
+                && dayBarDialog.BarButton.Style == (Style)dayBarDialog.FindResource("AccentButton"),
+                dayBarDialog.BarCount + " retângulos, " + dayBarDialog.LineCount + " polylines");
+            dayBarDialog.SetChartType("line");
+            dayBarDialog.UpdateLayout();
+            Check("janela do dia: Linha desenha a Polyline e nenhum retângulo; a dica muda e o clique avisa a mudança",
+                dayBarDialog.ChartType == "line" && dayBarDialog.LineCount == 1 && dayBarDialog.BarCount == 0
+                && dayBarDialog.TipText.Text.Contains("sobre o gráfico", StringComparison.Ordinal)
+                && dayCallbackType == "line"
+                && dayBarDialog.LineButton.Style == (Style)dayBarDialog.FindResource("AccentButton"),
+                dayBarDialog.LineCount + " polyline, " + dayBarDialog.BarCount + " retângulos");
+            dayBarDialog.SetChartType("bar");
+            dayBarDialog.UpdateLayout();
+            Check("janela do dia: voltar para Barra redesenha as barras e avisa de novo",
+                dayBarDialog.ChartType == "bar" && dayBarDialog.BarCount == 4 && dayBarDialog.LineCount == 0 && dayCallbackType == "bar",
+                dayBarDialog.BarCount + " retângulos");
+            dayBarDialog.Close();
+            var dayLineDialog = new DayDialog(new DateTime(2026, 12, 7), dayTypeHours, "line") { Owner = this };
+            dayLineDialog.Show();
+            await Task.Delay(300);
+            dayLineDialog.UpdateLayout();
+            Check("janela do dia: construtor com linha já abre em linha",
+                dayLineDialog.ChartType == "line" && dayLineDialog.LineCount == 1 && dayLineDialog.BarCount == 0,
+                dayLineDialog.LineCount + " polyline");
+            dayLineDialog.Close();
+
+            // cor da linha do tempo real: padrão, valor desconhecido e ida e volta no banco
+            Check("cor da linha: o padrão é AccentText",
+                new AppSettings().NormalizedLiveLineColor == "AccentText" && new AppSettings().LiveLineColor == "AccentText",
+                new AppSettings().LiveLineColor);
+            Check("cor da linha: valor desconhecido volta para AccentText; espaços não atrapalham, mas minúscula não vale",
+                new AppSettings { LiveLineColor = "Rosa" }.NormalizedLiveLineColor == "AccentText"
+                && new AppSettings { LiveLineColor = " OkText " }.NormalizedLiveLineColor == "OkText"
+                && new AppSettings { LiveLineColor = "oktext" }.NormalizedLiveLineColor == "AccentText",
+                new AppSettings { LiveLineColor = "Rosa" }.NormalizedLiveLineColor);
+            var colorRepo = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-linecolor-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await colorRepo.InitializeAsync();
+            await colorRepo.SaveAsync(new AppSettings { LiveLineColor = "WarnText" });
+            var colorLoaded = await colorRepo.LoadAsync();
+            Check("cor da linha: grava WarnText no banco e lê WarnText de volta",
+                colorLoaded.LiveLineColor == "WarnText" && colorLoaded.NormalizedLiveLineColor == "WarnText",
+                colorLoaded.LiveLineColor);
+            var colorRepoFresh = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-linecolor-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await colorRepoFresh.InitializeAsync();
+            var colorFresh = await colorRepoFresh.LoadAsync();
+            Check("cor da linha: banco novo (sem a chave) lê AccentText, o padrão",
+                colorFresh.LiveLineColor == "AccentText" && colorFresh.NormalizedLiveLineColor == "AccentText",
+                colorFresh.LiveLineColor);
+
+            // cor da linha: 6 amostras, só no modo live
+            _chartPeriod = "live";
+            StyleChartButtons();
+            var colorVisibleInLive = _liveColorButtons.Count == 6 && _liveColorButtons.All(b => b.Visibility == Visibility.Visible);
+            _chartPeriod = "30d";
+            StyleChartButtons();
+            var colorHiddenOutsideLive = _liveColorButtons.All(b => b.Visibility == Visibility.Collapsed);
+            Check("cor da linha: 6 amostras de cor aparecem no modo live e somem no modo normal",
+                colorVisibleInLive && colorHiddenOutsideLive,
+                _liveColorButtons.Count + " amostras");
+
+            // cor da linha: desenho da linha e das barras com as amostras semeadas no buffer
+            _chartPeriod = "live";
+            _liveRange = "5m";
+            var colorBase = DateTime.Now.AddMinutes(-4);
+            var colorTimes = Enumerable.Range(0, 5).Select(i => colorBase.AddSeconds(i * 30)).ToArray();
+            for (var i = 0; i < colorTimes.Length; i++)
+                _liveBuffer.Add(new PowerSample(new DateTimeOffset(colorTimes[i]), 100 + i * 5, 2, PowerOrigin.Measured, "teste"));
+            await RefreshInsightsAsync();
+            UpdateLayout();
+            OnLiveColorClick("OkText");
+            var colorPoly = _dailyCanvas.Children.OfType<System.Windows.Shapes.Polyline>().FirstOrDefault();
+            var colorOkBrush = (SolidColorBrush)FindResource("OkText");
+            Check("cor da linha: a Polyline do tempo real usa a cor escolhida (OkText)",
+                colorPoly?.Stroke is SolidColorBrush { Color: var polyColor } && polyColor == colorOkBrush.Color,
+                colorPoly?.Stroke?.ToString() ?? "(sem polyline)");
+            OnLiveTypeClick("bar");
+            OnLiveColorClick("WarnText");
+            var colorRects = _dailyCanvas.Children.OfType<System.Windows.Shapes.Rectangle>().ToArray();
+            var colorWarnBrush = (SolidColorBrush)FindResource("WarnText");
+            Check("cor da linha: as barras do tempo real usam a cor escolhida; o clique salva a escolha",
+                colorRects.Length >= 5 && colorRects.All(r => r.Fill is SolidColorBrush { Color: var rectColor } && rectColor == colorWarnBrush.Color)
+                && _liveLineColor == "WarnText" && _settings.LiveLineColor == "WarnText",
+                colorRects.Length + " retângulos");
+
+            // volta ao modo normal e limpa as amostras semeadas no buffer
+            _liveBuffer.RemoveAll(s => s.Source == "teste");
+            _chartPeriod = "30d";
+            _liveRange = "5m";
+            _liveType = "line";
+            _liveLineColor = "AccentText";
+            _settings = _settings with { LiveChartType = "line", LiveLineColor = "AccentText" };
+            StyleChartButtons();
             await RefreshInsightsAsync();
 
             // ----- Etapa 4b: recuperar o historico da tomada -----

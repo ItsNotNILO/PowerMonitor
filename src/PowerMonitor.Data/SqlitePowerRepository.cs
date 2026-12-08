@@ -358,6 +358,10 @@ public sealed class SqlitePowerRepository : IPowerRepository, ISettingsStore
             WidgetOpacity = Num("widget_opacity", def.WidgetOpacity),
             // Gráfico em tempo real (13.20): banco antigo sem a chave = linha, o padrão do AppSettings.
             LiveChartType = d.TryGetValue("live_chart_type", out var liveChartType) ? liveChartType : def.LiveChartType,
+            // Janela do dia (13.21): banco antigo sem a chave = barras, o padrão do AppSettings.
+            DayChartType = d.TryGetValue("day_chart_type", out var dayChartType) ? dayChartType : def.DayChartType,
+            // Cor da linha do tempo real (13.21): banco antigo sem a chave = AccentText, o padrão do AppSettings.
+            LiveLineColor = d.TryGetValue("live_line_color", out var liveLineColor) ? liveLineColor : def.LiveLineColor,
             TrayBlink = d.TryGetValue("tray_blink", out var trayBlinkV) && trayBlinkV == "1",
             WidgetLeft = d.ContainsKey("widget_left") ? Num("widget_left", 0) : null,
             WidgetTop = d.ContainsKey("widget_top") ? Num("widget_top", 0) : null,
@@ -477,6 +481,8 @@ public sealed class SqlitePowerRepository : IPowerRepository, ISettingsStore
         await Put("widget_topmost", s.WidgetAlwaysOnTop ? "1" : "0");
         await Put("widget_opacity", Inv(s.WidgetOpacity));
         await Put("live_chart_type", s.LiveChartType);
+        await Put("day_chart_type", s.DayChartType);
+        await Put("live_line_color", s.LiveLineColor);
         await Put("tray_blink", s.TrayBlink ? "1" : "0");
         await Put("widget_left", s.WidgetLeft is { } widgetLeft ? Inv(widgetLeft) : null);
         await Put("widget_top", s.WidgetTop is { } widgetTop ? Inv(widgetTop) : null);

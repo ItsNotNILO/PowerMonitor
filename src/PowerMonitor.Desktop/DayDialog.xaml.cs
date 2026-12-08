@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Shapes;
 using PowerMonitor.Core.Billing;
 
@@ -10,12 +11,16 @@ namespace PowerMonitor.Desktop;
 public partial class DayDialog : Window
 {
     private readonly HourBucket[] _hours;
-    private readonly string _tipDefault;
+    private string _tipDefault;
+    private string _chartType; // "bar" (barras, padrão) ou "line" (linha) — 13.21
+    private readonly Action<string>? _onChartTypeChanged;
 
-    public DayDialog(DateTime day, HourBucket[] hours)
+    public DayDialog(DateTime day, HourBucket[] hours, string chartType = "bar", Action<string>? onChartTypeChanged = null)
     {
         InitializeComponent();
         _hours = hours;
+        _chartType = chartType?.Trim().ToLowerInvariant() == "line" ? "line" : "bar";
+        _onChartTypeChanged = onChartTypeChanged;
 
         var title = day.ToString("dddd, dd 'de' MMMM 'de' yyyy", Fmt.Pt);
         TitleText.Text = char.ToUpper(title[0], Fmt.Pt) + title[1..];
@@ -37,10 +42,25 @@ public partial class DayDialog : Window
             if (hours[i].TotalKwh > 0 && (peak < 0 || hours[i].TotalKwh > hours[peak].TotalKwh)) peak = i;
         }
         _tipDefault = peak >= 0
-            ? "Maior consumo: " + peak + "h (" + Fmt.F(hours[peak].TotalKwh, "0.000") + " kWh). Passe o mouse numa barra para ver cada hora."
+            ? "Maior consumo: " + peak + "h (" + Fmt.F(hours[peak].TotalKwh, "0.000") + " kWh). " + TipHint
             : "Sem consumo registrado neste dia.";
         TipText.Text = _tipDefault;
+        StyleTypeButtons();
     }
+
+    /// <summary>Dica do gráfico conforme o tipo: na linha não há barras para passar o mouse.</summary>
+    private string TipHint => _chartType == "line"
+        ? "Passe o mouse sobre o gráfico para ver cada hora."
+        : "Passe o mouse numa barra para ver cada hora.";
+
+    /// <summary>Tipo atual do gráfico ("bar" ou "line").</summary>
+    public string ChartType => _chartType;
+
+    /// <summary>Retângulos de barra desenhados (sem contar as áreas invisíveis de hover, que têm Tag).</summary>
+    public int BarCount => ChartCanvas.Children.OfType<Rectangle>().Count(r => r.Tag is null);
+
+    /// <summary>Polylines desenhadas (1 no modo Linha, 0 no modo Barras).</summary>
+    public int LineCount => ChartCanvas.Children.OfType<Polyline>().Count();
 
     public double TotalKwh => _hours.Sum(h => h.TotalKwh);
 
@@ -52,6 +72,42 @@ public partial class DayDialog : Window
     public int ChartElementCount => ChartCanvas.Children.Count + LabelCanvas.Children.Count;
 
     private void OnCloseClick(object sender, RoutedEventArgs e) => Close();
+
+    /// <summary>13.21: troca o tipo do gráfico da janela do dia e avisa quem abriu (para salvar a escolha).</summary>
+    public void SetChartType(string type)
+    {
+        var normalized = type?.Trim().ToLowerInvariant() == "line" ? "line" : "bar";
+        if (_chartType == normalized) return;
+        _chartType = normalized;
+        _onChartTypeChanged?.Invoke(_chartType);
+        StyleTypeButtons();
+        RefreshTipDefault();
+        DrawChart();
+    }
+
+    private void OnChartTypeClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string type }) SetChartType(type);
+    }
+
+    private void StyleTypeButtons()
+    {
+        BarButton.Style = (Style)FindResource(_chartType == "bar" ? "AccentButton" : "SoftButton");
+        LineButton.Style = (Style)FindResource(_chartType == "line" ? "AccentButton" : "SoftButton");
+    }
+
+    private void RefreshTipDefault()
+    {
+        var peak = -1;
+        for (var i = 0; i < _hours.Length; i++)
+        {
+            if (_hours[i].TotalKwh > 0 && (peak < 0 || _hours[i].TotalKwh > _hours[peak].TotalKwh)) peak = i;
+        }
+        _tipDefault = peak >= 0
+            ? "Maior consumo: " + peak + "h (" + Fmt.F(_hours[peak].TotalKwh, "0.000") + " kWh). " + TipHint
+            : "Sem consumo registrado neste dia.";
+        TipText.Text = _tipDefault;
+    }
 
     private void OnChartSizeChanged(object sender, SizeChangedEventArgs e) => DrawChart();
 
@@ -85,6 +141,7 @@ public partial class DayDialog : Window
             hit.MouseLeave += OnBarLeave;
             ChartCanvas.Children.Add(hit);
 
+            if (_chartType == "line") continue; // a linha é desenhada de uma vez depois do loop
             var bucket = _hours[hr];
             var recoveredH = bucket.RecoveredKwh / maxKwh * (h - 4);
             var measuredH = (bucket.MeasuredKwh - bucket.RecoveredKwh) / maxKwh * (h - 4); // o recuperado já está dentro do medido
@@ -92,6 +149,16 @@ public partial class DayDialog : Window
             AddBar(hr, slot, barW, 0, measuredH, "BarMea");
             AddBar(hr, slot, barW, measuredH, recoveredH, "BarRec");
             AddBar(hr, slot, barW, measuredH + recoveredH, estimatedH, "BarEst");
+        }
+
+        if (_chartType == "line")
+        {
+            // 13.21: uma Polyline pelos totais de cada hora (24 pontos, centro de cada hora), na mesma escala das barras
+            var line = new Polyline { StrokeThickness = 1.5, IsHitTestVisible = false };
+            line.SetResourceReference(Shape.StrokeProperty, "AccentText");
+            line.Points = new PointCollection(Enumerable.Range(0, 24).Select(hr =>
+                new Point(hr * slot + slot / 2, h - 4 - _hours[hr].TotalKwh / maxKwh * (h - 4))));
+            ChartCanvas.Children.Add(line);
         }
     }
 

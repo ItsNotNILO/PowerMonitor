@@ -1,11 +1,13 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using PowerMonitor.Core.Billing;
 using PowerMonitor.Core.Models;
 using PowerMonitor.Core.Plugs;
+using PowerMonitor.Core.Settings;
 
 namespace PowerMonitor.Desktop;
 
@@ -66,6 +68,18 @@ public partial class MainWindow
     // 13.20: tipo do gráfico em tempo real — "line" (linha), "bar" (barras) ou "donut" (rosca por origem)
     private string _liveType = "line";
     private readonly List<Button> _liveTypeButtons = new();
+    // 13.21: cor da linha (e das barras) do tempo real — chave do recurso; nomes para a dica de cada amostra
+    private string _liveLineColor = "AccentText";
+    private readonly List<Button> _liveColorButtons = new();
+    private static readonly Dictionary<string, string> LiveLineColorNames = new()
+    {
+        ["AccentText"] = "Padrão (azul)",
+        ["OkText"] = "Verde",
+        ["WarnText"] = "Âmbar",
+        ["ErrText"] = "Vermelho",
+        ["HybridText"] = "Roxo",
+        ["BarRec"] = "Azul"
+    };
     private readonly List<PowerSample> _liveBuffer = new(); // amostras ao vivo (a cada 2 s), no máximo 1500 (~50 min)
     private IReadOnlyList<PowerSample> _liveWindow = Array.Empty<PowerSample>(); // amostras da janela atual (buffer ou banco)
     private DateTime _liveFrom = DateTime.Now;
@@ -142,6 +156,21 @@ public partial class MainWindow
         toolbar.Children.Add(ChartButton("Barras", "bar", OnLiveTypeClick, _liveTypeButtons));
         toolbar.Children.Add(ChartButton("Circular", "donut", OnLiveTypeClick, _liveTypeButtons));
         _liveType = _settings.NormalizedLiveChartType; // escolha salva (banco antigo = linha)
+        // 13.21: cor da linha do tempo real (só aparece no modo "live", depois dos tipos) — amostras clicáveis
+        foreach (var key in AppSettings.LiveLineColorKeys)
+        {
+            var swatch = new Button
+            {
+                Width = 18, Height = 18, MinWidth = 0, MinHeight = 0, Padding = new Thickness(0),
+                Margin = new Thickness(2, 0, 0, 0), Tag = key, Cursor = Cursors.Hand,
+                ToolTip = LiveLineColorNames[key]
+            };
+            swatch.SetResourceReference(Control.BackgroundProperty, key);
+            swatch.Click += (_, _) => OnLiveColorClick(key);
+            _liveColorButtons.Add(swatch);
+            toolbar.Children.Add(swatch);
+        }
+        _liveLineColor = _settings.NormalizedLiveLineColor; // cor salva (banco antigo = AccentText)
         StyleChartButtons();
 
         _dailyTip = InsightText("", 12, "TextSecondary");
@@ -305,7 +334,32 @@ public partial class MainWindow
         var liveVisibility = _chartPeriod == "live" ? Visibility.Visible : Visibility.Collapsed;
         foreach (var b in _liveRangeButtons) b.Visibility = liveVisibility;
         foreach (var b in _liveTypeButtons) b.Visibility = liveVisibility;
+        StyleLiveColorButtons();
         if (_chartSeparator is not null) _chartSeparator.Visibility = _chartPeriod == "profile" ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    /// <summary>13.21: amostras de cor da linha do tempo real — só no modo live; a ativa ganha borda grossa na cor de destaque.</summary>
+    private void StyleLiveColorButtons()
+    {
+        var liveVisibility = _chartPeriod == "live" ? Visibility.Visible : Visibility.Collapsed;
+        foreach (var b in _liveColorButtons)
+        {
+            b.Visibility = liveVisibility;
+            var active = (string)b.Tag == _liveLineColor;
+            b.BorderThickness = new Thickness(active ? 2 : 1);
+            b.SetResourceReference(Control.BorderBrushProperty, active ? "AccentText" : "Line");
+        }
+    }
+
+    /// <summary>13.21: troca a cor da linha (e das barras) do tempo real e salva a escolha (só redesenha).</summary>
+    private void OnLiveColorClick(string key)
+    {
+        if (_liveLineColor == key) return;
+        _liveLineColor = key;
+        _settings = _settings with { LiveLineColor = key };
+        _ = SaveSettingsAsync();
+        StyleLiveColorButtons();
+        DrawLiveChart();
     }
 
     private void OnLiveRangeClick(string range)
@@ -745,7 +799,7 @@ public partial class MainWindow
         else if (points.Count == 1)
         {
             var dot = new Ellipse { Width = 5, Height = 5, IsHitTestVisible = false };
-            dot.SetResourceReference(Shape.FillProperty, "AccentText");
+            dot.SetResourceReference(Shape.FillProperty, _liveLineColor);
             Canvas.SetLeft(dot, X(points[0].Timestamp) - 2.5);
             Canvas.SetTop(dot, Y(points[0].Watts) - 2.5);
             _dailyCanvas.Children.Add(dot);
@@ -753,7 +807,7 @@ public partial class MainWindow
         else
         {
             var poly = new Polyline { StrokeThickness = 1.5, IsHitTestVisible = false };
-            poly.SetResourceReference(Shape.StrokeProperty, "AccentText");
+            poly.SetResourceReference(Shape.StrokeProperty, _liveLineColor);
             poly.Points = new PointCollection(points.Select(s => new Point(X(s.Timestamp), Y(s.Watts))));
             _dailyCanvas.Children.Add(poly);
         }
@@ -779,7 +833,7 @@ public partial class MainWindow
         for (var i = 0; i < points.Count; i++)
         {
             var left = points.Count == 1 ? x(points[0].Timestamp) - barW / 2 : labelW + i * step + (step - barW) / 2;
-            AddInsightBar(_dailyCanvas, left, barW, 0, points[i].Watts / top * plotH, "AccentText");
+            AddInsightBar(_dailyCanvas, left, barW, 0, points[i].Watts / top * plotH, _liveLineColor);
         }
     }
 

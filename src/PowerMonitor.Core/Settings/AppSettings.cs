@@ -133,6 +133,37 @@ public sealed record AppSettings
         _ => "line"
     };
 
+    // Janela do dia (13.21): tipo do gráfico por hora — "bar" (barras, padrão) ou "line" (linha). Chave separada
+    // do live_chart_type porque a janela do dia é outra visão: compartilhar mudaria o gráfico principal sem pedir.
+    public string DayChartType { get; init; } = "bar";
+
+    /// <summary>Tipo do gráfico da janela do dia normalizado: "bar" ou "line" (qualquer outro valor vira "bar").</summary>
+    public string NormalizedDayChartType => DayChartType?.Trim().ToLowerInvariant() switch
+    {
+        "line" => "line",
+        _ => "bar"
+    };
+
+    // Cor da linha do tempo real (13.21): chaves de recurso do tema — todas existem nos dois temas (claro e
+    // escuro), então a cor se adapta ao tema. "AccentText" é o azul padrão (comportamento até a 13.20).
+    public static readonly string[] LiveLineColorKeys =
+        { "AccentText", "OkText", "WarnText", "ErrText", "HybridText", "BarRec" };
+
+    /// <summary>Cor da linha (e das barras) do gráfico em tempo real: a chave do recurso — padrão "AccentText".</summary>
+    public string LiveLineColor { get; init; } = "AccentText";
+
+    /// <summary>Cor da linha normalizada: uma das chaves de LiveLineColorKeys (qualquer outro valor vira "AccentText").</summary>
+    public string NormalizedLiveLineColor => LiveLineColor?.Trim() switch
+    {
+        "AccentText" => "AccentText",
+        "OkText" => "OkText",
+        "WarnText" => "WarnText",
+        "ErrText" => "ErrText",
+        "HybridText" => "HybridText",
+        "BarRec" => "BarRec",
+        _ => "AccentText"
+    };
+
     /// <summary>Modo do aparelho normalizado: "auto", "desktop" ou "notebook" (qualquer outro valor vira "auto").</summary>
     public string NormalizedDeviceMode => DeviceMode?.Trim().ToLowerInvariant() switch
     {

@@ -20,11 +20,11 @@ public static class UpdateChecker
     public const string GitHubOwner = "ItsNotNILO";
     public const string GitHubRepo = "PowerMonitor";
 
-    /// <summary>Versão desta instalação, comparável por número (a tag da release usa o mesmo formato: v13.20.0).</summary>
-    public static readonly Version CurrentVersion = new(13, 20, 0);
+    /// <summary>Versão desta instalação, comparável por número (a tag da release usa o mesmo formato: v13.21.0).</summary>
+    public static readonly Version CurrentVersion = new(13, 21, 0);
 
     /// <summary>Versão para mostrar na tela (rodapé, avisos de atualização).</summary>
-    public const string DisplayVersion = "13.20";
+    public const string DisplayVersion = "13.21";
 
     /// <summary>Nome do instalador anexado a cada release no GitHub.</summary>
     public const string SetupFileName = "PowerMonitor-Setup.exe";

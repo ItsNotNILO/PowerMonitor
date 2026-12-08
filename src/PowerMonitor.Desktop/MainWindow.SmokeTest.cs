@@ -2056,21 +2056,21 @@ public partial class MainWindow
                 linePolys + " polylines, " + lineRects + " retângulos");
             OnLiveTypeClick("donut");
             var originExpected = LiveChartMath.OriginShares(_liveWindow);
-            var donutPaths = _dailyCanvas.Children.OfType<System.Windows.Shapes.Path>().Count();
+            var originDonutPaths = _dailyCanvas.Children.OfType<System.Windows.Shapes.Path>().Count();
             var donutLines = _dailyCanvas.Children.OfType<System.Windows.Shapes.Line>().Count();
             var donutLegend = string.Join(" | ", _dailyCanvas.Children.OfType<StackPanel>().SelectMany(sp => sp.Children.OfType<TextBlock>()).Select(tb => tb.Text));
             Check("tipo do gráfico: Circular desenha a rosca por origem (sem eixos) com a legenda em Wh e %",
-                donutPaths == originExpected.Count && originExpected.Count >= 1 && donutLines == 0
+                originDonutPaths == originExpected.Count && originExpected.Count >= 1 && donutLines == 0
                 && originExpected.All(s => donutLegend.Contains(s.Name, StringComparison.Ordinal))
                 && donutLegend.Contains("Wh", StringComparison.Ordinal) && donutLegend.Contains("%", StringComparison.Ordinal),
-                donutPaths + " fatias, legenda: " + donutLegend);
+                originDonutPaths + " fatias, legenda: " + donutLegend);
             _liveOriginSlices = Array.Empty<OriginSlice>();
             DrawLiveChart();
-            var emptyPaths = _dailyCanvas.Children.OfType<System.Windows.Shapes.Path>().Count();
-            var emptyText = string.Join(" ", _dailyCanvas.Children.OfType<TextBlock>().Select(tb => tb.Text));
+            var originEmptyPaths = _dailyCanvas.Children.OfType<System.Windows.Shapes.Path>().Count();
+            var originEmptyText = string.Join(" ", _dailyCanvas.Children.OfType<TextBlock>().Select(tb => tb.Text));
             Check("tipo do gráfico: Circular sem energia no período mostra 'Sem dados ainda neste período.' e não desenha rosca zerada",
-                emptyPaths == 0 && emptyText.Contains("Sem dados ainda neste período.", StringComparison.Ordinal),
-                emptyText);
+                originEmptyPaths == 0 && originEmptyText.Contains("Sem dados ainda neste período.", StringComparison.Ordinal),
+                originEmptyText);
 
             // volta ao modo normal e limpa as amostras semeadas no buffer
             _liveBuffer.RemoveAll(s => s.Source == "teste");

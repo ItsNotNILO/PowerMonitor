@@ -33,7 +33,7 @@ public partial class WelcomeWindow : Window
 
         // 13.23: sugere o Alto Contraste só quando o Windows já está em alto contraste e o tema
         // ainda não foi escolhido. Nunca liga sozinho.
-        if (Accessibility.ShouldSuggestContrast(SystemParameters.HighContrast, current.Theme))
+        if (ContrastSuggestion.ShouldSuggestContrast(SystemParameters.HighContrast, current.Theme))
             ContrastSuggestionPanel.Visibility = Visibility.Visible;
 
         // Passo 1: estimado é o comportamento atual (sem tomada, o programa já estima sozinho).

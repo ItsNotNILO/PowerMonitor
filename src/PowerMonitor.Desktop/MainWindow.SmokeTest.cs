@@ -2327,10 +2327,10 @@ public partial class MainWindow
 
             // ----- 13.23: sugestão de alto contraste na primeira abertura -----
             Check("acessibilidade: sugere só com Windows em alto contraste e sem tema escolhido",
-                Accessibility.ShouldSuggestContrast(true, null)
-                && !Accessibility.ShouldSuggestContrast(true, "contrast")
-                && !Accessibility.ShouldSuggestContrast(false, null)
-                && Accessibility.ShouldSuggestContrast(true, "dark"));
+                ContrastSuggestion.ShouldSuggestContrast(true, null)
+                && !ContrastSuggestion.ShouldSuggestContrast(true, "contrast")
+                && !ContrastSuggestion.ShouldSuggestContrast(false, null)
+                && ContrastSuggestion.ShouldSuggestContrast(true, "dark"));
             var welcome23 = new WelcomeWindow(new AppSettings(), false);
             Check("acessibilidade: a janela de boas-vindas traz o aviso escondido por padrão",
                 welcome23.ContrastSuggestionPanel.Visibility == Visibility.Collapsed);

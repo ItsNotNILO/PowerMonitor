@@ -1925,7 +1925,7 @@ public partial class MainWindow
             var releaseJson = "{\"tag_name\":\"v13.23.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.23.0/PowerMonitor-Setup.exe\"}]}";
             Check("atualizador: o JSON da release traz a versão e o link do Setup.exe",
                 UpdateChecker.TryParseRelease(releaseJson, out var relV, out var relUrl)
-                && relV == new Version(13, 22, 0)
+                && relV == new Version(13, 23, 0)
                 && relUrl == "https://github.com/x/y/releases/download/v13.23.0/PowerMonitor-Setup.exe",
                 relUrl ?? "(sem link)");
             var releaseNoAsset = "{\"tag_name\":\"v13.23.0\",\"assets\":[]}";

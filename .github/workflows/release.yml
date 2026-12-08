@@ -1,0 +1,55 @@
+# Auto-release por tag (13.19): quando o dono sobe uma tag v* (ex.: v13.19.0) depois de validar
+# a versão no Windows, o GitHub gera o Setup.exe e publica a release sozinho — sem link do Drive
+# e sem ninguém publicando à mão. O app instalado avisa da versão nova na próxima abertura (ou em
+# até 4 h com ele rodando). Nenhum segredo aqui: só o GITHUB_TOKEN padrão do Actions.
+# Atenção: só o dono empurra tags. Não crie tag de versão não testada — ela vira release pública.
+name: Release por tag
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Baixar o código da tag
+        uses: actions/checkout@v4
+
+      - name: Instalar o .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Instalar o Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y
+
+      # O build é o PRÓPRIO gerar-instalador.ps1 do repositório (publica autocontido + ISCC):
+      # o workflow só prepara o ambiente; a lógica de build continua num lugar só.
+      - name: Gerar o Setup.exe
+        shell: pwsh
+        run: .\gerar-instalador.ps1
+
+      - name: Nome da release a partir da tag
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $ver = $tag.TrimStart('v')
+          $parts = $ver -split '\.'
+          $short = "$($parts[0]).$($parts[1])"
+          "release_name=PowerMonitor $short" >> $env:GITHUB_OUTPUT
+
+      - name: Publicar a release com o Setup.exe
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ steps.ver.outputs.release_name }}
+          body: |
+            PowerMonitor ${{ github.ref_name }} — baixe o PowerMonitor-Setup.exe e execute. Não precisa instalar o .NET separadamente: o instalador já leva o .NET junto. O instalador fecha o programa, atualiza os arquivos e mantém o histórico.
+          files: installer/saida/PowerMonitor-Setup.exe

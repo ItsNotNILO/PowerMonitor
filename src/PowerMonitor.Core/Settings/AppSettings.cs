@@ -31,8 +31,9 @@ public sealed record AppSettings
     public double? RestCalibratedW { get; init; }
     public int RestCalibrationSamples { get; init; }
 
-    // Atualizador automático (13.16): última data em que o programa verificou se há versão nova (null = nunca).
-    // A verificação automática roda no máximo 1 vez por dia; a manual (botão em Configurações) sempre verifica.
+    // Atualizador automático (13.16; 13.19: verificação em toda abertura + a cada 4 h rodando): hora completa
+    // da última verificação de versão nova (null = nunca). Antes da 13.19 era só a data ("yyyy-MM-dd");
+    // bancos antigos com a data continuam lendo (o carregamento aceita os dois formatos).
     public DateTime? LastUpdateCheck { get; init; }
 
     // Janela de boas-vindas (primeira instalação): true depois que o usuário conclui, pula ou fecha a janela.

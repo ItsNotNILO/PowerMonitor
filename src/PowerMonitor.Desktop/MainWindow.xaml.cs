@@ -16,6 +16,7 @@ using PowerMonitor.Core.Estimation;
 using PowerMonitor.Core.Models;
 using PowerMonitor.Core.Plugs;
 using PowerMonitor.Core.Settings;
+using PowerMonitor.Core.Update;
 using PowerMonitor.Data;
 using PowerMonitor.Sensors;
 
@@ -148,6 +149,15 @@ public partial class MainWindow : Window
             _timer.Tick += async (_, _) => await RefreshAsync();
             _timer.Start();
 
+            // Atualizador automático (13.19): além da verificação na abertura, verifica a cada 4 h com o app
+            // rodando (o timer dispara e a regra decide — ver UpdateSchedule). Não roda no modo de teste.
+            if (_smokeFile is null)
+            {
+                _updateTimer = new DispatcherTimer { Interval = UpdateSchedule.PeriodicInterval };
+                _updateTimer.Tick += async (_, _) => await CheckForUpdateAsync(isStartup: false);
+                _updateTimer.Start();
+            }
+
             _ = RecoverHistoryLoopAsync(); // completa o histórico das tomadas Tapo (o que o programa não gravou)
 
             // Janela de boas-vindas e tour guiado: só na primeira abertura de verdade (no modo de teste abririam por cima do autoteste).
@@ -160,9 +170,10 @@ public partial class MainWindow : Window
             else if (showTourAfterWelcome)
                 _ = Dispatcher.InvokeAsync(() => StartTour(), DispatcherPriority.Background);
 
-            // Atualizador automático (13.16): no máximo 1 vez por dia, em segundo plano, sem travar a abertura.
-            // Sem internet ou sem o repositório no GitHub ainda, falha em silêncio e tenta de novo amanhã.
-            if (_smokeFile is null) _ = CheckForUpdateDailyAsync();
+            // Atualizador automático (13.19): verifica em toda abertura + a cada 4 h rodando, em segundo plano,
+            // sem travar a abertura. Sem internet ou sem o repositório no GitHub ainda, falha em silêncio e tenta
+            // de novo na próxima abertura ou no próximo ciclo de 4 h.
+            if (_smokeFile is null) _ = CheckForUpdateAsync(isStartup: true);
 
             if (_smokeFile is not null) _ = RunSmokeAsync();
         }
@@ -1439,19 +1450,22 @@ public partial class MainWindow : Window
 
     private void OnSettingsClick(object sender, RoutedEventArgs e) => SetSettingsOpen(SettingsPanel.Visibility != Visibility.Visible);
 
-    // ---------- atualizador automático (13.16) ----------
+    // ---------- atualizador automático (13.16; 13.19: toda abertura + a cada 4 h rodando) ----------
     private bool _checkingUpdate;
+    private DispatcherTimer? _updateTimer;
 
-    /// <summary>Verificação diária: no máximo 1 vez por dia, em segundo plano. Nunca trava a abertura:
-    /// qualquer falha (sem internet, sem repositório no GitHub ainda) é ignorada e a próxima tentativa é amanhã.</summary>
-    private async Task CheckForUpdateDailyAsync()
+    /// <summary>Verificação automática: na abertura, sempre; com o app rodando, só se já passaram 4 h desde
+    /// a última (ver UpdateSchedule.ShouldCheck). Nunca trava o programa: qualquer falha (sem internet, sem
+    /// repositório no GitHub ainda) é ignorada e a próxima tentativa é na próxima abertura ou no próximo ciclo.
+    /// A hora da tentativa é gravada mesmo quando falha — para não martelar o GitHub sem internet.</summary>
+    private async Task CheckForUpdateAsync(bool isStartup)
     {
         try
         {
-            if (_settings.LastUpdateCheck is { } last && last.Date >= DateTime.Today) return;
+            if (!UpdateSchedule.ShouldCheck(_settings.LastUpdateCheck, DateTime.Now, isStartup)) return;
             using var client = UpdateChecker.CreateClient();
             var result = await UpdateChecker.CheckAsync(client).ConfigureAwait(false);
-            _settings = _settings with { LastUpdateCheck = DateTime.Today };
+            _settings = _settings with { LastUpdateCheck = DateTime.Now };
             try { await _repo.SaveAsync(_settings); } catch { }
             if (result.Status != UpdateChecker.CheckStatus.Available) return;
             await Dispatcher.InvokeAsync(() => OfferUpdate(result));
@@ -1462,7 +1476,7 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>Botão "Verificar atualizações" em Configurações: verifica na hora (não respeita o limite diário).</summary>
+    /// <summary>Botão "Verificar atualizações" em Configurações: verifica na hora (não respeita o intervalo de 4 h).</summary>
     private async void OnCheckUpdateClick(object sender, RoutedEventArgs e)
     {
         if (_checkingUpdate) return;
@@ -1473,7 +1487,7 @@ public partial class MainWindow : Window
         {
             using var client = UpdateChecker.CreateClient();
             var result = await UpdateChecker.CheckAsync(client);
-            _settings = _settings with { LastUpdateCheck = DateTime.Today };
+            _settings = _settings with { LastUpdateCheck = DateTime.Now };
             try { await _repo.SaveAsync(_settings); } catch { }
             switch (result.Status)
             {

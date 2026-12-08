@@ -16,15 +16,15 @@ public static class UpdateChecker
     // >>> PREENCHER ANTES DE PUBLICAR: o dono e o nome do repositório no GitHub (ex.: "seu-usuario", "PowerMonitor").
     // O repositório ainda não existe — enquanto ele não for criado e essas duas constantes não apontarem para
     // ele, a verificação falha silenciosamente e o programa segue normal (nunca é um erro para o usuário).
-    // As releases devem ter a tag no formato v13.18.0 (ou 13.18.0) e o arquivo PowerMonitor-Setup.exe anexado.
+    // As releases devem ter a tag no formato v13.19.0 (ou 13.19.0) e o arquivo PowerMonitor-Setup.exe anexado.
     public const string GitHubOwner = "ItsNotNILO";
     public const string GitHubRepo = "PowerMonitor";
 
-    /// <summary>Versão desta instalação, comparável por número (a tag da release usa o mesmo formato: v13.18.0).</summary>
-    public static readonly Version CurrentVersion = new(13, 18, 0);
+    /// <summary>Versão desta instalação, comparável por número (a tag da release usa o mesmo formato: v13.19.0).</summary>
+    public static readonly Version CurrentVersion = new(13, 19, 0);
 
     /// <summary>Versão para mostrar na tela (rodapé, avisos de atualização).</summary>
-    public const string DisplayVersion = "13.18";
+    public const string DisplayVersion = "13.19";
 
     /// <summary>Nome do instalador anexado a cada release no GitHub.</summary>
     public const string SetupFileName = "PowerMonitor-Setup.exe";
@@ -32,14 +32,14 @@ public static class UpdateChecker
     /// <summary>URL da última release no GitHub (API pública, sem login).</summary>
     public static string LatestReleaseUrl => $"https://api.github.com/repos/{GitHubOwner}/{GitHubRepo}/releases/latest";
 
-    /// <summary>Lê uma tag de release ("v13.18.0" ou "13.18.0"; "13.18" vira 13.18.0). Devolve false para tags inválidas.</summary>
+    /// <summary>Lê uma tag de release ("v13.19.0" ou "13.19.0"; "13.19" vira 13.19.0). Devolve false para tags inválidas.</summary>
     public static bool TryParseVersion(string? tag, out Version version)
     {
         version = new Version(0, 0);
         if (string.IsNullOrWhiteSpace(tag)) return false;
         var text = tag.Trim();
         if (text.StartsWith("v", StringComparison.OrdinalIgnoreCase)) text = text[1..];
-        // sufixo de pré-lançamento (ex.: 13.18.0-beta) não entra na comparação
+        // sufixo de pré-lançamento (ex.: 13.19.0-beta) não entra na comparação
         var dash = text.IndexOf('-');
         if (dash >= 0) text = text[..dash];
         if (!Version.TryParse(text, out var parsed)) return false;

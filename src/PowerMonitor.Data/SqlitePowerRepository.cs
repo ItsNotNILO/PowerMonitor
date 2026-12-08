@@ -270,7 +270,7 @@ public sealed class SqlitePowerRepository : IPowerRepository, ISettingsStore
 
         DateTime? Date(string key) =>
             d.TryGetValue(key, out var dv)
-            && DateTime.TryParseExact(dv, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
+            && DateTime.TryParseExact(dv, new[] { "o", "yyyy-MM-dd" }, CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
                 ? parsed : null;
 
         IReadOnlyList<PlugConfig> plugs = Array.Empty<PlugConfig>();
@@ -461,7 +461,7 @@ public sealed class SqlitePowerRepository : IPowerRepository, ISettingsStore
         await Put("exclude_battery", s.ExcludeBatteryConsumption ? "1" : "0");
         await Put("rest_calibrated_w", s.RestCalibratedW is { } rc ? Inv(rc) : null);
         await Put("rest_calibration_samples", s.RestCalibrationSamples.ToString(CultureInfo.InvariantCulture));
-        await Put("last_update_check", s.LastUpdateCheck?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+        await Put("last_update_check", s.LastUpdateCheck?.ToString("o", CultureInfo.InvariantCulture));
         await Put("welcome_seen", s.WelcomeSeen ? "1" : "0");
         await Put("tour_seen", s.TourSeen ? "1" : "0");
         await Put("bill_reminder_dismissed_for", s.BillReminderDismissedFor?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));

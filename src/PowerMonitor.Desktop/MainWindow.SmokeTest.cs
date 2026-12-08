@@ -16,6 +16,7 @@ using PowerMonitor.Core.Estimation;
 using PowerMonitor.Core.Models;
 using PowerMonitor.Core.Plugs;
 using PowerMonitor.Core.Settings;
+using PowerMonitor.Core.Update;
 using PowerMonitor.Data;
 using PowerMonitor.Sensors;
 
@@ -1908,25 +1909,26 @@ public partial class MainWindow
                 buyOpened.Count > 2 ? buyOpened[2] : "(nada aberto)");
 
             // ----- 13.16: atualizador automático (GitHub Releases; os testes usam HTTP de mentira, nunca tocam na rede) -----
-            Check("atualizador: versão 13.18.1 é mais nova que a atual 13.18.0",
-                UpdateChecker.IsNewer(new Version(13, 18, 1), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão igual (13.18.0) não é atualização",
+            // 13.19: verificação em toda abertura + a cada 4 h com o app rodando (a decisão é UpdateSchedule.ShouldCheck).
+            Check("atualizador: versão 13.19.1 é mais nova que a atual 13.19.0",
+                UpdateChecker.IsNewer(new Version(13, 19, 1), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão igual (13.19.0) não é atualização",
+                !UpdateChecker.IsNewer(new Version(13, 19, 0), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão mais antiga (13.18.0) não é atualização",
                 !UpdateChecker.IsNewer(new Version(13, 18, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão mais antiga (13.17.0) não é atualização",
-                !UpdateChecker.IsNewer(new Version(13, 17, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: a tag 'v13.18.0' é lida como 13.18.0",
-                UpdateChecker.TryParseVersion("v13.18.0", out var tagV) && tagV == new Version(13, 18, 0));
-            Check("atualizador: a tag '13.18' (sem patch) é lida como 13.18",
-                UpdateChecker.TryParseVersion("13.18", out var tag2) && tag2.Major == 13 && tag2.Minor == 18);
+            Check("atualizador: a tag 'v13.19.0' é lida como 13.19.0",
+                UpdateChecker.TryParseVersion("v13.19.0", out var tagV) && tagV == new Version(13, 19, 0));
+            Check("atualizador: a tag '13.19' (sem patch) é lida como 13.19",
+                UpdateChecker.TryParseVersion("13.19", out var tag2) && tag2.Major == 13 && tag2.Minor == 19);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
-            var releaseJson = "{\"tag_name\":\"v13.18.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.18.0/PowerMonitor-Setup.exe\"}]}";
+            var releaseJson = "{\"tag_name\":\"v13.19.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.19.0/PowerMonitor-Setup.exe\"}]}";
             Check("atualizador: o JSON da release traz a versão e o link do Setup.exe",
                 UpdateChecker.TryParseRelease(releaseJson, out var relV, out var relUrl)
-                && relV == new Version(13, 18, 0)
-                && relUrl == "https://github.com/x/y/releases/download/v13.18.0/PowerMonitor-Setup.exe",
+                && relV == new Version(13, 19, 0)
+                && relUrl == "https://github.com/x/y/releases/download/v13.19.0/PowerMonitor-Setup.exe",
                 relUrl ?? "(sem link)");
-            var releaseNoAsset = "{\"tag_name\":\"v13.18.0\",\"assets\":[]}";
+            var releaseNoAsset = "{\"tag_name\":\"v13.19.0\",\"assets\":[]}";
             Check("atualizador: release sem o Setup.exe não tem link para baixar",
                 UpdateChecker.TryParseRelease(releaseNoAsset, out _, out var noUrl) && noUrl is null);
             using var offlineClient = new HttpClient(new ThrowingHandler());
@@ -1942,6 +1944,19 @@ public partial class MainWindow
             try { File.Delete(fakeDownloadPath); } catch { }
             Check("atualizador: o download com HTTP de mentira grava o Setup.exe no temp",
                 downloaded && downloadedSize == fakeBytes.Length, downloadedSize + " bytes");
+
+            // ----- 13.19: agendamento da verificação (abertura sempre; rodando, só 4 h depois da última) -----
+            var agora = new DateTime(2026, 12, 7, 21, 0, 0);
+            Check("atualizador: na abertura, verifica mesmo com verificação há 1 h",
+                UpdateSchedule.ShouldCheck(agora.AddHours(-1), agora, isStartup: true));
+            Check("atualizador: com o app rodando, não verifica de novo 1 h depois da última",
+                !UpdateSchedule.ShouldCheck(agora.AddHours(-1), agora, isStartup: false));
+            Check("atualizador: com o app rodando, verifica 4 h depois da última",
+                UpdateSchedule.ShouldCheck(agora.AddHours(-4), agora, isStartup: false));
+            Check("atualizador: com o app rodando e nunca verificado, verifica",
+                UpdateSchedule.ShouldCheck(null, agora, isStartup: false));
+            Check("atualizador: com o app rodando, última verificação no futuro não dispara verificação",
+                !UpdateSchedule.ShouldCheck(agora.AddHours(1), agora, isStartup: false));
 
             // ----- Etapa 4b: recuperar o historico da tomada -----
             var recRepo = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-recuperar-" + Guid.NewGuid().ToString("N")[..8] + ".db"));

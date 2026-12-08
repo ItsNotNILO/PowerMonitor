@@ -11,6 +11,9 @@ public sealed record ComponentAverages(double? CpuW, double? GpuW, double? Scree
 /// <summary>Uma fatia da rosca "Para onde vão os watts": nome (com "(estimativa)" quando estimado), média em W e %.</summary>
 public sealed record ComponentSlice(string Name, double Watts, double Percent, bool IsEstimated);
 
+/// <summary>Uma fatia da rosca por origem do gráfico em tempo real: nome ("Medido"/"Estimado"), energia em Wh e %.</summary>
+public sealed record OriginSlice(string Name, double Wh, double Percent);
+
 /// <summary>
 /// Matemática dos gráficos da 13.18 (tempo real + para onde vão os watts): pura, sem depender de UI.
 /// A rosca usa as colunas de componentes que o banco já grava por registro (cpu_w, gpu_w, screen_w, rest_w,
@@ -138,6 +141,48 @@ public static class LiveChartMath
     {
         var top = NiceMax(max);
         return new[] { 0, top / 4, top / 2, top * 3 / 4, top };
+    }
+
+    /// <summary>
+    /// Participação por origem no período (13.20, para a rosca "Circular" do gráfico em tempo real):
+    /// energia em Wh de cada origem — Wh = soma(Watts × IntervalSeconds) / 3600 — e % sobre o total.
+    /// Medido primeiro, Estimado depois; uma origem só é 100%. Sem energia no período (lista vazia, watts
+    /// zero ou intervalos zero), devolve vazio — nunca fatias zeradas. Amostras com energia não positiva
+    /// não entram na soma (não há watts negativos no motor, mas dado estranho não pode corromper a rosca).
+    /// </summary>
+    public static IReadOnlyList<OriginSlice> OriginShares(IReadOnlyList<PowerSample> samples)
+    {
+        var measuredWh = 0.0;
+        var estimatedWh = 0.0;
+        foreach (var s in samples)
+        {
+            var wh = s.Watts * s.IntervalSeconds / 3600.0;
+            if (wh <= 0) continue;
+            if (s.Origin == PowerOrigin.Measured) measuredWh += wh;
+            else estimatedWh += wh;
+        }
+        var total = measuredWh + estimatedWh;
+        if (total <= 0) return Array.Empty<OriginSlice>();
+        var slices = new List<OriginSlice>();
+        if (measuredWh > 0) slices.Add(new OriginSlice("Medido", measuredWh, measuredWh / total * 100));
+        if (estimatedWh > 0) slices.Add(new OriginSlice("Estimado", estimatedWh, estimatedWh / total * 100));
+        return slices;
+    }
+
+    /// <summary>
+    /// Geometria das barras do gráfico em tempo real (13.20): passo (largura do lote de cada ponto) e largura
+    /// da coluna, a partir da quantidade de pontos e da largura útil do desenho. Sem sobreposição (largura
+    /// nunca maior que o passo) e sem valores negativos. Com 1 ponto só, a coluna tem largura fixa de 24 px
+    /// (o chamador a centraliza no instante do ponto) em vez de ocupar o canvas inteiro; sem pontos ou sem
+    /// largura útil, devolve zero nos dois. Com muitos pontos o respiro some (colunas lado a lado).
+    /// </summary>
+    public static (double Step, double BarWidth) BarLayout(int count, double plotWidth)
+    {
+        if (count <= 0 || plotWidth <= 0) return (0, 0);
+        var step = plotWidth / count;
+        if (count == 1) return (step, Math.Min(24, plotWidth));
+        var barWidth = Math.Min(step, Math.Max(2, step - 2));
+        return (step, barWidth);
     }
 
     /// <summary>Rótulo do eixo X (tempo relativo): "-300s", "-100s", "-20min", "-2h", "0s". Janelas curtas usam segundos.</summary>

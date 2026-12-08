@@ -1910,25 +1910,25 @@ public partial class MainWindow
 
             // ----- 13.16: atualizador automático (GitHub Releases; os testes usam HTTP de mentira, nunca tocam na rede) -----
             // 13.19: verificação em toda abertura + a cada 4 h com o app rodando (a decisão é UpdateSchedule.ShouldCheck).
-            Check("atualizador: versão 13.19.1 é mais nova que a atual 13.19.0",
-                UpdateChecker.IsNewer(new Version(13, 19, 1), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão igual (13.19.0) não é atualização",
+            Check("atualizador: versão 13.20.1 é mais nova que a atual 13.20.0",
+                UpdateChecker.IsNewer(new Version(13, 20, 1), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão igual (13.20.0) não é atualização",
+                !UpdateChecker.IsNewer(new Version(13, 20, 0), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão mais antiga (13.19.0) não é atualização",
                 !UpdateChecker.IsNewer(new Version(13, 19, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão mais antiga (13.18.0) não é atualização",
-                !UpdateChecker.IsNewer(new Version(13, 18, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: a tag 'v13.19.0' é lida como 13.19.0",
-                UpdateChecker.TryParseVersion("v13.19.0", out var tagV) && tagV == new Version(13, 19, 0));
-            Check("atualizador: a tag '13.19' (sem patch) é lida como 13.19",
-                UpdateChecker.TryParseVersion("13.19", out var tag2) && tag2.Major == 13 && tag2.Minor == 19);
+            Check("atualizador: a tag 'v13.20.0' é lida como 13.20.0",
+                UpdateChecker.TryParseVersion("v13.20.0", out var tagV) && tagV == new Version(13, 20, 0));
+            Check("atualizador: a tag '13.20' (sem patch) é lida como 13.20",
+                UpdateChecker.TryParseVersion("13.20", out var tag2) && tag2.Major == 13 && tag2.Minor == 20);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
-            var releaseJson = "{\"tag_name\":\"v13.19.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.19.0/PowerMonitor-Setup.exe\"}]}";
+            var releaseJson = "{\"tag_name\":\"v13.20.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.20.0/PowerMonitor-Setup.exe\"}]}";
             Check("atualizador: o JSON da release traz a versão e o link do Setup.exe",
                 UpdateChecker.TryParseRelease(releaseJson, out var relV, out var relUrl)
-                && relV == new Version(13, 19, 0)
-                && relUrl == "https://github.com/x/y/releases/download/v13.19.0/PowerMonitor-Setup.exe",
+                && relV == new Version(13, 20, 0)
+                && relUrl == "https://github.com/x/y/releases/download/v13.20.0/PowerMonitor-Setup.exe",
                 relUrl ?? "(sem link)");
-            var releaseNoAsset = "{\"tag_name\":\"v13.19.0\",\"assets\":[]}";
+            var releaseNoAsset = "{\"tag_name\":\"v13.20.0\",\"assets\":[]}";
             Check("atualizador: release sem o Setup.exe não tem link para baixar",
                 UpdateChecker.TryParseRelease(releaseNoAsset, out _, out var noUrl) && noUrl is null);
             using var offlineClient = new HttpClient(new ThrowingHandler());
@@ -1957,6 +1957,130 @@ public partial class MainWindow
                 UpdateSchedule.ShouldCheck(null, agora, isStartup: false));
             Check("atualizador: com o app rodando, última verificação no futuro não dispara verificação",
                 !UpdateSchedule.ShouldCheck(agora.AddHours(1), agora, isStartup: false));
+
+            // ----- 13.20: seletor de tipo de gráfico no tempo real (Linha / Barras / Circular) -----
+            // matemática pura: participação por origem e geometria das barras (mesma cobertura do harness)
+            var originDay = new DateTime(2026, 12, 7, 10, 0, 0);
+            var originMixed = new[]
+            {
+                new PowerSample(new DateTimeOffset(originDay), 100, 60, PowerOrigin.Measured, "teste"),
+                new PowerSample(new DateTimeOffset(originDay.AddMinutes(1)), 100, 60, PowerOrigin.Estimated, "teste"),
+            };
+            var originSlices = LiveChartMath.OriginShares(originMixed);
+            Check("rosca por origem: energia em Wh por origem (100 W x 60 s = 1,67 Wh) e percentuais somando 100",
+                originSlices.Count == 2 && originSlices[0].Name == "Medido" && originSlices[1].Name == "Estimado"
+                && Math.Abs(originSlices[0].Wh - 100 * 60 / 3600.0) < 1e-9 && Math.Abs(originSlices[1].Wh - 100 * 60 / 3600.0) < 1e-9
+                && Math.Abs(originSlices.Sum(s => s.Percent) - 100) < 1e-6,
+                F(originSlices[0].Wh, "0.00") + " Wh medidos, " + F(originSlices[1].Wh, "0.00") + " Wh estimados");
+            var originOnly = LiveChartMath.OriginShares(new[]
+            {
+                new PowerSample(new DateTimeOffset(originDay), 120, 60, PowerOrigin.Measured, "teste"),
+                new PowerSample(new DateTimeOffset(originDay.AddMinutes(1)), 80, 60, PowerOrigin.Measured, "teste"),
+            });
+            Check("rosca por origem: uma origem só é 100% (só Medido, sem fatia de Estimado)",
+                originOnly.Count == 1 && originOnly[0].Name == "Medido" && Math.Abs(originOnly[0].Percent - 100) < 1e-9
+                && Math.Abs(originOnly[0].Wh - (120 + 80) * 60 / 3600.0) < 1e-9,
+                F(originOnly[0].Wh, "0.00") + " Wh, " + F(originOnly[0].Percent, "0") + "%");
+            Check("rosca por origem: sem energia (lista vazia, watts zero, intervalo zero) não há fatias",
+                LiveChartMath.OriginShares(Array.Empty<PowerSample>()).Count == 0
+                && LiveChartMath.OriginShares(new[] { new PowerSample(new DateTimeOffset(originDay), 0, 60, PowerOrigin.Measured, "teste") }).Count == 0
+                && LiveChartMath.OriginShares(new[] { new PowerSample(new DateTimeOffset(originDay), 100, 0, PowerOrigin.Measured, "teste") }).Count == 0);
+            var (barStep200, barW200) = LiveChartMath.BarLayout(200, 600);
+            var (barStep5, barW5) = LiveChartMath.BarLayout(5, 600);
+            Check("barras: 200 pontos em 600 px cabem sem sobreposição (largura ≤ passo, sem negativos); 5 pontos dão colunas largas",
+                Math.Abs(barStep200 - 3) < 1e-9 && barW200 == 2 && barW200 <= barStep200 && barW200 >= 0
+                && Math.Abs(barStep5 - 120) < 1e-9 && Math.Abs(barW5 - 118) < 1e-9,
+                "200: passo " + F(barStep200, "0.0") + " largura " + F(barW200, "0.0") + "; 5: passo " + F(barStep5, "0.0") + " largura " + F(barW5, "0.0"));
+            var (barStep1, barW1) = LiveChartMath.BarLayout(1, 600);
+            var (barStep0, barW0) = LiveChartMath.BarLayout(0, 600);
+            var (barStepNoW, barWNoW) = LiveChartMath.BarLayout(5, 0);
+            Check("barras: 1 ponto não ocupa o canvas (largura fixa de 24 px); sem pontos ou sem largura, zero nos dois",
+                Math.Abs(barW1 - 24) < 1e-9 && barStep0 == 0 && barW0 == 0 && barStepNoW == 0 && barWNoW == 0,
+                "1 ponto: largura " + F(barW1, "0.0") + "; 0 pontos: passo " + F(barStep0, "0.0"));
+
+            // persistência: padrão, valor desconhecido e ida e volta no banco
+            Check("tipo do gráfico: o padrão é linha",
+                new AppSettings().NormalizedLiveChartType == "line" && new AppSettings().LiveChartType == "line",
+                new AppSettings().LiveChartType);
+            Check("tipo do gráfico: valor desconhecido (de versão futura) volta para linha; maiúsculas e espaços não atrapalham",
+                new AppSettings { LiveChartType = "pizza" }.NormalizedLiveChartType == "line"
+                && new AppSettings { LiveChartType = " Bar " }.NormalizedLiveChartType == "bar"
+                && new AppSettings { LiveChartType = "DONUT" }.NormalizedLiveChartType == "donut",
+                new AppSettings { LiveChartType = "pizza" }.NormalizedLiveChartType);
+            var typeRepo = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-livetype-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await typeRepo.InitializeAsync();
+            await typeRepo.SaveAsync(new AppSettings { LiveChartType = "donut" });
+            var typeLoaded = await typeRepo.LoadAsync();
+            Check("tipo do gráfico: grava donut no banco e lê donut de volta",
+                typeLoaded.LiveChartType == "donut" && typeLoaded.NormalizedLiveChartType == "donut",
+                typeLoaded.LiveChartType);
+            var typeRepoFresh = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-livetype-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await typeRepoFresh.InitializeAsync();
+            var typeFresh = await typeRepoFresh.LoadAsync();
+            Check("tipo do gráfico: banco novo (sem a chave) lê linha, o padrão",
+                typeFresh.LiveChartType == "line" && typeFresh.NormalizedLiveChartType == "line",
+                typeFresh.LiveChartType);
+
+            // botões de tipo: só no modo live, 3 botões (Linha/Barras/Circular)
+            _chartPeriod = "live";
+            StyleChartButtons();
+            var typeVisibleInLive = _liveTypeButtons.Count == 3 && _liveTypeButtons.All(b => b.Visibility == Visibility.Visible);
+            _chartPeriod = "30d";
+            StyleChartButtons();
+            var typeHiddenOutsideLive = _liveTypeButtons.All(b => b.Visibility == Visibility.Collapsed);
+            Check("tipo do gráfico: 3 botões Linha/Barras/Circular aparecem no modo live e somem no modo normal",
+                typeVisibleInLive && typeHiddenOutsideLive,
+                _liveTypeButtons.Count + " botões");
+
+            // desenho: barras e linha com as amostras semeadas no buffer; rosca com as origens do período
+            _chartPeriod = "live";
+            _liveRange = "5m";
+            var typeBase = DateTime.Now.AddMinutes(-4);
+            var typeTimes = Enumerable.Range(0, 5).Select(i => typeBase.AddSeconds(i * 30)).ToArray();
+            for (var i = 0; i < typeTimes.Length; i++)
+                _liveBuffer.Add(new PowerSample(new DateTimeOffset(typeTimes[i]), 100 + i * 5, 2,
+                    i < 3 ? PowerOrigin.Measured : PowerOrigin.Estimated, "teste"));
+            await RefreshInsightsAsync();
+            UpdateLayout();
+            OnLiveTypeClick("bar");
+            var barRects = _dailyCanvas.Children.OfType<System.Windows.Shapes.Rectangle>().Count();
+            var barPolys = _dailyCanvas.Children.OfType<System.Windows.Shapes.Polyline>().Count();
+            Check("tipo do gráfico: Barras desenha um retângulo por ponto e nenhuma linha",
+                barRects >= 5 && barPolys == 0,
+                barRects + " retângulos, " + barPolys + " polylines");
+            OnLiveTypeClick("line");
+            var lineRects = _dailyCanvas.Children.OfType<System.Windows.Shapes.Rectangle>().Count();
+            var linePolys = _dailyCanvas.Children.OfType<System.Windows.Shapes.Polyline>().Count();
+            Check("tipo do gráfico: Linha desenha a Polyline e nenhum retângulo; o clique salva a escolha",
+                linePolys >= 1 && lineRects == 0 && _liveType == "line" && _settings.LiveChartType == "line",
+                linePolys + " polylines, " + lineRects + " retângulos");
+            OnLiveTypeClick("donut");
+            var originExpected = LiveChartMath.OriginShares(_liveWindow);
+            var donutPaths = _dailyCanvas.Children.OfType<System.Windows.Shapes.Path>().Count();
+            var donutLines = _dailyCanvas.Children.OfType<System.Windows.Shapes.Line>().Count();
+            var donutLegend = string.Join(" | ", _dailyCanvas.Children.OfType<StackPanel>().SelectMany(sp => sp.Children.OfType<TextBlock>()).Select(tb => tb.Text));
+            Check("tipo do gráfico: Circular desenha a rosca por origem (sem eixos) com a legenda em Wh e %",
+                donutPaths == originExpected.Count && originExpected.Count >= 1 && donutLines == 0
+                && originExpected.All(s => donutLegend.Contains(s.Name, StringComparison.Ordinal))
+                && donutLegend.Contains("Wh", StringComparison.Ordinal) && donutLegend.Contains("%", StringComparison.Ordinal),
+                donutPaths + " fatias, legenda: " + donutLegend);
+            _liveOriginSlices = Array.Empty<OriginSlice>();
+            DrawLiveChart();
+            var emptyPaths = _dailyCanvas.Children.OfType<System.Windows.Shapes.Path>().Count();
+            var emptyText = string.Join(" ", _dailyCanvas.Children.OfType<TextBlock>().Select(tb => tb.Text));
+            Check("tipo do gráfico: Circular sem energia no período mostra 'Sem dados ainda neste período.' e não desenha rosca zerada",
+                emptyPaths == 0 && emptyText.Contains("Sem dados ainda neste período.", StringComparison.Ordinal),
+                emptyText);
+
+            // volta ao modo normal e limpa as amostras semeadas no buffer
+            _liveBuffer.RemoveAll(s => s.Source == "teste");
+            _chartPeriod = "30d";
+            _liveRange = "5m";
+            _liveType = "line";
+            _settings = _settings with { LiveChartType = "line" };
+            StyleChartButtons();
+            UpdateChartLegend();
+            await RefreshInsightsAsync();
 
             // ----- Etapa 4b: recuperar o historico da tomada -----
             var recRepo = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-recuperar-" + Guid.NewGuid().ToString("N")[..8] + ".db"));

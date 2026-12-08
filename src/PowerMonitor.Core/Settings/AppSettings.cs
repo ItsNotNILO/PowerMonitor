@@ -122,6 +122,17 @@ public sealed record AppSettings
     /// <summary>Transparência do fundo do widget limitada a 0,20–1,00 (abaixo de 20% o fundo some e o cartão fica impossível de achar para clicar; o texto não é afetado).</summary>
     public double WidgetOpacityClamped => Math.Clamp(WidgetOpacity, 0.0, 1.0);
 
+    // Gráfico em tempo real (13.20): tipo do gráfico — "line" (linha, padrão), "bar" (barras) ou "donut" (rosca por origem).
+    public string LiveChartType { get; init; } = "line";
+
+    /// <summary>Tipo do gráfico em tempo real normalizado: "line", "bar" ou "donut" (qualquer outro valor vira "line").</summary>
+    public string NormalizedLiveChartType => LiveChartType?.Trim().ToLowerInvariant() switch
+    {
+        "bar" => "bar",
+        "donut" => "donut",
+        _ => "line"
+    };
+
     /// <summary>Modo do aparelho normalizado: "auto", "desktop" ou "notebook" (qualquer outro valor vira "auto").</summary>
     public string NormalizedDeviceMode => DeviceMode?.Trim().ToLowerInvariant() switch
     {

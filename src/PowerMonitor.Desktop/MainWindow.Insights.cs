@@ -63,12 +63,16 @@ public partial class MainWindow
     private Button _liveButton = null!;
     private readonly List<Button> _liveModeButtons = new();
     private readonly List<Button> _liveRangeButtons = new();
+    // 13.20: tipo do gráfico em tempo real — "line" (linha), "bar" (barras) ou "donut" (rosca por origem)
+    private string _liveType = "line";
+    private readonly List<Button> _liveTypeButtons = new();
     private readonly List<PowerSample> _liveBuffer = new(); // amostras ao vivo (a cada 2 s), no máximo 1500 (~50 min)
     private IReadOnlyList<PowerSample> _liveWindow = Array.Empty<PowerSample>(); // amostras da janela atual (buffer ou banco)
     private DateTime _liveFrom = DateTime.Now;
     private DateTime _liveTo = DateTime.Now;
     private ComponentAverages _liveAverages = new(null, null, null, null, null);
     private IReadOnlyList<ComponentSlice> _liveSlices = Array.Empty<ComponentSlice>();
+    private IReadOnlyList<OriginSlice> _liveOriginSlices = Array.Empty<OriginSlice>(); // 13.20: fatias da rosca por origem (Medido/Estimado), na mesma faixa
     private Border _componentCard = null!;
     private Canvas _componentCanvas = null!;
     private StackPanel _componentLegend = null!;
@@ -133,6 +137,11 @@ public partial class MainWindow
         // 13.18: faixas do tempo real (só aparecem no modo "live", no lugar dos botões de cor)
         foreach (var range in LiveChartMath.Ranges)
             toolbar.Children.Add(ChartButton(range, range, OnLiveRangeClick, _liveRangeButtons));
+        // 13.20: tipo do gráfico em tempo real (só aparece no modo "live", depois das faixas)
+        toolbar.Children.Add(ChartButton("Linha", "line", OnLiveTypeClick, _liveTypeButtons));
+        toolbar.Children.Add(ChartButton("Barras", "bar", OnLiveTypeClick, _liveTypeButtons));
+        toolbar.Children.Add(ChartButton("Circular", "donut", OnLiveTypeClick, _liveTypeButtons));
+        _liveType = _settings.NormalizedLiveChartType; // escolha salva (banco antigo = linha)
         StyleChartButtons();
 
         _dailyTip = InsightText("", 12, "TextSecondary");
@@ -288,12 +297,14 @@ public partial class MainWindow
         foreach (var b in _colorButtons) b.Style = (Style)FindResource((string)b.Tag == _chartColor ? "AccentButton" : "SoftButton");
         if (_liveButton is not null) _liveButton.Style = (Style)FindResource(_chartPeriod == "live" ? "AccentButton" : "SoftButton");
         foreach (var b in _liveRangeButtons) b.Style = (Style)FindResource((string)b.Tag == _liveRange ? "AccentButton" : "SoftButton");
+        foreach (var b in _liveTypeButtons) b.Style = (Style)FindResource((string)b.Tag == _liveType ? "AccentButton" : "SoftButton");
         // no perfil por hora não há origem/intensidade: os botões de cor saem de cena (a altura da barra de botões não muda)
         var colorVisibility = _chartPeriod is "profile" or "live" ? Visibility.Collapsed : Visibility.Visible;
         foreach (var b in _colorButtons) b.Visibility = colorVisibility;
         // no tempo real os botões de cor dão lugar às faixas (5m–24h); o separador fica, separando os modos das faixas
         var liveVisibility = _chartPeriod == "live" ? Visibility.Visible : Visibility.Collapsed;
         foreach (var b in _liveRangeButtons) b.Visibility = liveVisibility;
+        foreach (var b in _liveTypeButtons) b.Visibility = liveVisibility;
         if (_chartSeparator is not null) _chartSeparator.Visibility = _chartPeriod == "profile" ? Visibility.Collapsed : Visibility.Visible;
     }
 
@@ -303,6 +314,17 @@ public partial class MainWindow
         _liveRange = range;
         StyleChartButtons();
         _ = RefreshInsightsAsync();
+    }
+
+    /// <summary>13.20: troca o tipo do gráfico em tempo real e salva a escolha (só redesenha; os dados da janela já estão carregados).</summary>
+    private void OnLiveTypeClick(string type)
+    {
+        if (_liveType == type) return;
+        _liveType = type;
+        _settings = _settings with { LiveChartType = type };
+        _ = SaveSettingsAsync();
+        StyleChartButtons();
+        DrawLiveChart();
     }
 
     private void OnChartPeriodClick(string period)
@@ -644,6 +666,7 @@ public partial class MainWindow
         _liveAverages = LiveChartMath.Averages(samples);
         var (cpuEst, gpuEst) = ComponentEstimatedFlags();
         _liveSlices = LiveChartMath.MakeSlices(_liveAverages, cpuEst, gpuEst);
+        _liveOriginSlices = LiveChartMath.OriginShares(samples); // 13.20: rosca por origem, na mesma janela
 
         _chartTitle.Text = "Potência na tomada em tempo real · " + LiveChartMath.RangeLabel(_liveRange);
         if (samples.Count == 0)
@@ -693,6 +716,13 @@ public partial class MainWindow
         var plotH = h - 4;
         var spanSeconds = Math.Max(1, (_liveTo - _liveFrom).TotalSeconds);
 
+        // 13.20: a rosca por origem não tem eixos — ocupa o canvas sozinha, com a legenda ao lado
+        if (_liveType == "donut")
+        {
+            DrawLiveOriginDonut();
+            return;
+        }
+
         foreach (var tick in ticks)
         {
             var y = plotH - tick / top * plotH;
@@ -708,7 +738,11 @@ public partial class MainWindow
         double X(DateTimeOffset ts) => labelW + (ts.LocalDateTime - _liveFrom).TotalSeconds / spanSeconds * plotW;
         double Y(double watts) => plotH - watts / top * plotH;
 
-        if (points.Count == 1)
+        if (_liveType == "bar")
+        {
+            DrawLiveBars(points, labelW, plotW, plotH, top, X);
+        }
+        else if (points.Count == 1)
         {
             var dot = new Ellipse { Width = 5, Height = 5, IsHitTestVisible = false };
             dot.SetResourceReference(Shape.FillProperty, "AccentText");
@@ -730,6 +764,81 @@ public partial class MainWindow
             var label = InsightText(LiveChartMath.RelativeLabel(ago), 11, "TextMuted");
             Canvas.SetLeft(label, Math.Min(labelW + frac * plotW, w - 34));
             _dailyLabels.Children.Add(label);
+        }
+    }
+
+    /// <summary>
+    /// 13.20: barras do gráfico em tempo real — um retângulo por ponto (downsampled), com a mesma grade Y e os
+    /// mesmos rótulos X da linha. Largura e passo vêm de LiveChartMath.BarLayout (sem sobreposição); com 1 ponto
+    /// só, a coluna fica centralizada no instante dele.
+    /// </summary>
+    private void DrawLiveBars(IReadOnlyList<PowerSample> points, double labelW, double plotW, double plotH, double top, Func<DateTimeOffset, double> x)
+    {
+        var (step, barW) = LiveChartMath.BarLayout(points.Count, plotW);
+        if (step <= 0 || barW <= 0) return;
+        for (var i = 0; i < points.Count; i++)
+        {
+            var left = points.Count == 1 ? x(points[0].Timestamp) - barW / 2 : labelW + i * step + (step - barW) / 2;
+            AddInsightBar(_dailyCanvas, left, barW, 0, points[i].Watts / top * plotH, "AccentText");
+        }
+    }
+
+    /// <summary>
+    /// 13.20: rosca por origem do período ("Circular"): quanto da energia da janela foi Medido e quanto foi
+    /// Estimado, com a legenda ao lado ("Medido — X Wh (Y%)"). Mesma geometria das outras roscas (ArcTo,
+    /// primeira fatia no topo). As fatias usam a cor de texto do selo (OkText para Medido, WarnText para
+    /// Estimado); o fundo do selo (OkBg/WarnBg) é um tom claro demais para ler como fatia no tema claro.
+    /// Sem energia no período, mostra o estado vazio — nunca uma rosca zerada.
+    /// </summary>
+    private void DrawLiveOriginDonut()
+    {
+        if (_liveOriginSlices.Count == 0)
+        {
+            var empty = InsightText("Sem dados ainda neste período.", 12, "TextMuted");
+            Canvas.SetLeft(empty, 12);
+            Canvas.SetTop(empty, 41);
+            _dailyCanvas.Children.Add(empty);
+            return;
+        }
+
+        const double outer = 48, inner = 28, centerX = 60, centerY = 50;
+        static Point P(double radius, double degrees) =>
+            new(centerX + radius * Math.Cos(degrees * Math.PI / 180), centerY + radius * Math.Sin(degrees * Math.PI / 180));
+
+        var start = -90.0; // a primeira fatia começa no topo, no sentido horário
+        var legendTop = centerY - _liveOriginSlices.Count * 9; // linhas de 18 px, centralizadas na vertical
+        for (var i = 0; i < _liveOriginSlices.Count; i++)
+        {
+            var slice = _liveOriginSlices[i];
+            var brush = (Brush)FindResource(slice.Name == "Medido" ? "OkText" : "WarnText");
+            var sweep = Math.Min(359.99, slice.Percent / 100.0 * 360.0);
+            if (sweep > 0.05)
+            {
+                var geometry = new StreamGeometry();
+                using (var ctx = geometry.Open())
+                {
+                    ctx.BeginFigure(P(outer, start), true, true);
+                    ctx.ArcTo(P(outer, start + sweep), new Size(outer, outer), 0, sweep > 180, SweepDirection.Clockwise, true, false);
+                    ctx.LineTo(P(inner, start + sweep), true, false);
+                    ctx.ArcTo(P(inner, start), new Size(inner, inner), 0, sweep > 180, SweepDirection.Counterclockwise, true, false);
+                }
+                geometry.Freeze();
+                _dailyCanvas.Children.Add(new System.Windows.Shapes.Path
+                {
+                    Data = geometry,
+                    Fill = brush,
+                    ToolTip = $"{slice.Name}: {F(slice.Wh, "0.0")} Wh ({F(slice.Percent, "0")}%)"
+                });
+            }
+            start += slice.Percent / 100.0 * 360.0;
+
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 1, 0, 1) };
+            row.Children.Add(LegendSquare(brush));
+            row.Children.Add(InsightText(slice.Name + " —", 12, "TextPrimary", 8, true));
+            row.Children.Add(InsightText($"{F(slice.Wh, "0.0")} Wh ({F(slice.Percent, "0")}%)", 12, "TextSecondary"));
+            Canvas.SetLeft(row, centerX + outer + 16);
+            Canvas.SetTop(row, legendTop + i * 18);
+            _dailyCanvas.Children.Add(row);
         }
     }
 

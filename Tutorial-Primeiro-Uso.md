@@ -198,4 +198,4 @@ Se todos os 5 itens estão marcados, está pronto: deixe o programa medindo e vo
 
 ---
 
-*PowerMonitor 13.19 (Etapas B e C). Se algum nome de botão ou campo estiver diferente na sua versão, vale o que está na tela — e avise, para o tutorial ser corrigido.*
+*PowerMonitor 13.20 (Etapas B e C). Se algum nome de botão ou campo estiver diferente na sua versão, vale o que está na tela — e avise, para o tutorial ser corrigido.*

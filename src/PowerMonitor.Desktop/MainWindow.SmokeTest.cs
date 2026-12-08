@@ -2325,12 +2325,12 @@ public partial class MainWindow
                 _exportCsvButton is not null && (string)_exportCsvButton.Content == "Exportar CSV");
 
             // comparação com a conta: ApplyTo, ida e volta no banco e o cartão
-            var billParsed = new BillImportResult
+            var billParsed22 = new BillImportResult
             {
                 DistributorId = "edp", DistributorName = "EDP", ConsumptionKwh = 228,
                 PreviousReadingDate = new DateTime(2026, 9, 18), LastReadingDate = new DateTime(2026, 10, 20),
             };
-            var billApplied = billParsed.ApplyTo(new AppSettings());
+            var billApplied = billParsed22.ApplyTo(new AppSettings());
             Check("conta: ApplyTo guarda kWh e ciclo da conta importada",
                 billApplied.ImportedBillKwh == 228 && billApplied.ImportedBillCycleStart == new DateTime(2026, 9, 18)
                 && billApplied.ImportedBillCycleEnd == new DateTime(2026, 10, 20) && billApplied.HasImportedBill,

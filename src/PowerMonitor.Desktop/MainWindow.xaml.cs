@@ -723,12 +723,14 @@ public partial class MainWindow : Window
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
-        HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook((_, msg, _, _, _) =>
-        {
-            if (msg == Native.WM_SETTINGCHANGE && _settings.NormalizedTheme is null)
-                ApplyTheme(null, false);
-            return IntPtr.Zero;
-        });
+        HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(OnWmSettingChange);
+    }
+
+    private IntPtr OnWmSettingChange(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg == Native.WM_SETTINGCHANGE && _settings.NormalizedTheme is null)
+            ApplyTheme(null, false);
+        return IntPtr.Zero;
     }
 
     // ---------- impostos e configurações ----------

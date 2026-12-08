@@ -682,7 +682,7 @@ public partial class MainWindow
         };
         if (dialog.ShowDialog(this) != true) return false;
         await ExportCsvToFile(rows, dialog.FileName);
-        _dailyTip.Text = "Exportado: " + rows.Count + (rows.Count == 1 ? " registro" : " registros") + " em " + Path.GetFileName(dialog.FileName) + ".";
+        _dailyTip.Text = "Exportado: " + rows.Count + (rows.Count == 1 ? " registro" : " registros") + " em " + System.IO.Path.GetFileName(dialog.FileName) + ".";
         return true;
     }
 

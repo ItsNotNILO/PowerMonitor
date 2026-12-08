@@ -1919,7 +1919,7 @@ public partial class MainWindow
             Check("atualizador: a tag 'v13.21.0' é lida como 13.21.0",
                 UpdateChecker.TryParseVersion("v13.21.0", out var tagV) && tagV == new Version(13, 21, 0));
             Check("atualizador: a tag '13.21' (sem patch) é lida como 13.21",
-                UpdateChecker.TryParseVersion("13.21", out var tag2) && tag2.Major == 13 && tag2.Minor == 20);
+                UpdateChecker.TryParseVersion("13.21", out var tag2) && tag2.Major == 13 && tag2.Minor == 21);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
             var releaseJson = "{\"tag_name\":\"v13.21.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.21.0/PowerMonitor-Setup.exe\"}]}";

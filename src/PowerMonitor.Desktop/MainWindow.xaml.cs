@@ -55,7 +55,6 @@ public partial class MainWindow : Window
     private double _dayCost;
     private int _readings;
     private bool _loadingUi;
-    private bool _loadingTheme;
     private bool _exiting;
     private bool _hintShown;
     private bool _bannerDismissed;
@@ -115,7 +114,7 @@ public partial class MainWindow : Window
             }
             RebuildTabs();
             ApplySettingsToUi();
-            ApplyTheme(_settings.Theme ?? (SystemUsesLightTheme() ? "light" : "dark"), false);
+            ApplyTheme(_settings.NormalizedTheme, false);
             await RefreshAsync();
             if (_settings.WidgetEnabled) SetWidgetEnabled(true, false);
 
@@ -663,26 +662,17 @@ public partial class MainWindow : Window
         }
     }
 
-    private void ApplyTheme(string theme, bool save)
+    /// <summary>
+    /// Aplica o tema do painel. A escolha é "light", "dark" ou null (Automático — segue o Windows neste
+    /// momento). Com save, grava a escolha (null apaga a chave: banco antigo e Automático são o mesmo).
+    /// </summary>
+    private void ApplyTheme(string? choice, bool save)
     {
-        var light = theme == "light";
+        var light = (choice ?? (SystemUsesLightTheme() ? "light" : "dark")) == "light";
         var uri = new Uri($"pack://application:,,,/Themes/{(light ? "Light" : "Dark")}.xaml", UriKind.Absolute);
         Application.Current.Resources.MergedDictionaries[0] = new ResourceDictionary { Source = uri };
 
-        _loadingTheme = true;
-        ThemeToggle.IsChecked = light;
-        _loadingTheme = false;
-
-        if (light)
-        {
-            SunIcon.Foreground = new SolidColorBrush(Color.FromRgb(0xBA, 0x75, 0x17));
-            MoonIcon.SetResourceReference(TextBlock.ForegroundProperty, "TextMuted");
-        }
-        else
-        {
-            MoonIcon.SetResourceReference(TextBlock.ForegroundProperty, "AccentText");
-            SunIcon.SetResourceReference(TextBlock.ForegroundProperty, "TextMuted");
-        }
+        StyleThemeButtons(choice);
 
         // logo do painel e ícone da barra de título/barra de tarefas acompanham o tema
         var logo = AppLogo.Load(!light);
@@ -703,15 +693,42 @@ public partial class MainWindow : Window
         _widget?.RefreshBackgroundOpacity();
         if (save)
         {
-            _settings = _settings with { Theme = theme };
+            _settings = _settings with { Theme = choice };
             _ = SaveSettingsAsync();
         }
     }
 
-    private void OnThemeToggle(object sender, RoutedEventArgs e)
+    /// <summary>13.22: marca o botão da escolha atual (Automático/Claro/Escuro) com o estilo de destaque.</summary>
+    private void StyleThemeButtons(string? choice)
     {
-        if (_loadingTheme) return;
-        ApplyTheme(ThemeToggle.IsChecked == true ? "light" : "dark", true);
+        var active = (Style)FindResource("AccentButton");
+        var idle = (Style)FindResource("SoftButton");
+        ThemeAutoButton.Style = choice is null ? active : idle;
+        ThemeLightButton.Style = choice == "light" ? active : idle;
+        ThemeDarkButton.Style = choice == "dark" ? active : idle;
+    }
+
+    /// <summary>13.22: clique num dos 3 botões de tema — "auto" grava null (segue o Windows).</summary>
+    private void OnThemeButtonClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button b) return;
+        var choice = (string)b.Tag == "auto" ? null : (string)b.Tag;
+        ApplyTheme(choice, true);
+    }
+
+    /// <summary>
+    /// 13.22: ouve a mudança de tema do Windows com o app rodando. Só reage no modo Automático
+    /// (escolha salva null); com Claro/Escuro fixos, o tema do Windows não manda em nada.
+    /// </summary>
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+        HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook((_, msg, _, _, _) =>
+        {
+            if (msg == Native.WM_SETTINGCHANGE && _settings.NormalizedTheme is null)
+                ApplyTheme(null, false);
+            return IntPtr.Zero;
+        });
     }
 
     // ---------- impostos e configurações ----------

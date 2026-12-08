@@ -47,6 +47,11 @@ public sealed record BillImportResult
         RedFlagLevel = ActiveFlag == "red" ? RedFlagLevel : current.RedFlagLevel,
         LastReadingDate = LastReadingDate ?? current.LastReadingDate,
         NextReadingDate = NextReadingDate ?? current.NextReadingDate,
+        // 13.22: o kWh e o ciclo da conta ficam guardados para comparar com o que o app mediu nesse ciclo.
+        // Campo não encontrado na conta mantém o atual (mesma regra dos outros campos).
+        ImportedBillKwh = ConsumptionKwh ?? current.ImportedBillKwh,
+        ImportedBillCycleStart = PreviousReadingDate ?? current.ImportedBillCycleStart,
+        ImportedBillCycleEnd = LastReadingDate ?? current.ImportedBillCycleEnd,
         // Os valores importados são por itens (tarifa sem tributos + tributos): quem estava no modo
         // "valor final do kWh" passa para o modo por itens quando a tarifa veio da conta.
         RateIncludesAll = TariffRsKwh is null && current.RateIncludesAll,

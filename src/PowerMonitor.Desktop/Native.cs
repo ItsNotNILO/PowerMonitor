@@ -12,6 +12,9 @@ internal static class Native
     public const int WS_EX_TOOLWINDOW = 0x00000080;
     public const int WS_EX_NOACTIVATE = 0x08000000;
 
+    /// <summary>O Windows avisa que uma configuração mudou (ex.: tema claro/escuro): no modo Automático o painel reage na hora.</summary>
+    public const int WM_SETTINGCHANGE = 0x001A;
+
     [DllImport("user32.dll")]
     public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint flags);
 

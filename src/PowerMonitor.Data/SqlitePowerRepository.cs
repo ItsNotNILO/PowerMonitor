@@ -323,6 +323,10 @@ public sealed class SqlitePowerRepository : IPowerRepository, ISettingsStore
             PisCofinsPercent = Num("piscofins_percent", def.PisCofinsPercent),
             LastReadingDate = Date("last_reading"),
             NextReadingDate = Date("next_reading"),
+            // Conta importada (13.22): banco antigo sem as chaves = nenhuma conta importada (nada é mostrado).
+            ImportedBillKwh = d.ContainsKey("bill_kwh") ? Num("bill_kwh", 0) : null,
+            ImportedBillCycleStart = Date("bill_cycle_start"),
+            ImportedBillCycleEnd = Date("bill_cycle_end"),
             CycleStartDay = (int)Num("cycle_start_day", def.CycleStartDay),
             CycleEndDay = (int)Num("cycle_end_day", def.CycleEndDay),
             FixedEfficiencyPercent = Num("efficiency_percent", def.FixedEfficiencyPercent),
@@ -454,6 +458,9 @@ public sealed class SqlitePowerRepository : IPowerRepository, ISettingsStore
         await Put("piscofins_percent", Inv(s.PisCofinsPercent));
         await Put("last_reading", s.LastReadingDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
         await Put("next_reading", s.NextReadingDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+        await Put("bill_kwh", s.ImportedBillKwh is { } billKwh ? Inv(billKwh) : null);
+        await Put("bill_cycle_start", s.ImportedBillCycleStart?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+        await Put("bill_cycle_end", s.ImportedBillCycleEnd?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
         await Put("cycle_start_day", s.CycleStartDay.ToString(CultureInfo.InvariantCulture));
         await Put("cycle_end_day", s.CycleEndDay.ToString(CultureInfo.InvariantCulture));
         await Put("efficiency_percent", Inv(s.FixedEfficiencyPercent));

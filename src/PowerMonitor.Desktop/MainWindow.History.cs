@@ -23,6 +23,10 @@ public partial class MainWindow
     private TextBlock? _yearTotalKwhText;
     private readonly List<int> _yearPartialMonths = new();
     private readonly List<(int Month, bool Est, bool Mea)> _yearOrigins = new(); // origem de cada mês com dados na visão Ano
+    // 13.22: totais do ciclo atual, para a explicação do cálculo (clicar no "Custo no ciclo").
+    private double _cycleKwh;
+    private double _cycleCost;
+    private int _cycleDaysWithData;
 
     /// <summary>Monta o calendário do mês atual. Sem <paramref name="force"/>, só refaz se algo mudou ou passaram 30 s.</summary>
     private async Task RefreshHistoryAsync(bool force = false)
@@ -101,6 +105,9 @@ public partial class MainWindow
         CycleKwhSub.Text = "tomada " + F(mea, "0.00") + " · estimado " + F(est, "0.00");
         CycleCostText.Text = Money(cost);
         CycleCostSub.Text = rate > 0 ? "kWh em uso: R$ " + F(rate, "0.0000") : "defina a tarifa em Impostos";
+        _cycleKwh = total;
+        _cycleCost = cost;
+        _cycleDaysWithData = withData;
         CycleAvgText.Text = withData > 0 ? F(avgKwh, "N2") + " kWh/dia" : "—";
         CycleAvgSub.Text = withData > 0 ? Money(avgCost) + " por dia (" + withData + " dia(s) com dados)" : "sem medições ainda";
         CycleDaysText.Text = dayNumber + " de " + period.TotalDays;
@@ -116,6 +123,19 @@ public partial class MainWindow
         CycleTopText.Text = topIndex >= 0 ? period.Start.AddDays(topIndex).ToString("dd/MM", Pt) + ": " + F(buckets[topIndex].TotalKwh, "0.00") + " kWh" : "—";
         CycleTopSub.Text = topIndex >= 0 ? Money(buckets[topIndex].CostRs) : "sem medições ainda";
         CycleNoteText.Text = "Ciclo calculado a partir das datas de leitura das configurações. A projeção usa a média dos dias com dados vezes os dias do ciclo (a mesma conta do cartão Mês).";
+    }
+
+    /// <summary>13.22: clicar no "Custo no ciclo" abre a explicação do cálculo, com os números atuais.</summary>
+    private void OnCycleCostClick(object sender, MouseButtonEventArgs e)
+    {
+        var dialog = new CostExplanationDialog(_settings, _cycleKwh, _cycleCost, _cycleDaysWithData > 0) { Owner = this };
+        dialog.ShowDialog();
+    }
+
+    /// <summary>13.22: o sublinhado do valor de custo só aparece ao passar o mouse (dica de que é clicável).</summary>
+    private void OnCycleCostHover(object sender, MouseEventArgs e)
+    {
+        CycleCostText.TextDecorations = e.RoutedEvent == Mouse.MouseEnterEvent ? TextDecorations.Underline : null;
     }
 
     private void BuildCalendar(DateTime monthStart, DayBucket[] buckets, DateTime now)

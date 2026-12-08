@@ -1,3 +1,5 @@
+using System.IO;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -103,6 +105,13 @@ public partial class MainWindow
     private IReadOnlyList<FlagCost> _flagRows = Array.Empty<FlagCost>();
     private double _flagProjectedKwh;
 
+    // 13.22: comparação com a conta importada (só aparece com conta guardada)
+    private Border _billCard = null!;
+    private StackPanel _billBody = null!;
+
+    // 13.22: botão "Exportar CSV" na barra do gráfico (o período exportado é o que está selecionado)
+    private Button _exportCsvButton = null!;
+
     private static readonly SolidColorBrush LowBarBrush = Frozen(0x2F, 0xB2, 0x6A);
     private static readonly SolidColorBrush NormalBarBrush = Frozen(0x6C, 0x8E, 0xBF);
     private static readonly SolidColorBrush HighBarBrush = Frozen(0xE3, 0x9A, 0x1B);
@@ -171,6 +180,15 @@ public partial class MainWindow
             toolbar.Children.Add(swatch);
         }
         _liveLineColor = _settings.NormalizedLiveLineColor; // cor salva (banco antigo = AccentText)
+        // 13.22: exportar as leituras do período atual em CSV (fica no fim da barra, fora dos grupos de modo)
+        _exportCsvButton = new Button
+        {
+            Content = "Exportar CSV", Height = 24, FontSize = 12, Padding = new Thickness(9, 0, 9, 0),
+            Margin = new Thickness(10, 0, 0, 0), ToolTip = "Exporta as leituras do período atual em CSV",
+            Style = (Style)FindResource("SoftButton")
+        };
+        _exportCsvButton.Click += async (_, _) => await ExportCurrentPeriodAsync();
+        toolbar.Children.Add(_exportCsvButton);
         StyleChartButtons();
 
         _dailyTip = InsightText("", 12, "TextSecondary");
@@ -195,6 +213,10 @@ public partial class MainWindow
         // comparação com o período anterior (linha 2, coluna da direita)
         var compareCard = NewInsightCard("Comparação com o período anterior", out _compareBody, out _, null);
         RightExtra.Children.Add(compareCard);
+
+        // 13.22: comparação com a conta importada (só aparece com conta guardada; escondido até lá)
+        _billCard = NewInsightCard("Comparação com a conta", out _billBody, out _, null);
+        RightExtra.Children.Add(_billCard);
 
         // simulação da conta por bandeira (linha 3, largura toda)
         var flagCard = NewInsightCard("Simulação da conta por bandeira", out _flagBody, out _, null);
@@ -482,6 +504,9 @@ public partial class MainWindow
 
             // 4) consumo por fonte (rosca): PC (estimado + tomadas do PC) e cada outro aparelho
             await LoadSourcesAsync(now, cycleRows, rate);
+
+            // 5) 13.22: comparação com a conta importada (só com conta guardada)
+            await LoadBillComparisonAsync();
         }
         catch (Exception ex)
         {
@@ -608,6 +633,95 @@ public partial class MainWindow
 
     private async Task<UsageTotals> TotalsAsync(DateTime from, int days, double rate) =>
         UsageCalculator.Totals(await _repo.GetRangeAsync(from.Date, from.Date.AddDays(days)), rate);
+
+    // ---------- 13.22: exportar CSV e comparação com a conta ----------
+    /// <summary>
+    /// O período que o gráfico está mostrando (para exportar o CSV): 30 dias, mês atual, 12 meses,
+    /// perfil por hora (os mesmos 30 dias do perfil) ou a faixa do tempo real. Mesmas janelas que
+    /// LoadChartDataAsync usa para desenhar.
+    /// </summary>
+    private (DateTime From, DateTime To, string Label) CurrentChartRange(DateTime now)
+    {
+        var today = now.Date;
+        return _chartPeriod switch
+        {
+            "month" => (new DateTime(today.Year, today.Month, 1), new DateTime(today.Year, today.Month, 1).AddMonths(1), "mes"),
+            "12m" => (new DateTime(today.Year, today.Month, 1).AddMonths(-11), today.AddDays(1), "12-meses"),
+            "live" => (now - LiveChartMath.RangeSpan(_liveRange), now, "tempo-real-" + _liveRange),
+            _ => (today.AddDays(-29), today.AddDays(1), "30-dias"), // "30d" e "profile" usam os últimos 30 dias
+        };
+    }
+
+    /// <summary>
+    /// Exporta as leituras do período atual em CSV. Sem registros, avisa na dica do gráfico em vez de
+    /// gravar um arquivo vazio. O arquivo é UTF-8 com BOM (o Excel abre os acentos certos).
+    /// </summary>
+    private async Task<bool> ExportCurrentPeriodAsync()
+    {
+        var (from, to, label) = CurrentChartRange(DateTime.Now);
+        return await ExportRangeAsync(from, to, label);
+    }
+
+    /// <summary>Exporta as leituras de [from, to) em CSV (o botão chama com o período atual).</summary>
+    private async Task<bool> ExportRangeAsync(DateTime from, DateTime to, string label)
+    {
+        var rows = await _repo.GetRangeAsync(from, to);
+        if (rows.Count == 0)
+        {
+            _dailyTip.Text = "Sem registros neste período para exportar.";
+            return false;
+        }
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = "Exportar leituras em CSV",
+            Filter = "CSV (*.csv)|*.csv",
+            // o fim do nome é o último dia com dados: nas faixas por dia o "to" é o dia seguinte (meia-noite);
+            // no tempo real o "to" é a hora atual, então vale ele mesmo
+            FileName = "powermonitor-" + label + "-" + from.ToString("yyyy-MM-dd") + "-a-"
+                + (to.TimeOfDay == TimeSpan.Zero ? to.AddDays(-1) : to).ToString("yyyy-MM-dd") + ".csv",
+        };
+        if (dialog.ShowDialog(this) != true) return false;
+        await ExportCsvToFile(rows, dialog.FileName);
+        _dailyTip.Text = "Exportado: " + rows.Count + (rows.Count == 1 ? " registro" : " registros") + " em " + Path.GetFileName(dialog.FileName) + ".";
+        return true;
+    }
+
+    /// <summary>Grava o CSV das leituras (UTF-8 com BOM) e devolve quantas linhas foram escritas.</summary>
+    private static async Task<int> ExportCsvToFile(IReadOnlyList<PowerSample> rows, string path)
+    {
+        await File.WriteAllTextAsync(path, CsvExport.BuildCsv(rows), new UTF8Encoding(true));
+        return rows.Count;
+    }
+
+    /// <summary>
+    /// Compara o que o app mediu no ciclo da conta importada com o kWh da conta ("suas tomadas cobrem
+    /// X% da conta"). Sem conta importada o cartão some; sem medições do app no ciclo, mostra o kWh da
+    /// conta e diz que ainda não há medições — nunca um 0% como se fosse dado. A janela do ciclo é a
+    /// mesma do cartão Ciclo da conta ([início, fim + 1 dia)).
+    /// </summary>
+    private async Task LoadBillComparisonAsync()
+    {
+        if (!_settings.HasImportedBill)
+        {
+            _billCard.Visibility = Visibility.Collapsed;
+            return;
+        }
+        _billCard.Visibility = Visibility.Visible;
+        _billBody.Children.Clear();
+        var start = _settings.ImportedBillCycleStart!.Value;
+        var end = _settings.ImportedBillCycleEnd!.Value;
+        var billKwh = _settings.ImportedBillKwh!.Value;
+        var energy = await _repo.GetEnergyAsync(start, end.AddDays(1));
+        _billBody.Children.Add(InsightText("Conta: " + F(billKwh, "0.#") + " kWh (" + start.ToString("dd/MM/yyyy", Pt) + " a " + end.ToString("dd/MM/yyyy", Pt) + ")", 12, "TextPrimary"));
+        if (energy.Samples == 0)
+        {
+            _billBody.Children.Add(InsightText("Sem medições do app neste ciclo ainda.", 12, "TextMuted"));
+            return;
+        }
+        _billBody.Children.Add(InsightText("Medido pelo app no ciclo: " + F(energy.TotalKwh, "0.#") + " kWh (" + energy.Samples + (energy.Samples == 1 ? " registro" : " registros") + ")", 12, "TextPrimary"));
+        var coverage = BillComparison.CoveragePercent(energy.TotalKwh, billKwh);
+        _billBody.Children.Add(InsightText("Suas tomadas cobrem " + F(coverage!.Value, "0") + "% da conta.", 12, "TextPrimary", 0, true));
+    }
 
     /// <summary>Carrega as barras do período escolhido: 30 dias, mês atual (um bloco por dia) ou 12 meses (um bloco por mês).</summary>
     private async Task LoadChartDataAsync(DateTime now, double rate)

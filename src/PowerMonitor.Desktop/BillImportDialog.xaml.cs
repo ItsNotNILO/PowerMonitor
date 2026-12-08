@@ -32,7 +32,7 @@ public partial class BillImportDialog : Window
         }
         if (parsed.ConsumptionKwh is { } kwh)
         {
-            ConsumptionText.Text = $"Consumo da conta: {kwh.ToString("0.#", Pt)} kWh (só informação — o consumo não entra nas configurações).";
+            ConsumptionText.Text = $"Consumo da conta: {kwh.ToString("0.#", Pt)} kWh (fica guardado com as datas do ciclo para comparar com o que o app mediu).";
             ConsumptionText.Visibility = Visibility.Visible;
         }
 

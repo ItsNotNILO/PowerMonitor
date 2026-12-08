@@ -1910,25 +1910,25 @@ public partial class MainWindow
 
             // ----- 13.16: atualizador automático (GitHub Releases; os testes usam HTTP de mentira, nunca tocam na rede) -----
             // 13.19: verificação em toda abertura + a cada 4 h com o app rodando (a decisão é UpdateSchedule.ShouldCheck).
-            Check("atualizador: versão 13.21.1 é mais nova que a atual 13.21.0",
-                UpdateChecker.IsNewer(new Version(13, 21, 1), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão igual (13.21.0) não é atualização",
+            Check("atualizador: versão 13.22.1 é mais nova que a atual 13.22.0",
+                UpdateChecker.IsNewer(new Version(13, 22, 1), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão igual (13.22.0) não é atualização",
+                !UpdateChecker.IsNewer(new Version(13, 22, 0), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão mais antiga (13.21.0) não é atualização",
                 !UpdateChecker.IsNewer(new Version(13, 21, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão mais antiga (13.20.0) não é atualização",
-                !UpdateChecker.IsNewer(new Version(13, 20, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: a tag 'v13.21.0' é lida como 13.21.0",
-                UpdateChecker.TryParseVersion("v13.21.0", out var tagV) && tagV == new Version(13, 21, 0));
-            Check("atualizador: a tag '13.21' (sem patch) é lida como 13.21",
-                UpdateChecker.TryParseVersion("13.21", out var tag2) && tag2.Major == 13 && tag2.Minor == 21);
+            Check("atualizador: a tag 'v13.22.0' é lida como 13.22.0",
+                UpdateChecker.TryParseVersion("v13.22.0", out var tagV) && tagV == new Version(13, 22, 0));
+            Check("atualizador: a tag '13.22' (sem patch) é lida como 13.22",
+                UpdateChecker.TryParseVersion("13.22", out var tag2) && tag2.Major == 13 && tag2.Minor == 22);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
-            var releaseJson = "{\"tag_name\":\"v13.21.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.21.0/PowerMonitor-Setup.exe\"}]}";
+            var releaseJson = "{\"tag_name\":\"v13.22.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.22.0/PowerMonitor-Setup.exe\"}]}";
             Check("atualizador: o JSON da release traz a versão e o link do Setup.exe",
                 UpdateChecker.TryParseRelease(releaseJson, out var relV, out var relUrl)
-                && relV == new Version(13, 21, 0)
-                && relUrl == "https://github.com/x/y/releases/download/v13.21.0/PowerMonitor-Setup.exe",
+                && relV == new Version(13, 22, 0)
+                && relUrl == "https://github.com/x/y/releases/download/v13.22.0/PowerMonitor-Setup.exe",
                 relUrl ?? "(sem link)");
-            var releaseNoAsset = "{\"tag_name\":\"v13.21.0\",\"assets\":[]}";
+            var releaseNoAsset = "{\"tag_name\":\"v13.22.0\",\"assets\":[]}";
             Check("atualizador: release sem o Setup.exe não tem link para baixar",
                 UpdateChecker.TryParseRelease(releaseNoAsset, out _, out var noUrl) && noUrl is null);
             using var offlineClient = new HttpClient(new ThrowingHandler());
@@ -2208,6 +2208,169 @@ public partial class MainWindow
             _settings = _settings with { LiveChartType = "line", LiveLineColor = "AccentText" };
             StyleChartButtons();
             await RefreshInsightsAsync();
+
+            // ----- 13.22: tema Automático + explicação do cálculo + exportar CSV + comparação com a conta -----
+            var savedSettings22 = _settings;
+
+            // tema automático: padrão, valor desconhecido e ida e volta no banco
+            Check("tema automático: o padrão é Automático (null)",
+                new AppSettings().NormalizedTheme is null && new AppSettings().Theme is null);
+            Check("tema automático: valor desconhecido volta para Automático; maiúsculas e espaços não atrapalham",
+                new AppSettings { Theme = "banana" }.NormalizedTheme is null
+                && new AppSettings { Theme = " Light " }.NormalizedTheme == "light"
+                && new AppSettings { Theme = "DARK" }.NormalizedTheme == "dark",
+                new AppSettings { Theme = "banana" }.NormalizedTheme ?? "(null)");
+            var themeRepo = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-theme-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await themeRepo.InitializeAsync();
+            await themeRepo.SaveAsync(new AppSettings { Theme = "light" });
+            var themeLoaded = await themeRepo.LoadAsync();
+            Check("tema automático: grava Claro no banco e lê Claro de volta",
+                themeLoaded.Theme == "light" && themeLoaded.NormalizedTheme == "light",
+                themeLoaded.Theme ?? "(null)");
+            await themeRepo.SaveAsync(new AppSettings { Theme = null });
+            var themeAutoLoaded = await themeRepo.LoadAsync();
+            Check("tema automático: grava Automático (null) no banco e lê null de volta",
+                themeAutoLoaded.Theme is null && themeAutoLoaded.NormalizedTheme is null,
+                themeAutoLoaded.Theme ?? "(null)");
+            var themeRepoFresh = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-theme-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await themeRepoFresh.InitializeAsync();
+            var themeFresh = await themeRepoFresh.LoadAsync();
+            Check("tema automático: banco novo (sem a chave) lê null, o padrão",
+                themeFresh.Theme is null && themeFresh.NormalizedTheme is null);
+
+            // tema automático: os 3 botões marcam a escolha (o ativo ganha o estilo de destaque)
+            ApplyTheme("dark", false);
+            var themeDarkActive = ThemeDarkButton.Style == (Style)FindResource("AccentButton")
+                && ThemeAutoButton.Style == (Style)FindResource("SoftButton")
+                && (string)ThemeAutoButton.Tag == "auto" && (string)ThemeLightButton.Tag == "light" && (string)ThemeDarkButton.Tag == "dark";
+            ApplyTheme(null, false);
+            var themeAutoActive = ThemeAutoButton.Style == (Style)FindResource("AccentButton")
+                && ThemeLightButton.Style == (Style)FindResource("SoftButton");
+            ApplyTheme(_settings.NormalizedTheme, false);
+            Check("tema automático: os 3 botões existem e o ativo é o da escolha (Escuro, depois Automático)",
+                themeDarkActive && themeAutoActive);
+
+            // explicação do cálculo: o diálogo mostra a conta passo a passo
+            var costSettings = new AppSettings { TariffRsKwh = 1.02, ActiveFlag = "yellow", IcmsPercent = 18, PisCofinsPercent = 5.95 };
+            var costDialog = new CostExplanationDialog(costSettings, 100, 134.70, true);
+            Check("custo: o diálogo mostra tarifa, bandeira, ICMS, PIS/COFINS e a tarifa efetiva",
+                costDialog.TariffText.Text == "R$ 1,0200 por kWh"
+                && costDialog.FlagText.Text.StartsWith("+ R$ 0,018", StringComparison.Ordinal)
+                && costDialog.IcmsText.Text == "18%" && costDialog.PisText.Text == "5,95%"
+                && costDialog.EffectiveText.Text.Contains("1,347", StringComparison.Ordinal)
+                && costDialog.FormulaText.Text.Contains("1,0200", StringComparison.Ordinal)
+                && costDialog.FormulaText.Text.Contains("18%", StringComparison.Ordinal),
+                costDialog.EffectiveText.Text);
+            Check("custo: com medições no ciclo, o diálogo mostra a conta do ciclo",
+                costDialog.CyclePanel.Visibility == Visibility.Visible
+                && costDialog.CycleText.Text.Contains("100,00 kWh", StringComparison.Ordinal)
+                && costDialog.CycleText.Text.Contains("R$ 134,70", StringComparison.Ordinal),
+                costDialog.CycleText.Text);
+            var costNoData = new CostExplanationDialog(costSettings, 0, 0, false);
+            Check("custo: sem medições no ciclo, o bloco do ciclo some",
+                costNoData.CyclePanel.Visibility == Visibility.Collapsed);
+            var costFinal = new CostExplanationDialog(new AppSettings { TariffRsKwh = 1.5, RateIncludesAll = true }, 0, 0, false);
+            Check("custo: no modo valor final, mostra só o valor final sem detalhamento",
+                costFinal.FinalModeText.Visibility == Visibility.Visible
+                && costFinal.FinalModeText.Text.Contains("1,5000", StringComparison.Ordinal)
+                && costFinal.BreakdownPanel.Visibility == Visibility.Collapsed,
+                costFinal.FinalModeText.Text);
+            Check("custo: o valor do painel é clicável (mão e dica)",
+                CycleCostText.Cursor == Cursors.Hand
+                && CycleCostText.ToolTip is string costTip && costTip.Contains("Clique", StringComparison.Ordinal),
+                CycleCostText.ToolTip?.ToString() ?? "");
+
+            // exportar CSV: conteúdo, janelas do período, aviso sem dados e gravação
+            var csvRows = new[]
+            {
+                new PowerSample(new DateTimeOffset(2026, 12, 8, 10, 30, 0, TimeSpan.FromHours(-3)), 100, 60, PowerOrigin.Measured, "Tomada",
+                    CpuW: 40.5, TariffRsKwh: 1.3197, PlugId: "p1", PlugName: "Tapo P110"),
+                new PowerSample(new DateTimeOffset(2026, 12, 8, 10, 31, 0, TimeSpan.FromHours(-3)), 0, 60, PowerOrigin.Estimated, "PC", ScreenW: 19.7, OnBattery: true),
+            };
+            var csvText = CsvExport.BuildCsv(csvRows);
+            var csvLines = csvText.Split("\r\n", StringSplitOptions.RemoveEmptyEntries);
+            Check("csv: o cabeçalho tem as 15 colunas e uma linha sai com os valores certos",
+                csvLines.Length == 3 && csvLines[0] == CsvExport.Header
+                && csvLines[1].Contains("100", StringComparison.Ordinal) && csvLines[1].Contains("medido", StringComparison.Ordinal)
+                && csvLines[1].Contains("Tapo P110", StringComparison.Ordinal) && csvLines[2].Contains("sim", StringComparison.Ordinal),
+                csvLines.Length + " linhas");
+            var csvNow = DateTime.Now;
+            _chartPeriod = "30d";
+            var csvRange30 = CurrentChartRange(csvNow);
+            _chartPeriod = "month";
+            var csvRangeMonth = CurrentChartRange(csvNow);
+            _chartPeriod = "live";
+            _liveRange = "1h";
+            var csvRangeLive = CurrentChartRange(csvNow);
+            _chartPeriod = "30d";
+            _liveRange = "5m";
+            Check("csv: o período 30 dias, o mês e o tempo real devolvem as janelas certas",
+                (csvRange30.To - csvRange30.From).TotalDays == 30
+                && csvRangeMonth.From.Day == 1 && csvRangeMonth.To == csvRangeMonth.From.AddMonths(1)
+                && Math.Abs((csvRangeLive.To - csvRangeLive.From).TotalHours - 1) < 0.01,
+                (csvRange30.To - csvRange30.From).TotalDays + " dias, mês de " + csvRangeMonth.From.ToString("dd/MM", Pt));
+            var csvEmpty = await ExportRangeAsync(new DateTime(2020, 1, 1), new DateTime(2020, 1, 2), "teste");
+            Check("csv: sem registros no período, avisa na dica em vez de exportar",
+                csvEmpty == false && _dailyTip.Text.Contains("Sem registros", StringComparison.Ordinal),
+                _dailyTip.Text);
+            _dailyTip.Text = _dailyTipDefault;
+            var csvPath = Path.Combine(Path.GetTempPath(), "pm-csv-" + Guid.NewGuid().ToString("N")[..8] + ".csv");
+            var csvWritten = await ExportCsvToFile(csvRows, csvPath);
+            var csvFileText = await File.ReadAllTextAsync(csvPath);
+            Check("csv: gravar num arquivo temporário escreve cabeçalho + linhas",
+                csvWritten == 2 && csvFileText.Split("\r\n", StringSplitOptions.RemoveEmptyEntries).Length == 3
+                && csvFileText.StartsWith(CsvExport.Header, StringComparison.Ordinal),
+                csvWritten + " linhas");
+            Check("csv: o botão Exportar CSV existe na barra do gráfico",
+                _exportCsvButton is not null && (string)_exportCsvButton.Content == "Exportar CSV");
+
+            // comparação com a conta: ApplyTo, ida e volta no banco e o cartão
+            var billParsed = new BillImportResult
+            {
+                DistributorId = "edp", DistributorName = "EDP", ConsumptionKwh = 228,
+                PreviousReadingDate = new DateTime(2026, 9, 18), LastReadingDate = new DateTime(2026, 10, 20),
+            };
+            var billApplied = billParsed.ApplyTo(new AppSettings());
+            Check("conta: ApplyTo guarda kWh e ciclo da conta importada",
+                billApplied.ImportedBillKwh == 228 && billApplied.ImportedBillCycleStart == new DateTime(2026, 9, 18)
+                && billApplied.ImportedBillCycleEnd == new DateTime(2026, 10, 20) && billApplied.HasImportedBill,
+                billApplied.ImportedBillKwh + " kWh");
+            var billRepo = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-bill-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await billRepo.InitializeAsync();
+            await billRepo.SaveAsync(billApplied);
+            var billLoaded = await billRepo.LoadAsync();
+            Check("conta: grava no banco e lê de volta",
+                billLoaded.ImportedBillKwh == 228 && billLoaded.ImportedBillCycleStart == new DateTime(2026, 9, 18)
+                && billLoaded.ImportedBillCycleEnd == new DateTime(2026, 10, 20) && billLoaded.HasImportedBill,
+                billLoaded.ImportedBillKwh + " kWh");
+            var billRepoFresh = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-bill-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await billRepoFresh.InitializeAsync();
+            var billFresh = await billRepoFresh.LoadAsync();
+            Check("conta: banco novo (sem a conta) não tem comparação",
+                billFresh.ImportedBillKwh is null && billFresh.HasImportedBill == false);
+            _settings = _settings with { ImportedBillKwh = null, ImportedBillCycleStart = null, ImportedBillCycleEnd = null };
+            await LoadBillComparisonAsync();
+            Check("conta: sem conta importada o cartão some",
+                _billCard.Visibility == Visibility.Collapsed);
+            _settings = _settings with
+            {
+                ImportedBillKwh = 228,
+                ImportedBillCycleStart = new DateTime(2020, 1, 5),
+                ImportedBillCycleEnd = new DateTime(2020, 2, 4),
+            };
+            await LoadBillComparisonAsync();
+            var billBodyText = string.Join(" ", _billBody.Children.OfType<TextBlock>().Select(t => t.Text));
+            Check("conta: com conta e sem medições no ciclo, mostra a conta e diz que não há medições",
+                _billCard.Visibility == Visibility.Visible
+                && billBodyText.Contains("228 kWh", StringComparison.Ordinal)
+                && billBodyText.Contains("Sem medições", StringComparison.Ordinal),
+                billBodyText);
+            Check("conta: a cobertura é a fração do kWh da conta (114 de 228 = 50%)",
+                BillComparison.CoveragePercent(114, 228) == 50 && BillComparison.CoveragePercent(50, null) is null,
+                BillComparison.CoveragePercent(114, 228)?.ToString("0", Pt) + "%");
+            _settings = savedSettings22;
+            await LoadBillComparisonAsync();
+            StyleChartButtons();
 
             // ----- Etapa 4b: recuperar o historico da tomada -----
             var recRepo = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-recuperar-" + Guid.NewGuid().ToString("N")[..8] + ".db"));

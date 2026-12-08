@@ -72,6 +72,25 @@ public sealed record AppSettings
         || LastReadingDate is not null || NextReadingDate is not null || CycleHistory.Count > 0;
     public string? Theme { get; init; }                    // "dark", "light" ou null (segue o Windows)
 
+    /// <summary>Tema normalizado: "light", "dark" ou null (Automático — segue o Windows). Qualquer outro valor gravado vira null.</summary>
+    public string? NormalizedTheme => Theme?.Trim().ToLowerInvariant() switch
+    {
+        "light" => "light",
+        "dark" => "dark",
+        _ => null
+    };
+
+    // Conta importada (13.22): o kWh e o ciclo da última conta importada ficam guardados para comparar com
+    // o que o app mediu nesse ciclo. Null = nenhuma conta importada ainda (nada é mostrado, nada inventado).
+    public double? ImportedBillKwh { get; init; }
+    public DateTime? ImportedBillCycleStart { get; init; } // leitura anterior da conta (início do ciclo)
+    public DateTime? ImportedBillCycleEnd { get; init; }   // leitura atual da conta (fim do ciclo)
+
+    /// <summary>True quando há uma conta importada com kWh e ciclo completos para comparar.</summary>
+    public bool HasImportedBill => ImportedBillKwh is > 0
+        && ImportedBillCycleStart is not null && ImportedBillCycleEnd is not null
+        && ImportedBillCycleEnd > ImportedBillCycleStart;
+
     // tomadas inteligentes (medição real). Sem nenhuma tomada, o consumo é estimado só para o PC escaneado.
     public IReadOnlyList<PowerMonitor.Core.Plugs.PlugConfig> Plugs { get; init; } = Array.Empty<PowerMonitor.Core.Plugs.PlugConfig>();
 

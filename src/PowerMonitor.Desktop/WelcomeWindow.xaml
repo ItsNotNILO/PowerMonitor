@@ -1,50 +1,62 @@
-<Window x:Class="PowerMonitor.Desktop.WelcomeWindow"
+﻿<Window x:Class="PowerMonitor.Desktop.WelcomeWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Boas-vindas ao PowerMonitor" Width="560" MaxHeight="680" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource BgCard}" Foreground="{DynamicResource TextPrimary}"
-        FontFamily="Segoe UI" FontSize="13">
+        FontFamily="Segoe UI" FontSize="{DynamicResource Fs13}">
   <!-- Cabe em 1366x768: a altura máxima é 680 px e o conteúdo rola (o painel já reprovou altura em tela baixa antes). -->
   <ScrollViewer x:Name="WelcomeScroll" VerticalScrollBarVisibility="Auto" MaxHeight="620">
     <StackPanel Margin="20,16,20,16">
-      <TextBlock Text="Bem-vindo ao PowerMonitor" FontSize="15" FontWeight="Medium"/>
-      <TextBlock x:Name="StepCounterText" Text="Passo 1 de 4" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
-      <TextBlock x:Name="StepTitleText" Text="Como medir o consumo" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,14"/>
+      <TextBlock Text="Bem-vindo ao PowerMonitor" FontSize="{DynamicResource Fs15}" FontWeight="Medium"/>
+      <!-- 13.23: o Windows está em alto contraste — sugere o tema Alto Contraste na primeira abertura.
+           Nunca liga sozinho: só aparece quando o Windows já está em alto contraste e o tema ainda não foi escolhido. -->
+      <Border x:Name="ContrastSuggestionPanel" Visibility="Collapsed" Background="{DynamicResource AccentBg}" CornerRadius="8" Padding="10,8" Margin="0,10,0,0">
+        <StackPanel>
+          <TextBlock Text="O Windows está em alto contraste. Quer usar o tema Alto Contraste aqui também? (fundo preto, texto branco)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource AccentText}" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <Button x:Name="ContrastUseButton" Content="Usar alto contraste" Style="{StaticResource AccentButton}" Margin="0,0,8,0" Click="OnUseContrast"/>
+            <Button x:Name="ContrastDismissButton" Content="Agora não" Style="{StaticResource SoftButton}" Click="OnDismissContrast"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <TextBlock x:Name="ContrastAppliedText" Visibility="Collapsed" Text="Alto contraste ativado — vale ao concluir esta janela." FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource AccentText}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+      <TextBlock x:Name="StepCounterText" Text="Passo 1 de 4" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
+      <TextBlock x:Name="StepTitleText" Text="Como medir o consumo" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,14"/>
 
       <!-- Passo 1: como medir (passo 2 do guia de primeiro uso) -->
       <StackPanel x:Name="Step1Panel">
         <RadioButton x:Name="PlugRadio" Content="Tomada inteligente (medição real)" GroupName="measure" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
         <TextBlock Text="Uma tomada com medição (Tapo, Shelly, Tasmota ou via Home Assistant) mede o consumo de verdade, em watts. É o valor exato."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,4,0,0"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,4,0,0"/>
         <TextBlock Text="Ao concluir, abre a janela Tomadas para cadastrar a sua."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,2,0,2"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,2,0,2"/>
         <TextBlock x:Name="MonitorNoteText" Text="Se só uma tomada medir o PC, o programa pergunta sobre o monitor: medido numa tomada, estimado em watts ou sem medir."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,2,0,12"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,2,0,12"/>
         <RadioButton x:Name="EstimatedRadio" Content="Estimado por software (sem tomada)" GroupName="measure" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
         <TextBlock Text="O programa calcula a partir da CPU, da placa de vídeo, do resto do PC e da eficiência da fonte (ou do carregador, no notebook)."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,4,0,0"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,4,0,0"/>
         <TextBlock x:Name="EstimatedWarningText" Text="É uma estimativa aproximada: serve para acompanhar e comparar, mas pode diferir do consumo real em dezenas de por cento. Você pode cadastrar uma tomada depois, no botão Tomadas."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,2,0,0"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,2,0,0"/>
       </StackPanel>
 
       <!-- Passo 2: Desktop ou Notebook (passo 3 do guia) -->
       <StackPanel x:Name="Step2Panel" Visibility="Collapsed">
         <RadioButton x:Name="AutoRadio" Content="Automático (recomendado)" GroupName="mode" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
         <TextBlock Text="O programa descobre sozinho pelo diagnóstico se o computador é um notebook (chassi e bateria) ou um desktop."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,4,0,0"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="22,4,0,0"/>
         <RadioButton x:Name="DesktopRadio" Content="Desktop" GroupName="mode" FontWeight="Medium" Margin="0,12,0,0" Foreground="{DynamicResource TextPrimary}"/>
         <RadioButton x:Name="NotebookRadio" Content="Notebook" GroupName="mode" FontWeight="Medium" Margin="0,12,0,0" Foreground="{DynamicResource TextPrimary}"/>
         <TextBlock Text="O que muda: no Desktop aparecem a potência e a certificação da fonte; no Notebook entram o carregador, o tamanho da tela e a bateria — na bateria, o consumo não entra na conta de luz."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,12,0,0"/>
         <TextBlock Text="Você pode trocar depois, nas Configurações (engrenagem). Trocar o modo vale na hora, sem reiniciar o programa."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,0"/>
       </StackPanel>
 
       <!-- Passo 3: tarifa (passo 4 do guia; campos e validação iguais aos da janela Tarifa e impostos) -->
       <StackPanel x:Name="Step3Panel" Visibility="Collapsed">
         <TextBlock Text="Com a conta de luz em mãos, preencha os valores. Dá para pular e preencher depois, no botão % Impostos."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
         <Button x:Name="ImportBillButton" Content="Importar da conta (PDF)" Style="{StaticResource SoftButton}" HorizontalAlignment="Left" Margin="0,0,0,12" Click="OnImportBill"/>
         <Grid>
           <Grid.ColumnDefinitions>
@@ -57,12 +69,12 @@
             <RowDefinition Height="Auto"/>
           </Grid.RowDefinitions>
           <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,12">
-            <TextBlock Text="Tarifa sem tributos (R$/kWh)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="Tarifa sem tributos (R$/kWh)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
             <TextBox x:Name="TariffBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnTariffFieldChanged"/>
-            <TextBlock Text="Some os valores da coluna Tarifa Unit. dos itens TUSD e TE da conta." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            <TextBlock Text="Some os valores da coluna Tarifa Unit. dos itens TUSD e TE da conta." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
           </StackPanel>
           <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,12">
-            <TextBlock Text="Bandeira tarifária" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="Bandeira tarifária" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
             <ComboBox x:Name="FlagBox" Height="36" Margin="0,6,0,0" Foreground="Black" VerticalContentAlignment="Center" SelectionChanged="OnTariffFieldChanged">
               <ComboBoxItem Content="Não sei ainda" Tag=""/>
               <ComboBoxItem Content="Verde — sem adicional" Tag="green"/>
@@ -70,25 +82,25 @@
               <ComboBoxItem Content="Vermelha — patamar I" Tag="red1"/>
               <ComboBoxItem Content="Vermelha — patamar II" Tag="red2"/>
             </ComboBox>
-            <TextBlock Text="Veja na conta qual bandeira está em vigor neste mês. Os valores da amarela e da vermelha podem ser ajustados depois, nos ícones de bandeira da seção Histórico." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            <TextBlock Text="Veja na conta qual bandeira está em vigor neste mês. Os valores da amarela e da vermelha podem ser ajustados depois, nos ícones de bandeira da seção Histórico." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
           </StackPanel>
           <StackPanel Grid.Row="1" Grid.Column="0">
-            <TextBlock Text="ICMS (%)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="ICMS (%)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
             <TextBox x:Name="IcmsBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnTariffFieldChanged"/>
-            <TextBlock Text="Coluna Alíquota ICMS da conta." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            <TextBlock Text="Coluna Alíquota ICMS da conta." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
           </StackPanel>
           <StackPanel Grid.Row="1" Grid.Column="2">
-            <TextBlock Text="PIS e COFINS somados (%)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="PIS e COFINS somados (%)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
             <TextBox x:Name="PisBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnTariffFieldChanged"/>
-            <TextBlock Text="Some as duas alíquotas do quadro de tributos da conta." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            <TextBlock Text="Some as duas alíquotas do quadro de tributos da conta." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
           </StackPanel>
         </Grid>
 
         <Border Background="{DynamicResource AccentBg}" CornerRadius="8" Padding="12" Margin="0,14,0,0">
           <StackPanel>
-            <TextBlock Text="Valor usado nos cálculos" FontSize="12" Foreground="{DynamicResource AccentText}"/>
-            <TextBlock x:Name="PreviewValueText" Text="R$ --" FontSize="22" FontWeight="Medium" Foreground="{DynamicResource AccentText}"/>
-            <TextBlock x:Name="PreviewDetailText" FontSize="12" Foreground="{DynamicResource AccentText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+            <TextBlock Text="Valor usado nos cálculos" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource AccentText}"/>
+            <TextBlock x:Name="PreviewValueText" Text="R$ --" FontSize="{DynamicResource Fs22}" FontWeight="Medium" Foreground="{DynamicResource AccentText}"/>
+            <TextBlock x:Name="PreviewDetailText" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource AccentText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
           </StackPanel>
         </Border>
       </StackPanel>
@@ -96,7 +108,7 @@
       <!-- Passo 4: ciclo de leitura (passo 5 do guia; validação igual à das configurações) -->
       <StackPanel x:Name="Step4Panel" Visibility="Collapsed">
         <TextBlock Text="O período do ciclo vai do dia seguinte à leitura anterior até a próxima leitura. Sem essas datas, o programa não sabe onde começa e termina o seu mês de conta."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -104,18 +116,18 @@
             <ColumnDefinition Width="*"/>
           </Grid.ColumnDefinitions>
           <StackPanel Grid.Column="0">
-            <TextBlock Text="Leitura atual da conta" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="Leitura atual da conta" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
             <TextBox x:Name="LastBox" Style="{StaticResource Field}" Margin="0,6,0,0" ToolTip="dd/mm/aaaa"/>
-            <TextBlock Text="Data da última leitura da conta, no formato dd/mm/aaaa (por exemplo, 20/11/2026)." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            <TextBlock Text="Data da última leitura da conta, no formato dd/mm/aaaa (por exemplo, 20/11/2026)." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
           </StackPanel>
           <StackPanel Grid.Column="2">
-            <TextBlock Text="Próxima leitura prevista" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="Próxima leitura prevista" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
             <TextBox x:Name="NextBox" Style="{StaticResource Field}" Margin="0,6,0,0" ToolTip="dd/mm/aaaa"/>
-            <TextBlock x:Name="NextHint" Text="Data da próxima leitura, no mesmo formato. Quando a data passar, o programa avança sozinho com 30 dias estimados." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            <TextBlock x:Name="NextHint" Text="Data da próxima leitura, no mesmo formato. Quando a data passar, o programa avança sozinho com 30 dias estimados." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
           </StackPanel>
         </Grid>
         <TextBlock Text="Você pode mudar as datas depois, nas Configurações (engrenagem)."
-                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                   FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,12,0,0"/>
       </StackPanel>
 
       <Border x:Name="ErrorBox" Visibility="Collapsed" Background="{DynamicResource ErrBg}" CornerRadius="8" Padding="10,8" Margin="0,14,0,0">

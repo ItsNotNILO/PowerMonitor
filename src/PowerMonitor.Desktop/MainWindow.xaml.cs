@@ -115,6 +115,7 @@ public partial class MainWindow : Window
             RebuildTabs();
             ApplySettingsToUi();
             ApplyTheme(_settings.NormalizedTheme, false);
+            ApplyFontScale(_settings.NormalizedFontScalePercent);
             await RefreshAsync();
             if (_settings.WidgetEnabled) SetWidgetEnabled(true, false);
 
@@ -663,18 +664,21 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Aplica o tema do painel. A escolha é "light", "dark" ou null (Automático — segue o Windows neste
-    /// momento). Com save, grava a escolha (null apaga a chave: banco antigo e Automático são o mesmo).
+    /// Aplica o tema do painel. A escolha é "light", "dark", "contrast" ou null (Automático — segue o
+    /// Windows neste momento). Com save, grava a escolha (null apaga a chave: banco antigo e Automático são o mesmo).
     /// </summary>
     private void ApplyTheme(string? choice, bool save)
     {
-        var light = (choice ?? (SystemUsesLightTheme() ? "light" : "dark")) == "light";
-        var uri = new Uri($"pack://application:,,,/Themes/{(light ? "Light" : "Dark")}.xaml", UriKind.Absolute);
+        var contrast = choice == "contrast";
+        var light = !contrast && (choice ?? (SystemUsesLightTheme() ? "light" : "dark")) == "light";
+        var themeName = contrast ? "HighContrast" : light ? "Light" : "Dark";
+        var uri = new Uri($"pack://application:,,,/Themes/{themeName}.xaml", UriKind.Absolute);
         Application.Current.Resources.MergedDictionaries[0] = new ResourceDictionary { Source = uri };
 
         StyleThemeButtons(choice);
 
         // logo do painel e ícone da barra de título/barra de tarefas acompanham o tema
+        // (no contraste o fundo é preto: usa a variante de fundo escuro, como no tema escuro)
         var logo = AppLogo.Load(!light);
         LogoImage.Source = logo;
         LogoImage.Visibility = logo is null ? Visibility.Collapsed : Visibility.Visible;
@@ -683,7 +687,7 @@ public partial class MainWindow : Window
         if (windowIcon is not null)
         {
             Icon = windowIcon;
-            _iconName = light ? "Claro" : "Escuro";
+            _iconName = contrast ? "Contraste" : light ? "Claro" : "Escuro";
         }
         TitleBarTheme.ApplyToAll();
 
@@ -698,7 +702,7 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>13.22: marca o botão da escolha atual (Automático/Claro/Escuro) com o estilo de destaque.</summary>
+    /// <summary>13.22: marca o botão da escolha atual (Automático/Claro/Escuro/Alto Contraste) com o estilo de destaque.</summary>
     private void StyleThemeButtons(string? choice)
     {
         var active = (Style)FindResource("AccentButton");
@@ -706,9 +710,10 @@ public partial class MainWindow : Window
         ThemeAutoButton.Style = choice is null ? active : idle;
         ThemeLightButton.Style = choice == "light" ? active : idle;
         ThemeDarkButton.Style = choice == "dark" ? active : idle;
+        ThemeContrastButton.Style = choice == "contrast" ? active : idle;
     }
 
-    /// <summary>13.22: clique num dos 3 botões de tema — "auto" grava null (segue o Windows).</summary>
+    /// <summary>13.22: clique num dos botões de tema — "auto" grava null (segue o Windows).</summary>
     private void OnThemeButtonClick(object sender, RoutedEventArgs e)
     {
         if (sender is not Button b) return;
@@ -759,9 +764,12 @@ public partial class MainWindow : Window
             welcome.ShowDialog();
             // Se as datas avançaram para o ciclo seguinte (ex.: a próxima leitura já tinha passado),
             // o ciclo antigo entra no histórico — igual ao salvamento das configurações.
+            var themeBefore = _settings.NormalizedTheme;
             _settings = welcome.Result with { CycleHistory = CycleBook.Remember(_settings, welcome.Result) };
             await SaveSettingsAsync();
             ApplySettingsToUi();
+            // 13.23: a janela pode ter trocado o tema (sugestão de alto contraste) — reaplica se mudou.
+            if (_settings.NormalizedTheme != themeBefore) ApplyTheme(_settings.NormalizedTheme, false);
             await RefreshAsync();
             if (welcome.OpenPlugDialog)
             {
@@ -1129,6 +1137,13 @@ public partial class MainWindow : Window
         // Transparência do fundo do widget (13.17): o ValueChanged dispara aqui, mas o _loadingUi guarda a atribuição.
         WidgetOpacitySlider.Value = _settings.WidgetOpacityClamped * 100;
         WidgetOpacityLabel.Text = ((int)Math.Round(_settings.WidgetOpacityClamped * 100)) + "%";
+        // Tamanho da fonte (13.23): o SelectionChanged dispara aqui, mas o _loadingUi guarda a atribuição.
+        var fontScale = _settings.NormalizedFontScalePercent.ToString(CultureInfo.InvariantCulture);
+        FontScaleBox.SelectedIndex = 1;
+        for (var i = 0; i < FontScaleBox.Items.Count; i++)
+        {
+            if (FontScaleBox.Items[i] is ComboBoxItem { Tag: string tag } && tag == fontScale) FontScaleBox.SelectedIndex = i;
+        }
         _loadingUi = false;
         UpdateDeviceModeUi();
         UpdateCalibrationUi();
@@ -1432,6 +1447,22 @@ public partial class MainWindow : Window
         if (wantComfortable == _comfortable) return;
         _comfortable = wantComfortable;
         ApplyDensity(wantComfortable);
+        // A densidade repõe as fontes Den* nos valores-base: reaplica a escala escolhida por cima.
+        ApplyFontScale(_settings.NormalizedFontScalePercent);
+    }
+
+    /// <summary>
+    /// Tamanho da fonte (13.23): reescreve os 12 recursos Fs* (base × fator do passo) e as fontes
+    /// Den* (base da densidade atual × fator). Recomputa sempre a partir das bases — nunca acumula.
+    /// Os DynamicResource atualizam a tela na hora, sem reabrir nada.
+    /// </summary>
+    private void ApplyFontScale(int percent)
+    {
+        var r = Application.Current.Resources;
+        foreach (var (key, baseSize) in FontScale.Bases)
+            r[key] = FontScale.Scaled(baseSize, percent);
+        r["DenBigFont"] = FontScale.Scaled(_comfortable ? 40.0 : 30.0, percent);
+        r["DenStatFont"] = FontScale.Scaled(_comfortable ? 18.0 : 15.0, percent);
     }
 
     private static void ApplyDensity(bool comfortable)
@@ -1586,6 +1617,18 @@ public partial class MainWindow : Window
         var opacity = pct / 100.0;
         _settings = _settings with { WidgetOpacity = opacity };
         if (_widget is not null) _widget.WidgetOpacity = opacity;
+        _ = SaveSettingsAsync();
+    }
+
+    /// <summary>Tamanho da fonte (13.23): o seletor aplica a escala na hora em todas as telas e grava a configuração.</summary>
+    private void OnFontScaleChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loadingUi || !IsLoaded) return;
+        if (FontScaleBox.SelectedItem is not ComboBoxItem { Tag: string tag }) return;
+        if (!int.TryParse(tag, NumberStyles.Integer, CultureInfo.InvariantCulture, out var pct)) return;
+        var normalized = FontScale.Normalize(pct);
+        _settings = _settings with { FontScalePercent = normalized };
+        ApplyFontScale(normalized);
         _ = SaveSettingsAsync();
     }
 

@@ -127,7 +127,8 @@ public partial class DayDialog : Window
         {
             if (hr % 3 == 0)
             {
-                var label = new TextBlock { Text = hr + "h", FontSize = 11 };
+                var label = new TextBlock { Text = hr + "h" };
+                label.SetResourceReference(TextBlock.FontSizeProperty, "Fs11");
                 label.SetResourceReference(TextBlock.ForegroundProperty, "TextMuted");
                 Canvas.SetLeft(label, hr * slot);
                 LabelCanvas.Children.Add(label);

@@ -31,6 +31,11 @@ public partial class WelcomeWindow : Window
         _notebookMode = notebookMode;
         Closing += OnClosing;
 
+        // 13.23: sugere o Alto Contraste só quando o Windows já está em alto contraste e o tema
+        // ainda não foi escolhido. Nunca liga sozinho.
+        if (Accessibility.ShouldSuggestContrast(SystemParameters.HighContrast, current.Theme))
+            ContrastSuggestionPanel.Visibility = Visibility.Visible;
+
         // Passo 1: estimado é o comportamento atual (sem tomada, o programa já estima sozinho).
         // Se já houver tomada medindo o PC, a opção da tomada já vem marcada.
         if (current.Plugs.Any(p => p.MeasuresPc)) PlugRadio.IsChecked = true;
@@ -343,6 +348,19 @@ public partial class WelcomeWindow : Window
     private void OnNext(object sender, RoutedEventArgs e) => TryNext(out _);
 
     private void OnBack(object sender, RoutedEventArgs e) => TryBack();
+
+    /// <summary>13.23: aceita a sugestão de alto contraste — grava a escolha no resultado (vale ao concluir).</summary>
+    private void OnUseContrast(object sender, RoutedEventArgs e) => UseContrastSuggestion();
+
+    internal void UseContrastSuggestion()
+    {
+        _result = _result with { Theme = "contrast" };
+        ContrastSuggestionPanel.Visibility = Visibility.Collapsed;
+        ContrastAppliedText.Visibility = Visibility.Visible;
+    }
+
+    private void OnDismissContrast(object sender, RoutedEventArgs e) =>
+        ContrastSuggestionPanel.Visibility = Visibility.Collapsed;
 
     private void OnSkip(object sender, RoutedEventArgs e)
     {

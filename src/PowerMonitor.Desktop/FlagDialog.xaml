@@ -1,27 +1,27 @@
-<Window x:Class="PowerMonitor.Desktop.FlagDialog"
+﻿<Window x:Class="PowerMonitor.Desktop.FlagDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Bandeira tarifária" Width="470" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource BgCard}" Foreground="{DynamicResource TextPrimary}"
-        FontFamily="Segoe UI" FontSize="13">
+        FontFamily="Segoe UI" FontSize="{DynamicResource Fs13}">
   <StackPanel Margin="20,16,20,16">
-    <TextBlock x:Name="TitleText" Text="Bandeira" FontSize="15" FontWeight="Medium" Margin="0,0,0,12"/>
+    <TextBlock x:Name="TitleText" Text="Bandeira" FontSize="{DynamicResource Fs15}" FontWeight="Medium" Margin="0,0,0,12"/>
 
     <StackPanel x:Name="YellowPanel">
-      <TextBlock Text="Valor da bandeira amarela (R$/kWh)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+      <TextBlock Text="Valor da bandeira amarela (R$/kWh)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
       <TextBox x:Name="YellowBox" Style="{StaticResource Field}" Margin="0,6,0,0"/>
     </StackPanel>
 
     <StackPanel x:Name="RedPanel" Visibility="Collapsed">
-      <TextBlock Text="Patamar I (R$/kWh)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+      <TextBlock Text="Patamar I (R$/kWh)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
       <TextBox x:Name="Red1Box" Style="{StaticResource Field}" Margin="0,6,0,12"/>
-      <TextBlock Text="Patamar II (R$/kWh)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+      <TextBlock Text="Patamar II (R$/kWh)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
       <TextBox x:Name="Red2Box" Style="{StaticResource Field}" Margin="0,6,0,0"/>
     </StackPanel>
 
     <TextBlock Text="Use o valor sem tributos, em R$ por kWh. A ANEEL divulga por 100 kWh: divida por 100 (R$ 1,885 a cada 100 kWh = 0,01885). Esses valores mudam, em geral, uma vez por ano."
-               FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+               FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
 
     <Border x:Name="ErrorBox" Visibility="Collapsed" Background="{DynamicResource ErrBg}" CornerRadius="8" Padding="10,8" Margin="0,10,0,0">
       <TextBlock x:Name="ErrorText" Foreground="{DynamicResource ErrText}" TextWrapping="Wrap"/>

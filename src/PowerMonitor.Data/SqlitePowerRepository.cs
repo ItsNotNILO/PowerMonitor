@@ -357,6 +357,8 @@ public sealed class SqlitePowerRepository : IPowerRepository, ISettingsStore
             EstimatedMonitorWatts = d.ContainsKey("monitor_watts") ? Num("monitor_watts", 0) : null,
             MonitorChoice = d.TryGetValue("monitor_choice", out var monitorChoice) ? monitorChoice : null,
             Theme = d.TryGetValue("theme", out var themeValue) ? themeValue : null,
+            // Tamanho da fonte (13.23): banco antigo sem a chave = 100, o padrão do AppSettings.
+            FontScalePercent = (int)Num("font_scale", def.FontScalePercent),
             WidgetEnabled = d.TryGetValue("widget_enabled", out var widgetEnabledV) && widgetEnabledV == "1",
             WidgetAlwaysOnTop = d.TryGetValue("widget_topmost", out var widgetTopV) && widgetTopV == "1",
             WidgetOpacity = Num("widget_opacity", def.WidgetOpacity),
@@ -481,6 +483,7 @@ public sealed class SqlitePowerRepository : IPowerRepository, ISettingsStore
         await Put("monitor_watts", s.EstimatedMonitorWatts is { } monitorW ? Inv(monitorW) : null);
         await Put("monitor_choice", s.MonitorChoice);
         await Put("theme", s.Theme);
+        await Put("font_scale", Inv(s.FontScalePercent));
         await Put("plugs_json", JsonSerializer.Serialize(s.Plugs.Select(Seal).ToList()));
         await Put("cycle_history", s.CycleHistory.Count == 0 ? null : SerializeCycles(s.CycleHistory));
         foreach (var legacyKey in new[] { "plug_type", "plug_host", "plug_token", "plug_entity" }) await Put(legacyKey, null);

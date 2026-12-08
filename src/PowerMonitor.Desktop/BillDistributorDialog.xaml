@@ -1,15 +1,15 @@
-<Window x:Class="PowerMonitor.Desktop.BillDistributorDialog"
+﻿<Window x:Class="PowerMonitor.Desktop.BillDistributorDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Qual é a distribuidora?" Width="460" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource BgCard}" Foreground="{DynamicResource TextPrimary}"
-        FontFamily="Segoe UI" FontSize="13">
+        FontFamily="Segoe UI" FontSize="{DynamicResource Fs13}">
   <StackPanel Margin="20,16,20,16">
-    <TextBlock Text="Qual é a distribuidora?" FontSize="15" FontWeight="Medium" Margin="0,0,0,4"/>
+    <TextBlock Text="Qual é a distribuidora?" FontSize="{DynamicResource Fs15}" FontWeight="Medium" Margin="0,0,0,4"/>
     <TextBlock Text="Não consegui identificar a distribuidora desta conta no texto do PDF. Cada distribuidora tem o layout próprio — escolha a sua para interpretar os valores."
-               FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
-    <TextBlock Text="Distribuidora" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+               FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+    <TextBlock Text="Distribuidora" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
     <ComboBox x:Name="DistributorBox" Height="36" Margin="0,6,0,0" Foreground="Black" VerticalContentAlignment="Center"/>
 
     <Border x:Name="ErrorBox" Visibility="Collapsed" Background="{DynamicResource ErrBg}" CornerRadius="8" Padding="10,8" Margin="0,10,0,0">

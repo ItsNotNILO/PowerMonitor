@@ -1,12 +1,12 @@
-<Window x:Class="PowerMonitor.Desktop.TaxDialog"
+﻿<Window x:Class="PowerMonitor.Desktop.TaxDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Tarifa e impostos" Width="500" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource BgCard}" Foreground="{DynamicResource TextPrimary}"
-        FontFamily="Segoe UI" FontSize="13">
+        FontFamily="Segoe UI" FontSize="{DynamicResource Fs13}">
   <StackPanel Margin="20,16,20,16">
-    <TextBlock Text="Tarifa e impostos" FontSize="15" FontWeight="Medium" Margin="0,0,0,12"/>
+    <TextBlock Text="Tarifa e impostos" FontSize="{DynamicResource Fs15}" FontWeight="Medium" Margin="0,0,0,12"/>
 
     <Button x:Name="ImportButton" Content="Importar da conta (PDF)" Style="{StaticResource SoftButton}" HorizontalAlignment="Left" Margin="0,0,0,12" Click="OnImportBill"/>
 
@@ -26,38 +26,38 @@
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
       <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,12">
-        <TextBlock Text="Tarifa sem tributos (R$/kWh)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock Text="Tarifa sem tributos (R$/kWh)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
         <TextBox x:Name="TariffBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnFieldChanged"/>
-        <TextBlock Text="TUSD + TE, coluna Tarifa Unit. da conta." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        <TextBlock Text="TUSD + TE, coluna Tarifa Unit. da conta." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
       </StackPanel>
       <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,12">
-        <TextBlock Text="Bandeira tarifária" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock Text="Bandeira tarifária" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
         <TextBlock x:Name="FlagInfoText" Margin="0,10,0,0" TextWrapping="Wrap"/>
-        <TextBlock Text="Escolha a cor na seção Histórico, nos ícones de bandeira." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        <TextBlock Text="Escolha a cor na seção Histórico, nos ícones de bandeira." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
       </StackPanel>
       <StackPanel Grid.Row="1" Grid.Column="0">
-        <TextBlock Text="ICMS (%)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock Text="ICMS (%)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
         <TextBox x:Name="IcmsBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnFieldChanged"/>
-        <TextBlock Text="Coluna Alíquota ICMS da conta." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        <TextBlock Text="Coluna Alíquota ICMS da conta." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
       </StackPanel>
       <StackPanel Grid.Row="1" Grid.Column="2">
-        <TextBlock Text="PIS e COFINS somados (%)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock Text="PIS e COFINS somados (%)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
         <TextBox x:Name="PisBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnFieldChanged"/>
-        <TextBlock Text="Some as duas alíquotas do quadro de tributos." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        <TextBlock Text="Some as duas alíquotas do quadro de tributos." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
       </StackPanel>
     </Grid>
 
     <StackPanel x:Name="FinalPanel" Visibility="Collapsed">
-      <TextBlock Text="Valor final do kWh (R$)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+      <TextBlock Text="Valor final do kWh (R$)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
       <TextBox x:Name="FinalBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnFieldChanged"/>
-      <TextBlock Text="Preço com tributos e bandeira já incluídos. Divida o valor da energia na conta pelos kWh." FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+      <TextBlock Text="Preço com tributos e bandeira já incluídos. Divida o valor da energia na conta pelos kWh." FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
     </StackPanel>
 
     <Border Background="{DynamicResource AccentBg}" CornerRadius="8" Padding="12" Margin="0,14,0,0">
       <StackPanel>
-        <TextBlock Text="Valor usado nos cálculos" FontSize="12" Foreground="{DynamicResource AccentText}"/>
-        <TextBlock x:Name="PreviewValueText" Text="R$ --" FontSize="22" FontWeight="Medium" Foreground="{DynamicResource AccentText}"/>
-        <TextBlock x:Name="PreviewDetailText" FontSize="12" Foreground="{DynamicResource AccentText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+        <TextBlock Text="Valor usado nos cálculos" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource AccentText}"/>
+        <TextBlock x:Name="PreviewValueText" Text="R$ --" FontSize="{DynamicResource Fs22}" FontWeight="Medium" Foreground="{DynamicResource AccentText}"/>
+        <TextBlock x:Name="PreviewDetailText" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource AccentText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
       </StackPanel>
     </Border>
 

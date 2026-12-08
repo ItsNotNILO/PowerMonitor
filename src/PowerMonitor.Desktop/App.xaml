@@ -33,6 +33,21 @@
       <sys:Double x:Key="DenCellSmallFont">10</sys:Double>
       <Thickness x:Key="DenCellPad">4,2</Thickness>
 
+      <!-- Tamanho da fonte (13.23): um recurso por tamanho-base distinto do XAML. O código reescreve
+           estes valores com a escala escolhida (ApplyFontScale); os DynamicResource atualizam na hora. -->
+      <sys:Double x:Key="Fs10">10</sys:Double>
+      <sys:Double x:Key="Fs10_5">10.5</sys:Double>
+      <sys:Double x:Key="Fs11">11</sys:Double>
+      <sys:Double x:Key="Fs12">12</sys:Double>
+      <sys:Double x:Key="Fs13">13</sys:Double>
+      <sys:Double x:Key="Fs14">14</sys:Double>
+      <sys:Double x:Key="Fs15">15</sys:Double>
+      <sys:Double x:Key="Fs16">16</sys:Double>
+      <sys:Double x:Key="Fs18">18</sys:Double>
+      <sys:Double x:Key="Fs22">22</sys:Double>
+      <sys:Double x:Key="Fs24">24</sys:Double>
+      <sys:Double x:Key="Fs26">26</sys:Double>
+
       <Style x:Key="Field" TargetType="TextBox">
         <Setter Property="Height" Value="36"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>

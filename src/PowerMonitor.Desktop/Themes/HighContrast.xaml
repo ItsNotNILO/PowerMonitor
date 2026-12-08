@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Alto Contraste (13.23): fundo preto, texto branco (21:1), destaque dourado #FFD700 (15:1).
+       As 25 chaves são as mesmas dos temas claro e escuro; o menor contraste de texto é 8,8:1
+       (HybridText sobre #1A1A1A). Os semáforos de bandeira (verde/amarelo/vermelho) são cores
+       semânticas fixas no XAML e ficam como estão — visíveis sobre preto. -->
+  <SolidColorBrush x:Key="BgOuter" Color="#000000"/>
+  <SolidColorBrush x:Key="BgCard" Color="#000000"/>
+  <SolidColorBrush x:Key="BgSub" Color="#1A1A1A"/>
+  <SolidColorBrush x:Key="TextPrimary" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="TextSecondary" Color="#E8E8E8"/>
+  <SolidColorBrush x:Key="TextMuted" Color="#C8C8C8"/>
+  <SolidColorBrush x:Key="Line" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="AccentBg" Color="#000000"/>
+  <SolidColorBrush x:Key="AccentText" Color="#FFD700"/>
+  <SolidColorBrush x:Key="WarnBg" Color="#1A1A1A"/>
+  <SolidColorBrush x:Key="WarnText" Color="#FFC845"/>
+  <SolidColorBrush x:Key="InputBg" Color="#000000"/>
+  <SolidColorBrush x:Key="ErrBg" Color="#1A1A1A"/>
+  <SolidColorBrush x:Key="ErrText" Color="#FF8A80"/>
+  <SolidColorBrush x:Key="OkBg" Color="#1A1A1A"/>
+  <SolidColorBrush x:Key="OkText" Color="#69F0AE"/>
+  <SolidColorBrush x:Key="HybridBg" Color="#1A1A1A"/>
+  <SolidColorBrush x:Key="HybridText" Color="#B39DDB"/>
+  <SolidColorBrush x:Key="BarEst" Color="#FFB300"/>
+  <SolidColorBrush x:Key="BarMea" Color="#00E676"/>
+  <SolidColorBrush x:Key="BarRec" Color="#40C4FF"/>
+  <SolidColorBrush x:Key="CycleBg" Color="#1A1A1A"/>
+  <SolidColorBrush x:Key="CycleBg2" Color="#262626"/>
+  <SolidColorBrush x:Key="DotNoneFill" Color="Transparent"/>
+  <SolidColorBrush x:Key="DotNoneStroke" Color="#FFFFFF"/>
+</ResourceDictionary>

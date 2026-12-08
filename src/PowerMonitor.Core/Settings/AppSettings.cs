@@ -70,15 +70,22 @@ public sealed record AppSettings
     public bool HasSavedBillingConfig => TariffRsKwh > 0 || IcmsPercent > 0 || PisCofinsPercent > 0
         || FlagSurchargeRsKwh > 0 || RateIncludesAll || ActiveFlag is not null
         || LastReadingDate is not null || NextReadingDate is not null || CycleHistory.Count > 0;
-    public string? Theme { get; init; }                    // "dark", "light" ou null (segue o Windows)
+    public string? Theme { get; init; }                    // "dark", "light", "contrast" ou null (segue o Windows)
 
-    /// <summary>Tema normalizado: "light", "dark" ou null (Automático — segue o Windows). Qualquer outro valor gravado vira null.</summary>
+    /// <summary>Tema normalizado: "light", "dark", "contrast" ou null (Automático — segue o Windows). Qualquer outro valor gravado vira null.</summary>
     public string? NormalizedTheme => Theme?.Trim().ToLowerInvariant() switch
     {
         "light" => "light",
         "dark" => "dark",
+        "contrast" => "contrast",
         _ => null
     };
+
+    // Tamanho da fonte (13.23): percentagem do tamanho atual, num dos 4 passos (90/100/115/130).
+    public int FontScalePercent { get; init; } = FontScale.DefaultPercent;
+
+    /// <summary>Passo de fonte normalizado: o passo válido mais próximo do valor gravado (padrão 100).</summary>
+    public int NormalizedFontScalePercent => FontScale.Normalize(FontScalePercent);
 
     // Conta importada (13.22): o kWh e o ciclo da última conta importada ficam guardados para comparar com
     // o que o app mediu nesse ciclo. Null = nenhuma conta importada ainda (nada é mostrado, nada inventado).

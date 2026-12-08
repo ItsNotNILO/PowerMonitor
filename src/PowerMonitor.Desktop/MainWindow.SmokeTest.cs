@@ -1910,25 +1910,25 @@ public partial class MainWindow
 
             // ----- 13.16: atualizador automático (GitHub Releases; os testes usam HTTP de mentira, nunca tocam na rede) -----
             // 13.19: verificação em toda abertura + a cada 4 h com o app rodando (a decisão é UpdateSchedule.ShouldCheck).
-            Check("atualizador: versão 13.22.1 é mais nova que a atual 13.22.0",
-                UpdateChecker.IsNewer(new Version(13, 22, 1), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão igual (13.22.0) não é atualização",
+            Check("atualizador: versão 13.23.1 é mais nova que a atual 13.23.0",
+                UpdateChecker.IsNewer(new Version(13, 23, 1), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão igual (13.23.0) não é atualização",
+                !UpdateChecker.IsNewer(new Version(13, 23, 0), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão mais antiga (13.22.0) não é atualização",
                 !UpdateChecker.IsNewer(new Version(13, 22, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão mais antiga (13.21.0) não é atualização",
-                !UpdateChecker.IsNewer(new Version(13, 21, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: a tag 'v13.22.0' é lida como 13.22.0",
-                UpdateChecker.TryParseVersion("v13.22.0", out var tagV) && tagV == new Version(13, 22, 0));
-            Check("atualizador: a tag '13.22' (sem patch) é lida como 13.22",
-                UpdateChecker.TryParseVersion("13.22", out var tag2) && tag2.Major == 13 && tag2.Minor == 22);
+            Check("atualizador: a tag 'v13.23.0' é lida como 13.23.0",
+                UpdateChecker.TryParseVersion("v13.23.0", out var tagV) && tagV == new Version(13, 23, 0));
+            Check("atualizador: a tag '13.23' (sem patch) é lida como 13.23",
+                UpdateChecker.TryParseVersion("13.23", out var tag2) && tag2.Major == 13 && tag2.Minor == 23);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
-            var releaseJson = "{\"tag_name\":\"v13.22.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.22.0/PowerMonitor-Setup.exe\"}]}";
+            var releaseJson = "{\"tag_name\":\"v13.23.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.23.0/PowerMonitor-Setup.exe\"}]}";
             Check("atualizador: o JSON da release traz a versão e o link do Setup.exe",
                 UpdateChecker.TryParseRelease(releaseJson, out var relV, out var relUrl)
                 && relV == new Version(13, 22, 0)
-                && relUrl == "https://github.com/x/y/releases/download/v13.22.0/PowerMonitor-Setup.exe",
+                && relUrl == "https://github.com/x/y/releases/download/v13.23.0/PowerMonitor-Setup.exe",
                 relUrl ?? "(sem link)");
-            var releaseNoAsset = "{\"tag_name\":\"v13.22.0\",\"assets\":[]}";
+            var releaseNoAsset = "{\"tag_name\":\"v13.23.0\",\"assets\":[]}";
             Check("atualizador: release sem o Setup.exe não tem link para baixar",
                 UpdateChecker.TryParseRelease(releaseNoAsset, out _, out var noUrl) && noUrl is null);
             using var offlineClient = new HttpClient(new ThrowingHandler());
@@ -2249,6 +2249,96 @@ public partial class MainWindow
             ApplyTheme(_settings.NormalizedTheme, false);
             Check("tema automático: os 3 botões existem e o ativo é o da escolha (Escuro, depois Automático)",
                 themeDarkActive && themeAutoActive);
+
+            // ----- 13.23: alto contraste -----
+            var hcDict = new ResourceDictionary { Source = new Uri("pack://application:,,,/Themes/HighContrast.xaml", UriKind.Absolute) };
+            Check("alto contraste: o dicionário carrega com as 25 chaves",
+                hcDict.Count == 25 && hcDict.Contains("BgCard") && hcDict.Contains("TextPrimary") && hcDict.Contains("AccentText"),
+                hcDict.Count + " chaves");
+            Check("alto contraste: texto branco 21:1 e destaque dourado",
+                hcDict["TextPrimary"] is SolidColorBrush { Color: var hcText } && hcText == Colors.White
+                && hcDict["AccentText"] is SolidColorBrush { Color: var hcAccent } && hcAccent == Color.FromRgb(0xFF, 0xD7, 0x00)
+                && hcDict["BgCard"] is SolidColorBrush { Color: var hcBg } && hcBg == Colors.Black);
+            Check("alto contraste: NormalizedTheme aceita contrast",
+                new AppSettings { Theme = "contrast" }.NormalizedTheme == "contrast"
+                && new AppSettings { Theme = " CONTRAST " }.NormalizedTheme == "contrast");
+            ApplyTheme("contrast", false);
+            var hcContrastActive = ThemeContrastButton.Style == (Style)FindResource("AccentButton")
+                && ThemeAutoButton.Style == (Style)FindResource("SoftButton")
+                && Application.Current.Resources["BgCard"] is SolidColorBrush { Color: var hcCard } && hcCard == Colors.Black
+                && Application.Current.Resources["TextPrimary"] is SolidColorBrush { Color: var hcFg } && hcFg == Colors.White;
+            var hcBar = TitleBarTheme.IsDark(this);
+            var hcIcon = _iconName;
+            Check("alto contraste: ApplyTheme troca as cores e marca o botão",
+                hcContrastActive);
+            Check("alto contraste: barra de título e ícone acompanham",
+                (hcBar is null || hcBar == true) && hcIcon == "Contraste" && Icon is not null,
+                $"barra={hcBar} icone={hcIcon}");
+            await themeRepo.SaveAsync(new AppSettings { Theme = "contrast" });
+            var hcLoaded = await themeRepo.LoadAsync();
+            Check("alto contraste: grava no banco e lê de volta",
+                hcLoaded.Theme == "contrast" && hcLoaded.NormalizedTheme == "contrast",
+                hcLoaded.Theme ?? "(null)");
+            ApplyTheme(null, false);
+            Check("alto contraste: voltar para Automático desmarca o botão",
+                ThemeAutoButton.Style == (Style)FindResource("AccentButton")
+                && ThemeContrastButton.Style == (Style)FindResource("SoftButton"));
+            ApplyTheme(_settings.NormalizedTheme, false);
+
+            // ----- 13.23: tamanho da fonte -----
+            Check("fonte: o padrão é 100%",
+                new AppSettings().NormalizedFontScalePercent == 100);
+            Check("fonte: valor desconhecido volta para o passo mais próximo",
+                new AppSettings { FontScalePercent = 120 }.NormalizedFontScalePercent == 115
+                && new AppSettings { FontScalePercent = 200 }.NormalizedFontScalePercent == 130
+                && new AppSettings { FontScalePercent = 50 }.NormalizedFontScalePercent == 90
+                && new AppSettings { FontScalePercent = 107 }.NormalizedFontScalePercent == 100);
+            var fontRepo23 = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-font-23-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await fontRepo23.InitializeAsync();
+            await fontRepo23.SaveAsync(new AppSettings { FontScalePercent = 115 });
+            var fontLoaded23 = await fontRepo23.LoadAsync();
+            Check("fonte: grava 115 no banco e lê 115 de volta",
+                fontLoaded23.FontScalePercent == 115 && fontLoaded23.NormalizedFontScalePercent == 115,
+                fontLoaded23.FontScalePercent.ToString(CultureInfo.InvariantCulture));
+            var fontRepoFresh23 = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-font-23-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
+            await fontRepoFresh23.InitializeAsync();
+            var fontFresh23 = await fontRepoFresh23.LoadAsync();
+            Check("fonte: banco novo (sem a chave) lê 100, o padrão",
+                fontFresh23.FontScalePercent == 100 && fontFresh23.NormalizedFontScalePercent == 100);
+            var comfortableBefore23 = _comfortable;
+            ApplyDensity(false);
+            ApplyFontScale(130);
+            var fs12At130 = Application.Current.Resources["Fs12"] is double fs12v ? fs12v : -1;
+            var denBigAt130 = Application.Current.Resources["DenBigFont"] is double denBigV ? denBigV : -1;
+            var denStatAt130 = Application.Current.Resources["DenStatFont"] is double denStatV ? denStatV : -1;
+            Check("fonte: aplicar 130 reescreve os recursos (Fs12, DenBigFont e DenStatFont)",
+                Math.Abs(fs12At130 - 15.6) < 0.01 && Math.Abs(denBigAt130 - 39.0) < 0.01 && Math.Abs(denStatAt130 - 19.5) < 0.01,
+                $"Fs12={fs12At130} DenBig={denBigAt130} DenStat={denStatAt130}");
+            ApplyDensity(comfortableBefore23);
+            ApplyFontScale(100);
+            var savedSettings23 = _settings;
+            _settings = _settings with { FontScalePercent = 115 };
+            ApplySettingsToUi();
+            var fontBoxShows115 = FontScaleBox.SelectedItem is ComboBoxItem { Tag: string fontTag115 } && fontTag115 == "115";
+            _settings = savedSettings23;
+            ApplySettingsToUi();
+            Check("fonte: o seletor existe com os 4 passos e mostra o passo salvo",
+                FontScaleBox.Items.Count == 4 && fontBoxShows115);
+
+            // ----- 13.23: sugestão de alto contraste na primeira abertura -----
+            Check("acessibilidade: sugere só com Windows em alto contraste e sem tema escolhido",
+                Accessibility.ShouldSuggestContrast(true, null)
+                && !Accessibility.ShouldSuggestContrast(true, "contrast")
+                && !Accessibility.ShouldSuggestContrast(false, null)
+                && Accessibility.ShouldSuggestContrast(true, "dark"));
+            var welcome23 = new WelcomeWindow(new AppSettings(), false);
+            Check("acessibilidade: a janela de boas-vindas traz o aviso escondido por padrão",
+                welcome23.ContrastSuggestionPanel.Visibility == Visibility.Collapsed);
+            welcome23.UseContrastSuggestion();
+            Check("acessibilidade: aceitar a sugestão na boas-vindas grava contrast",
+                welcome23.Result.Theme == "contrast"
+                && welcome23.ContrastSuggestionPanel.Visibility == Visibility.Collapsed
+                && welcome23.ContrastAppliedText.Visibility == Visibility.Visible);
 
             // explicação do cálculo: o diálogo mostra a conta passo a passo
             var costSettings = new AppSettings { TariffRsKwh = 1.02, ActiveFlag = "yellow", IcmsPercent = 18, PisCofinsPercent = 5.95 };

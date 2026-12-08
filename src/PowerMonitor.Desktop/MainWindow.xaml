@@ -1,9 +1,9 @@
-<Window x:Class="PowerMonitor.Desktop.MainWindow"
+﻿<Window x:Class="PowerMonitor.Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="PowerMonitor" Width="800" Height="980" MinWidth="680" MinHeight="600"
         Background="{DynamicResource BgOuter}" Foreground="{DynamicResource TextPrimary}"
-        FontFamily="Segoe UI" FontSize="13"
+        FontFamily="Segoe UI" FontSize="{DynamicResource Fs13}"
         Closing="OnClosing" PreviewKeyDown="OnTourKeyDown">
   <!-- O overlay do tour guiado fica por cima do painel (fora do ScrollViewer, para não rolar junto) -->
   <Grid>
@@ -57,8 +57,8 @@
                 <RectangleGeometry Rect="0,0,32,32" RadiusX="7" RadiusY="7"/>
               </Image.Clip>
             </Image>
-            <TextBlock x:Name="LogoFallback" FontFamily="Segoe MDL2 Assets" Text="&#xE945;" FontSize="18" Foreground="{DynamicResource AccentText}" Margin="0,0,8,0" VerticalAlignment="Center"/>
-            <TextBlock Text="PowerMonitor" FontWeight="Medium" FontSize="14" VerticalAlignment="Center"/>
+            <TextBlock x:Name="LogoFallback" FontFamily="Segoe MDL2 Assets" Text="&#xE945;" FontSize="{DynamicResource Fs18}" Foreground="{DynamicResource AccentText}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+            <TextBlock Text="PowerMonitor" FontWeight="Medium" FontSize="{DynamicResource Fs14}" VerticalAlignment="Center"/>
           </StackPanel>
           <!-- tudo na mesma fila: quando falta espaço, os itens passam para a linha de baixo, sem se sobrepor -->
           <Border x:Name="SourceBar" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"
@@ -67,24 +67,26 @@
           </Border>
           <WrapPanel x:Name="HeaderRight" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
             <StackPanel x:Name="ThemeGroup" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,3,12,3">
-              <!-- 13.22: 3 opções — Automático (segue o Windows), Claro e Escuro. O botão ativo ganha o estilo de destaque no código. -->
+              <!-- 13.22: 3 opções — Automático (segue o Windows), Claro e Escuro. 13.23: + Alto Contraste. O botão ativo ganha o estilo de destaque no código. -->
               <Button x:Name="ThemeAutoButton" Tag="auto" Height="24" MinWidth="0" Padding="8,0" Margin="0,0,4,0" Cursor="Hand"
                       ToolTip="Automático: segue o tema do Windows" Click="OnThemeButtonClick">Auto</Button>
               <Button x:Name="ThemeLightButton" Tag="light" Height="24" MinWidth="0" Padding="8,0" Margin="0,0,4,0" Cursor="Hand"
                       ToolTip="Tema claro" Click="OnThemeButtonClick">
-                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE706;" FontSize="14" VerticalAlignment="Center"/>
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE706;" FontSize="{DynamicResource Fs14}" VerticalAlignment="Center"/>
               </Button>
-              <Button x:Name="ThemeDarkButton" Tag="dark" Height="24" MinWidth="0" Padding="8,0" Margin="0,0,0,0" Cursor="Hand"
+              <Button x:Name="ThemeDarkButton" Tag="dark" Height="24" MinWidth="0" Padding="8,0" Margin="0,0,4,0" Cursor="Hand"
                       ToolTip="Tema escuro" Click="OnThemeButtonClick">
-                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE708;" FontSize="14" VerticalAlignment="Center"/>
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE708;" FontSize="{DynamicResource Fs14}" VerticalAlignment="Center"/>
               </Button>
+              <Button x:Name="ThemeContrastButton" Tag="contrast" Height="24" MinWidth="0" Padding="8,0" Margin="0,0,0,0" Cursor="Hand"
+                      ToolTip="Alto contraste: fundo preto, texto branco" Click="OnThemeButtonClick">AC</Button>
             </StackPanel>
             <Button x:Name="SettingsButton" Style="{StaticResource SoftButton}" Width="36" Height="30" Padding="0" Margin="0,3,8,3" Click="OnSettingsClick"
                     ToolTip="Configurações: widget, tomadas, impostos e fonte do PC">
-              <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" FontSize="{DynamicResource Fs16}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Button>
             <Border x:Name="BadgeBorder" Background="{DynamicResource WarnBg}" CornerRadius="8" Padding="10,3" VerticalAlignment="Center" Margin="0,3,0,3">
-              <TextBlock x:Name="BadgeText" Text="Estimado" FontSize="12" Foreground="{DynamicResource WarnText}"/>
+              <TextBlock x:Name="BadgeText" Text="Estimado" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource WarnText}"/>
             </Border>
           </WrapPanel>
         </Grid>
@@ -93,8 +95,8 @@
                 CornerRadius="8" Padding="16" Margin="0,0,0,12">
           <StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-              <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" FontSize="16" Foreground="{DynamicResource TextSecondary}" Margin="0,0,8,0" VerticalAlignment="Center"/>
-              <TextBlock Text="Configurações" FontWeight="Medium" FontSize="14"/>
+              <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" FontSize="{DynamicResource Fs16}" Foreground="{DynamicResource TextSecondary}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+              <TextBlock Text="Configurações" FontWeight="Medium" FontSize="{DynamicResource Fs14}"/>
             </StackPanel>
             <WrapPanel Margin="0,0,0,14">
         <Button x:Name="WidgetButton" Content="Widget" Style="{StaticResource SoftButton}" Height="30" Padding="10,0" Margin="0,0,8,0" Click="OnWidgetClick" ToolTip="Mostrar ou esconder o widget flutuante"/>
@@ -113,24 +115,34 @@
         <Button x:Name="UpdateButton" Content="Verificar atualizações" Style="{StaticResource SoftButton}" Height="30" Padding="10,0" Margin="0,0,8,0" Click="OnCheckUpdateClick" ToolTip="Verifica no GitHub se há versão nova do PowerMonitor (o programa também verifica sozinho, no máximo 1 vez por dia)"/>
             </WrapPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,0,14" VerticalAlignment="Center">
-              <TextBlock Text="Transparência do fundo do widget" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+              <TextBlock Text="Transparência do fundo do widget" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,10,0"/>
               <Slider x:Name="WidgetOpacitySlider" Width="180" Minimum="0" Maximum="100" Value="96" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="OnWidgetOpacityChanged" ToolTip="Quanto o fundo do cartão do widget deixa ver através: 0% é totalmente transparente, 100% é opaco. O texto e os watts ficam sempre opacos"/>
-              <TextBlock x:Name="WidgetOpacityLabel" Text="96%" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+              <TextBlock x:Name="WidgetOpacityLabel" Text="96%" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="10,0,0,0"/>
             </StackPanel>
-            <TextBlock x:Name="UpdateStatusText" FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,14" VerticalAlignment="Center">
+              <TextBlock Text="Tamanho da fonte" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+              <ComboBox x:Name="FontScaleBox" Height="30" Width="180" Foreground="Black" VerticalAlignment="Center" SelectionChanged="OnFontScaleChanged"
+                        ToolTip="Tamanho do texto do programa: aplica na hora em todas as telas. Em telas grandes pode ser preciso rolar para ver tudo.">
+                <ComboBoxItem Content="Pequena (90%)" Tag="90"/>
+                <ComboBoxItem Content="Padrão (100%)" Tag="100"/>
+                <ComboBoxItem Content="Grande (115%)" Tag="115"/>
+                <ComboBoxItem Content="Muito grande (130%)" Tag="130"/>
+              </ComboBox>
+            </StackPanel>
+            <TextBlock x:Name="UpdateStatusText" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
             <Border Height="1" Background="{DynamicResource Line}" Margin="0,0,0,14"/>
-            <TextBlock Text="Conta de luz e fonte do PC" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,10"/>
+            <TextBlock Text="Conta de luz e fonte do PC" FontSize="{DynamicResource Fs12}" FontWeight="Medium" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,10"/>
             <UniformGrid Columns="3">
               <StackPanel Margin="0,0,10,12">
-                <TextBlock Text="Leitura atual da conta" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBlock Text="Leitura atual da conta" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
                 <TextBox x:Name="LastBox" Style="{StaticResource Field}" Margin="0,6,0,0" ToolTip="dd/mm/aaaa" LostFocus="OnSettingChanged"/>
               </StackPanel>
               <StackPanel Margin="0,0,10,12">
-                <TextBlock Text="Próxima leitura prevista" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBlock Text="Próxima leitura prevista" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
                 <TextBox x:Name="NextBox" Style="{StaticResource Field}" Margin="0,6,0,0" ToolTip="dd/mm/aaaa" LostFocus="OnSettingChanged"/>
               </StackPanel>
               <StackPanel Margin="0,0,0,12">
-                <TextBlock Text="Tipo de computador" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBlock Text="Tipo de computador" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
                 <ComboBox x:Name="DeviceModeBox" Height="36" Margin="0,6,0,0" Foreground="Black" VerticalContentAlignment="Center" SelectionChanged="OnSettingChanged"
                           ToolTip="Automático: o programa sugere pelo diagnóstico (chassi e bateria). Notebook usa carregador, tela e bateria no cálculo.">
                   <ComboBoxItem Content="Automático" Tag="auto"/>
@@ -139,11 +151,11 @@
                 </ComboBox>
               </StackPanel>
               <StackPanel x:Name="PsuWPanel" Margin="0,0,10,0">
-                <TextBlock Text="Potência da fonte (W)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBlock Text="Potência da fonte (W)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
                 <TextBox x:Name="PsuWBox" Style="{StaticResource Field}" Margin="0,6,0,0" LostFocus="OnSettingChanged"/>
               </StackPanel>
               <StackPanel x:Name="CertPanel" Margin="0,0,10,0">
-                <TextBlock Text="Certificação da fonte" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBlock Text="Certificação da fonte" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
                 <ComboBox x:Name="CertBox" Height="36" Margin="0,6,0,0" Foreground="Black" VerticalContentAlignment="Center" SelectionChanged="OnSettingChanged">
                   <ComboBoxItem Content="Bronze" Tag="bronze"/>
                   <ComboBoxItem Content="Silver" Tag="silver"/>
@@ -154,19 +166,19 @@
                 </ComboBox>
               </StackPanel>
               <StackPanel x:Name="EffPanel" Margin="0,0,0,0">
-                <TextBlock Text="Eficiência fixa (%)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBlock Text="Eficiência fixa (%)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
                 <TextBox x:Name="EffBox" Style="{StaticResource Field}" Margin="0,6,0,0" LostFocus="OnSettingChanged"/>
               </StackPanel>
               <StackPanel x:Name="ChargerWPanel" Margin="0,0,10,0" Visibility="Collapsed">
-                <TextBlock Text="Potência do carregador (W, opcional)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBlock Text="Potência do carregador (W, opcional)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
                 <TextBox x:Name="ChargerWBox" Style="{StaticResource Field}" Margin="0,6,0,0" LostFocus="OnSettingChanged" ToolTip="Só informação, por enquanto: não entra no cálculo."/>
               </StackPanel>
               <StackPanel x:Name="ChargerEffPanel" Margin="0,0,10,0" Visibility="Collapsed">
-                <TextBlock Text="Eficiência do carregador (%)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBlock Text="Eficiência do carregador (%)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
                 <TextBox x:Name="ChargerEffBox" Style="{StaticResource Field}" Margin="0,6,0,0" LostFocus="OnSettingChanged"/>
               </StackPanel>
               <StackPanel x:Name="ScreenPanel" Margin="0,0,0,0" Visibility="Collapsed">
-                <TextBlock Text="Tamanho da tela (polegadas)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBlock Text="Tamanho da tela (polegadas)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
                 <TextBox x:Name="ScreenBox" Style="{StaticResource Field}" Margin="0,6,0,0" LostFocus="OnSettingChanged" ToolTip="Ex.: 14; 15,6; 17,3. Base da estimativa da tela pelo brilho."/>
               </StackPanel>
               <StackPanel x:Name="EstimateScreenPanel" Margin="0,0,10,0" Visibility="Collapsed" VerticalAlignment="Center">
@@ -177,19 +189,19 @@
                           ToolTip="Na bateria, o consumo não entra na conta de luz (fica só no painel, como consumo interno)."/>
               </StackPanel>
               <StackPanel x:Name="CalibrationPanel" Margin="0,0,10,0" Visibility="Collapsed" VerticalAlignment="Center">
-                <TextBlock x:Name="CalibrationText" Text="Calibração: sem calibração ainda" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"
+                <TextBlock x:Name="CalibrationText" Text="Calibração: sem calibração ainda" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"
                            ToolTip="Na bateria, a descarga medida ensina o consumo real do resto: depois de 20 amostras válidas, a mediana vira o resto calibrado."/>
                 <Button x:Name="ResetCalibrationButton" Content="Redefinir calibração" Style="{StaticResource SoftButton}" Height="26" Padding="10,0" Margin="0,6,0,0" HorizontalAlignment="Left" Click="OnResetCalibrationClick"
                         ToolTip="Apaga o resto calibrado e as amostras coletadas; a calibração recomeça do zero."/>
               </StackPanel>
             </UniformGrid>
-            <TextBlock x:Name="NoteText" FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,2,0,0"/>
-            <TextBlock x:Name="CycleHistoryText" FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            <TextBlock x:Name="NoteText" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+            <TextBlock x:Name="CycleHistoryText" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
             <Button x:Name="ClearCyclesButton" Content="Esquecer ciclos antigos" Style="{StaticResource SoftButton}" Height="26" Padding="10,0" Margin="0,6,0,0" HorizontalAlignment="Left" Click="OnClearCyclesClick"
                     ToolTip="Apaga os ciclos guardados das contas anteriores (o ciclo atual continua)"/>
             <Button x:Name="DiagnosticButton" Content="Diagnóstico do computador" Style="{StaticResource SoftButton}" Height="26" Padding="10,0" Margin="0,6,0,0" HorizontalAlignment="Left" Click="OnDiagnosticClick"
                     ToolTip="Mostra o que este computador informa ao programa (CPU, placa de vídeo, bateria, brilho). Só lê."/>
-            <TextBlock x:Name="SystemInfoText" FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            <TextBlock x:Name="SystemInfoText" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
           </StackPanel>
         </Border>
 
@@ -220,21 +232,21 @@
                 <ColumnDefinition Width="Auto"/>
               </Grid.ColumnDefinitions>
               <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE787;" FontSize="24" Foreground="{DynamicResource AccentText}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE787;" FontSize="{DynamicResource Fs24}" Foreground="{DynamicResource AccentText}" Margin="0,0,10,0" VerticalAlignment="Center"/>
                 <StackPanel VerticalAlignment="Center">
-                  <TextBlock Text="Histórico" FontWeight="SemiBold" FontSize="16"/>
-                  <TextBlock Text="Consumo e custo por dia" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                  <TextBlock Text="Histórico" FontWeight="SemiBold" FontSize="{DynamicResource Fs16}"/>
+                  <TextBlock Text="Consumo e custo por dia" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}"/>
                 </StackPanel>
               </StackPanel>
               <StackPanel x:Name="HistoryMonthNav" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Button x:Name="HistoryPrevMonthButton" Style="{StaticResource SoftButton}" Width="32" Height="30" Padding="0" Margin="0,0,4,0" Click="OnMonthPrevClick" ToolTip="Mês anterior">
-                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76B;" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76B;" FontSize="{DynamicResource Fs13}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
               <Border x:Name="HistoryMonthBorder" VerticalAlignment="Center" Background="{DynamicResource BgSub}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="12,5" Margin="4,0">
-                <TextBlock x:Name="HistoryMonthText" Text="" FontWeight="Medium" FontSize="14"/>
+                <TextBlock x:Name="HistoryMonthText" Text="" FontWeight="Medium" FontSize="{DynamicResource Fs14}"/>
               </Border>
                 <Button x:Name="HistoryNextMonthButton" Style="{StaticResource SoftButton}" Width="32" Height="30" Padding="0" Margin="4,0,0,0" Click="OnMonthNextClick" ToolTip="Próximo mês">
-                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76C;" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76C;" FontSize="{DynamicResource Fs13}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
               </StackPanel>
               <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
@@ -243,7 +255,7 @@
                 <Button x:Name="HistoryYearButton" Content="Ano" Tag="year" Style="{StaticResource SoftButton}" Height="30" Padding="9,0" Click="OnHistoryModeClick"/>
               </StackPanel>
             </Grid>
-            <TextBlock x:Name="HistoryHint" Visibility="Collapsed" FontSize="11" Foreground="{DynamicResource TextMuted}" Margin="2,0,0,8"/>
+            <TextBlock x:Name="HistoryHint" Visibility="Collapsed" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" Margin="2,0,0,8"/>
 
             <StackPanel x:Name="CalendarPanel">
             <UniformGrid Columns="7">
@@ -261,27 +273,27 @@
               <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
                 <Border Width="10" Height="14" CornerRadius="3,0,0,3" Background="{DynamicResource CycleBg}" VerticalAlignment="Center"/>
                 <Border Width="10" Height="14" CornerRadius="0,3,3,0" Background="{DynamicResource CycleBg2}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                <TextBlock Text="Ciclo da conta (um tom por ciclo)" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                <TextBlock Text="Ciclo da conta (um tom por ciclo)" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
               </StackPanel>
               <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
                 <Border Width="14" Height="14" CornerRadius="3" BorderBrush="{DynamicResource AccentText}" BorderThickness="2" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                <TextBlock Text="Hoje" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                <TextBlock Text="Hoje" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
               </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,16,0" ToolTip="Estimado pelo programa: consumo do PC calculado pelo hardware, sem tomada">
               <Ellipse Width="9" Height="9" Fill="{DynamicResource BarEst}" Stroke="{DynamicResource BarEst}" StrokeThickness="1.3" VerticalAlignment="Center" Margin="0,0,6,0"/>
-              <TextBlock Text="Estimado" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+              <TextBlock Text="Estimado" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,16,0" ToolTip="Medido pela tomada inteligente">
               <Ellipse Width="9" Height="9" Fill="{DynamicResource BarMea}" Stroke="{DynamicResource BarMea}" StrokeThickness="1.3" VerticalAlignment="Center" Margin="0,0,6,0"/>
-              <TextBlock Text="Medido" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+              <TextBlock Text="Medido" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,16,0" ToolTip="Recuperado da tomada: consumo que o programa não gravou (estava fechado) e foi completado com o histórico guardado na tomada">
               <Ellipse Width="9" Height="9" Fill="{DynamicResource BarRec}" Stroke="{DynamicResource BarRec}" StrokeThickness="1.3" VerticalAlignment="Center" Margin="0,0,6,0"/>
-              <TextBlock Text="Recuperado" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+              <TextBlock Text="Recuperado" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
               <Ellipse Width="9" Height="9" Fill="{DynamicResource DotNoneFill}" Stroke="{DynamicResource DotNoneStroke}" StrokeThickness="1.3" VerticalAlignment="Center" Margin="0,0,6,0"/>
-              <TextBlock Text="Sem medição" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+              <TextBlock Text="Sem medição" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
             </StackPanel>
             </WrapPanel>
             </StackPanel>
@@ -289,8 +301,8 @@
               <Border Background="{DynamicResource BgSub}" CornerRadius="8" Padding="12,8" Margin="2,2,2,4">
                 <StackPanel>
                   <Grid>
-                    <TextBlock x:Name="CyclePeriodText" FontWeight="Medium" FontSize="13"/>
-                    <TextBlock x:Name="CycleDayText" HorizontalAlignment="Right" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                    <TextBlock x:Name="CyclePeriodText" FontWeight="Medium" FontSize="{DynamicResource Fs13}"/>
+                    <TextBlock x:Name="CycleDayText" HorizontalAlignment="Right" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
                   </Grid>
                   <Border Height="8" CornerRadius="4" Background="{DynamicResource BgCard}" Margin="0,8,0,0">
                     <Grid>
@@ -306,61 +318,61 @@
               <UniformGrid Columns="3">
               <Border Background="{DynamicResource BgSub}" CornerRadius="8" Padding="12,8" Margin="2">
                 <StackPanel>
-                  <TextBlock Text="Consumo no ciclo" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
-                  <TextBlock x:Name="CycleKwhText" Text="—" FontSize="18" FontWeight="SemiBold" Margin="0,2,0,0"/>
-                  <TextBlock x:Name="CycleKwhSub" FontSize="10.5" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                  <TextBlock Text="Consumo no ciclo" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}"/>
+                  <TextBlock x:Name="CycleKwhText" Text="—" FontSize="{DynamicResource Fs18}" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                  <TextBlock x:Name="CycleKwhSub" FontSize="{DynamicResource Fs10_5}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
                 </StackPanel>
               </Border>
               <Border Background="{DynamicResource BgSub}" CornerRadius="8" Padding="12,8" Margin="2">
                 <StackPanel>
-                  <TextBlock Text="Custo no ciclo" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                  <TextBlock Text="Custo no ciclo" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}"/>
                   <!-- 13.22: o valor é clicável — abre a explicação do cálculo. O sublinhado só aparece ao passar o mouse. -->
-                  <TextBlock x:Name="CycleCostText" Text="—" FontSize="18" FontWeight="SemiBold" Margin="0,2,0,0" Cursor="Hand"
+                  <TextBlock x:Name="CycleCostText" Text="—" FontSize="{DynamicResource Fs18}" FontWeight="SemiBold" Margin="0,2,0,0" Cursor="Hand"
                              ToolTip="Clique para ver como o custo é calculado"
                              MouseLeftButtonUp="OnCycleCostClick" MouseEnter="OnCycleCostHover" MouseLeave="OnCycleCostHover"/>
-                  <TextBlock x:Name="CycleCostSub" FontSize="10.5" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                  <TextBlock x:Name="CycleCostSub" FontSize="{DynamicResource Fs10_5}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
                 </StackPanel>
               </Border>
               <Border Background="{DynamicResource BgSub}" CornerRadius="8" Padding="12,8" Margin="2">
                 <StackPanel>
-                  <TextBlock Text="Média diária" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
-                  <TextBlock x:Name="CycleAvgText" Text="—" FontSize="18" FontWeight="SemiBold" Margin="0,2,0,0"/>
-                  <TextBlock x:Name="CycleAvgSub" FontSize="10.5" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                  <TextBlock Text="Média diária" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}"/>
+                  <TextBlock x:Name="CycleAvgText" Text="—" FontSize="{DynamicResource Fs18}" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                  <TextBlock x:Name="CycleAvgSub" FontSize="{DynamicResource Fs10_5}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
                 </StackPanel>
               </Border>
               <Border Background="{DynamicResource BgSub}" CornerRadius="8" Padding="12,8" Margin="2">
                 <StackPanel>
-                  <TextBlock Text="Dias do ciclo" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
-                  <TextBlock x:Name="CycleDaysText" Text="—" FontSize="18" FontWeight="SemiBold" Margin="0,2,0,0"/>
-                  <TextBlock x:Name="CycleDaysSub" FontSize="10.5" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                  <TextBlock Text="Dias do ciclo" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}"/>
+                  <TextBlock x:Name="CycleDaysText" Text="—" FontSize="{DynamicResource Fs18}" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                  <TextBlock x:Name="CycleDaysSub" FontSize="{DynamicResource Fs10_5}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
                 </StackPanel>
               </Border>
               <Border Background="{DynamicResource BgSub}" CornerRadius="8" Padding="12,8" Margin="2">
                 <StackPanel>
-                  <TextBlock Text="Projeção do ciclo" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
-                  <TextBlock x:Name="CycleProjText" Text="—" FontSize="18" FontWeight="SemiBold" Margin="0,2,0,0"/>
-                  <TextBlock x:Name="CycleProjSub" FontSize="10.5" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                  <TextBlock Text="Projeção do ciclo" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}"/>
+                  <TextBlock x:Name="CycleProjText" Text="—" FontSize="{DynamicResource Fs18}" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                  <TextBlock x:Name="CycleProjSub" FontSize="{DynamicResource Fs10_5}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
                 </StackPanel>
               </Border>
               <Border Background="{DynamicResource BgSub}" CornerRadius="8" Padding="12,8" Margin="2">
                 <StackPanel>
-                  <TextBlock Text="Dia de maior consumo" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
-                  <TextBlock x:Name="CycleTopText" Text="—" FontSize="18" FontWeight="SemiBold" Margin="0,2,0,0"/>
-                  <TextBlock x:Name="CycleTopSub" FontSize="10.5" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                  <TextBlock Text="Dia de maior consumo" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextSecondary}"/>
+                  <TextBlock x:Name="CycleTopText" Text="—" FontSize="{DynamicResource Fs18}" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                  <TextBlock x:Name="CycleTopSub" FontSize="{DynamicResource Fs10_5}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
                 </StackPanel>
               </Border>
               </UniformGrid>
-              <TextBlock x:Name="CycleNoteText" FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="4,6,0,0"/>
+              <TextBlock x:Name="CycleNoteText" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="4,6,0,0"/>
             </StackPanel>
 
             <StackPanel x:Name="YearPanel" Visibility="Collapsed">
               <Grid Margin="2,0,2,6">
                 <Button x:Name="YearPrevButton" Style="{StaticResource SoftButton}" Width="36" Height="28" Padding="0" HorizontalAlignment="Left" Click="OnYearPrevClick" ToolTip="Ano anterior">
-                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76B;" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76B;" FontSize="{DynamicResource Fs13}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
-                <TextBlock x:Name="YearText" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="15"/>
+                <TextBlock x:Name="YearText" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="{DynamicResource Fs15}"/>
                 <Button x:Name="YearNextButton" Style="{StaticResource SoftButton}" Width="36" Height="28" Padding="0" HorizontalAlignment="Right" Click="OnYearNextClick" ToolTip="Próximo ano">
-                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76C;" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE76C;" FontSize="{DynamicResource Fs13}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
               </Grid>
               <Grid x:Name="YearTable" Margin="2,0">
@@ -376,20 +388,20 @@
               <WrapPanel>
                 <StackPanel x:Name="MonthStats" Orientation="Horizontal">
                 <StackPanel Margin="0,4,28,4">
-              <TextBlock Text="Consumo do mês" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+              <TextBlock Text="Consumo do mês" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
               <TextBlock x:Name="HistoryKwhText" Text="0 kWh" FontSize="{DynamicResource DenStatFont}" FontWeight="SemiBold"/>
             </StackPanel>
             <StackPanel Margin="0,4,28,4">
-              <TextBlock Text="Custo do mês" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+              <TextBlock Text="Custo do mês" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
               <TextBlock x:Name="HistoryCostText" Text="R$ 0,00" FontSize="{DynamicResource DenStatFont}" FontWeight="SemiBold"/>
             </StackPanel>
             <StackPanel Margin="0,4,28,4">
-              <TextBlock Text="Média diária" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+              <TextBlock Text="Média diária" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
               <TextBlock x:Name="HistoryAvgText" Text="0 kWh" FontSize="{DynamicResource DenStatFont}" FontWeight="SemiBold"/>
             </StackPanel>
                 </StackPanel>
                 <StackPanel Margin="0,4,28,4">
-                  <TextBlock Text="Bandeira tarifária" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                  <TextBlock Text="Bandeira tarifária" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
             <StackPanel Orientation="Horizontal">
             <StackPanel x:Name="FlagRow" Orientation="Horizontal" Margin="0,6,0,0">
               <Border x:Name="FlagGreen" Width="36" Height="28" CornerRadius="7" BorderThickness="2" Margin="0,0,6,0" Cursor="Hand"
@@ -411,11 +423,11 @@
                       HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
                       Data="M3,1 V15 M3,2.5 C6,0.8 8.5,4 13,2.5 V9 C8.5,10.5 6,7.3 3,9 Z"/>
               </Border>
-                <TextBlock x:Name="RedLevelText" Text="¹" FontSize="11" FontWeight="Bold" Foreground="#FF453A"
+                <TextBlock x:Name="RedLevelText" Text="¹" FontSize="{DynamicResource Fs11}" FontWeight="Bold" Foreground="#FF453A"
                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,7,0" IsHitTestVisible="False" Visibility="Collapsed"/>
               </Grid>
             </StackPanel>
-            <TextBlock x:Name="FlagCaption" FontSize="10" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" MaxWidth="150" Margin="6,6,0,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="FlagCaption" FontSize="{DynamicResource Fs10}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" MaxWidth="150" Margin="6,6,0,0" VerticalAlignment="Center"/>
             </StackPanel>
                 </StackPanel>
               </WrapPanel>
@@ -424,7 +436,7 @@
         </Border>
         </Grid>
 
-        <TextBlock x:Name="StatusText" Visibility="Collapsed" FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="2,10,0,0"/>
+        <TextBlock x:Name="StatusText" Visibility="Collapsed" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="2,10,0,0"/>
       </StackPanel>
     </Border>
   </ScrollViewer>
@@ -444,33 +456,33 @@
         <DropShadowEffect ShadowDepth="2" BlurRadius="12" Opacity="0.3"/>
       </Border.Effect>
       <StackPanel>
-        <TextBlock x:Name="TourTitleText" FontWeight="SemiBold" FontSize="15"/>
-        <TextBlock x:Name="TourBodyText" FontSize="13" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+        <TextBlock x:Name="TourTitleText" FontWeight="SemiBold" FontSize="{DynamicResource Fs15}"/>
+        <TextBlock x:Name="TourBodyText" FontSize="{DynamicResource Fs13}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,6,0,0"/>
         <!-- Passo do monitor (13.11): as 3 opções dentro do próprio cartão do tour, com o campo de watts
              e o aviso de onde ver o consumo — os mesmos textos e a mesma validação da janela Monitor (13.8). -->
         <StackPanel x:Name="TourMonitorPanel" Visibility="Collapsed" Margin="0,10,0,0">
           <RadioButton x:Name="TourMonitorPlugRadio" Content="Está na tomada (medido)" Margin="0,0,0,2" Checked="OnTourMonitorChoiceChanged" Foreground="{DynamicResource TextPrimary}"/>
-          <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="20,0,0,8"
+          <TextBlock FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="20,0,0,8"
                      Text="O consumo do monitor já vem junto com o PC na tomada. Nada muda."/>
           <RadioButton x:Name="TourMonitorEstimatedRadio" Content="Não está — informar o consumo (estimado)" Margin="0,0,0,2" Checked="OnTourMonitorChoiceChanged" Foreground="{DynamicResource TextPrimary}"/>
-          <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="20,0,0,8"
+          <TextBlock FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="20,0,0,8"
                      Text="O monitor entra na conta com um valor fixo, somado enquanto o PC estiver ligado. O painel marca a linha como estimada."/>
           <RadioButton x:Name="TourMonitorNoneRadio" Content="Não medir o monitor" Margin="0,0,0,2" Checked="OnTourMonitorChoiceChanged" Foreground="{DynamicResource TextPrimary}"/>
-          <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="20,0,0,10"
+          <TextBlock FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="20,0,0,10"
                      Text="O monitor não entra na conta. Dá para mudar depois em Configurações."/>
           <StackPanel x:Name="TourMonitorWattsPanel" Visibility="Collapsed">
-            <TextBlock Text="Consumo do monitor (W)" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+            <TextBlock Text="Consumo do monitor (W)" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}"/>
             <TextBox x:Name="TourMonitorWattsBox" Style="{StaticResource Field}" Margin="0,6,0,0" TextChanged="OnTourMonitorWattsChanged"/>
-            <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"
+            <TextBlock FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"
                        Text="Sugestão: ~20 W (típico de um monitor de 27&quot;). Ajuste com o valor do seu monitor, de 1 a 150 W."/>
-            <TextBlock x:Name="TourMonitorNoticeText" FontSize="11" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,8,0,0"
+            <TextBlock x:Name="TourMonitorNoticeText" FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,8,0,0"
                        Text="Onde ver o consumo: na etiqueta atrás do monitor, no manual ou na página de especificações do fabricante. Use o valor típico (em operação) — nunca o máximo: a etiqueta costuma trazer só o máximo. Ex.: no Dell SE2726HG a etiqueta diz 40 W, mas o típico é 19,7 W."/>
           </StackPanel>
           <Border x:Name="TourMonitorErrorBox" Visibility="Collapsed" Background="{DynamicResource ErrBg}" CornerRadius="8" Padding="10,8" Margin="0,10,0,0">
             <TextBlock x:Name="TourMonitorErrorText" Foreground="{DynamicResource ErrText}" TextWrapping="Wrap"/>
           </Border>
         </StackPanel>
-        <TextBlock x:Name="TourCounterText" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,10,0,0"/>
+        <TextBlock x:Name="TourCounterText" FontSize="{DynamicResource Fs12}" Foreground="{DynamicResource TextSecondary}" Margin="0,10,0,0"/>
         <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
           <Button x:Name="TourBackButton" Content="Voltar" Style="{StaticResource SoftButton}" Height="30" Padding="12,0" Margin="0,0,8,0" Click="OnTourBackClick" Visibility="Collapsed"/>
           <Button x:Name="TourNextButton" Content="Avançar" Style="{StaticResource AccentButton}" Height="30" Padding="12,0" Margin="0,0,8,0" Click="OnTourNextClick"/>

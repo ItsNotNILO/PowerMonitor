@@ -57,6 +57,27 @@ public partial class MainWindow
     private HourProfileBucket[] _profileToday = Array.Empty<HourProfileBucket>();
     private Border _chartSeparator = null!;
 
+    // 13.18: gráfico em tempo real (modo "live" do cartão do gráfico; mesmo cartão, sem ocupar altura nova)
+    // e rosca "Para onde vão os watts" (terceira coluna da faixa de baixo, ao lado da rosca por fonte)
+    private string _liveRange = "5m";   // "5m", "30m", "1h", "3h", "6h", "12h" ou "24h"
+    private Button _liveButton = null!;
+    private readonly List<Button> _liveModeButtons = new();
+    private readonly List<Button> _liveRangeButtons = new();
+    private readonly List<PowerSample> _liveBuffer = new(); // amostras ao vivo (a cada 2 s), no máximo 1500 (~50 min)
+    private IReadOnlyList<PowerSample> _liveWindow = Array.Empty<PowerSample>(); // amostras da janela atual (buffer ou banco)
+    private DateTime _liveFrom = DateTime.Now;
+    private DateTime _liveTo = DateTime.Now;
+    private ComponentAverages _liveAverages = new(null, null, null, null, null);
+    private IReadOnlyList<ComponentSlice> _liveSlices = Array.Empty<ComponentSlice>();
+    private Border _componentCard = null!;
+    private Canvas _componentCanvas = null!;
+    private StackPanel _componentLegend = null!;
+    private static readonly Color[] ComponentPalette =
+    {
+        Color.FromRgb(0x37, 0x8A, 0xDD), Color.FromRgb(0x8B, 0x6B, 0xD6), Color.FromRgb(0x1D, 0x9E, 0x75),
+        Color.FromRgb(0xE3, 0x9A, 0x1B), Color.FromRgb(0x8A, 0x8A, 0x85)
+    };
+
     // comparação e bandeiras
     private StackPanel _compareBody = null!;
     private StackPanel _flagBody = null!;
@@ -100,12 +121,18 @@ public partial class MainWindow
         toolbar.Children.Add(ChartButton("Mês", "month", OnChartPeriodClick, _periodButtons));
         toolbar.Children.Add(ChartButton("12 meses", "12m", OnChartPeriodClick, _periodButtons));
         toolbar.Children.Add(ChartButton("Perfil por hora", "profile", OnChartPeriodClick, _periodButtons));
+        // 13.18: "Tempo real" é um modo do mesmo cartão (não entra em _periodButtons, que continua com 4)
+        _liveButton = ChartButton("Tempo real", "live", OnChartPeriodClick, _liveModeButtons);
+        toolbar.Children.Add(_liveButton);
         var separator = new Border { Width = 1, Height = 16, Margin = new Thickness(6, 0, 10, 0) };
         separator.SetResourceReference(Border.BackgroundProperty, "Line");
         _chartSeparator = separator;
         toolbar.Children.Add(separator);
         toolbar.Children.Add(ChartButton("Origem", "origin", OnChartColorClick, _colorButtons));
         toolbar.Children.Add(ChartButton("Intensidade", "intensity", OnChartColorClick, _colorButtons));
+        // 13.18: faixas do tempo real (só aparecem no modo "live", no lugar dos botões de cor)
+        foreach (var range in LiveChartMath.Ranges)
+            toolbar.Children.Add(ChartButton(range, range, OnLiveRangeClick, _liveRangeButtons));
         StyleChartButtons();
 
         _dailyTip = InsightText("", 12, "TextSecondary");
@@ -154,9 +181,22 @@ public partial class MainWindow
         var bottomGrid = new Grid();
         bottomGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         bottomGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        bottomGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         Grid.SetColumn(_sourceCard, 1);
         bottomGrid.Children.Add(flagCard);
         bottomGrid.Children.Add(_sourceCard);
+        // 13.18: rosca "Para onde vão os watts" (terceira coluna; segue a faixa do gráfico em tempo real)
+        _componentCard = NewInsightCard("Para onde vão os watts", out var componentBody, out _, null);
+        _componentCanvas = new Canvas { Width = 72, Height = 72, VerticalAlignment = VerticalAlignment.Center };
+        _componentLegend = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) };
+        var componentRow = new StackPanel { Orientation = Orientation.Horizontal };
+        componentRow.Children.Add(_componentCanvas);
+        componentRow.Children.Add(_componentLegend);
+        componentBody.Children.Add(componentRow);
+        _componentCard.Width = 380;
+        _componentCard.Margin = new Thickness(12, 8, 0, 0);
+        Grid.SetColumn(_componentCard, 2);
+        bottomGrid.Children.Add(_componentCard);
         BottomExtra.Children.Add(bottomGrid);
     }
 
@@ -246,10 +286,23 @@ public partial class MainWindow
     {
         foreach (var b in _periodButtons) b.Style = (Style)FindResource((string)b.Tag == _chartPeriod ? "AccentButton" : "SoftButton");
         foreach (var b in _colorButtons) b.Style = (Style)FindResource((string)b.Tag == _chartColor ? "AccentButton" : "SoftButton");
+        if (_liveButton is not null) _liveButton.Style = (Style)FindResource(_chartPeriod == "live" ? "AccentButton" : "SoftButton");
+        foreach (var b in _liveRangeButtons) b.Style = (Style)FindResource((string)b.Tag == _liveRange ? "AccentButton" : "SoftButton");
         // no perfil por hora não há origem/intensidade: os botões de cor saem de cena (a altura da barra de botões não muda)
-        var visibility = _chartPeriod == "profile" ? Visibility.Collapsed : Visibility.Visible;
-        foreach (var b in _colorButtons) b.Visibility = visibility;
-        if (_chartSeparator is not null) _chartSeparator.Visibility = visibility;
+        var colorVisibility = _chartPeriod is "profile" or "live" ? Visibility.Collapsed : Visibility.Visible;
+        foreach (var b in _colorButtons) b.Visibility = colorVisibility;
+        // no tempo real os botões de cor dão lugar às faixas (5m–24h); o separador fica, separando os modos das faixas
+        var liveVisibility = _chartPeriod == "live" ? Visibility.Visible : Visibility.Collapsed;
+        foreach (var b in _liveRangeButtons) b.Visibility = liveVisibility;
+        if (_chartSeparator is not null) _chartSeparator.Visibility = _chartPeriod == "profile" ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void OnLiveRangeClick(string range)
+    {
+        if (_liveRange == range) return;
+        _liveRange = range;
+        StyleChartButtons();
+        _ = RefreshInsightsAsync();
     }
 
     private void OnChartPeriodClick(string period)
@@ -273,7 +326,12 @@ public partial class MainWindow
     private void UpdateChartLegend()
     {
         _chartLegend.Children.Clear();
-        if (_chartPeriod == "profile")
+        if (_chartPeriod == "live")
+        {
+            _chartLegend.Children.Add(LegendSquare("AccentText"));
+            _chartLegend.Children.Add(InsightText("Potência na tomada (W)", 12, "TextSecondary"));
+        }
+        else if (_chartPeriod == "profile")
         {
             _chartLegend.Children.Add(LegendSquare(NormalBarBrush));
             _chartLegend.Children.Add(InsightText("Média 30 dias", 12, "TextSecondary", 12));
@@ -479,6 +537,11 @@ public partial class MainWindow
     private async Task LoadChartDataAsync(DateTime now, double rate)
     {
         var today = now.Date;
+        if (_chartPeriod == "live")
+        {
+            await LoadLiveDataAsync(now);
+            return;
+        }
         if (_chartPeriod == "profile")
         {
             await LoadProfileDataAsync(now, rate);
@@ -553,6 +616,195 @@ public partial class MainWindow
         _dailySummary.Text = summary;
         DrawDailyChart();
     }
+
+    // ---------- 13.18: gráfico em tempo real e rosca "Para onde vão os watts" ----------
+    /// <summary>
+    /// Dados do gráfico em tempo real e da rosca por componente, na faixa escolhida (5m–24h).
+    /// Faixas curtas usam o buffer em memória (amostras a cada 2 s); as longas, o banco (1 registro/min).
+    /// Sem pontos no buffer curto, cai para o banco na mesma janela (o app recém-aberto também mostra algo).
+    /// A rosca usa as mesmas amostras da linha, no mesmo período. Sem dados, estado vazio — nunca valores inventados.
+    /// </summary>
+    private async Task LoadLiveDataAsync(DateTime now)
+    {
+        var span = LiveChartMath.RangeSpan(_liveRange);
+        var from = now - span;
+        IReadOnlyList<PowerSample> samples;
+        if (LiveChartMath.RangeUsesBuffer(_liveRange))
+        {
+            samples = _liveBuffer.Where(s => s.Timestamp.LocalDateTime >= from && s.Timestamp.LocalDateTime <= now).ToArray();
+            if (samples.Count < 2) samples = await _repo.GetRangeAsync(from, now);
+        }
+        else
+        {
+            samples = await _repo.GetRangeAsync(from, now);
+        }
+        _liveWindow = samples;
+        _liveFrom = from;
+        _liveTo = now;
+        _liveAverages = LiveChartMath.Averages(samples);
+        var (cpuEst, gpuEst) = ComponentEstimatedFlags();
+        _liveSlices = LiveChartMath.MakeSlices(_liveAverages, cpuEst, gpuEst);
+
+        _chartTitle.Text = "Potência na tomada em tempo real · " + LiveChartMath.RangeLabel(_liveRange);
+        if (samples.Count == 0)
+        {
+            _dailyTipDefault = "Sem dados ainda neste período.";
+            _dailySummary.Text = "";
+        }
+        else
+        {
+            var avg = samples.Average(s => s.Watts);
+            var peak = samples.Max(s => s.Watts);
+            _dailyTipDefault = "Média " + F(avg, "0") + " W · pico " + F(peak, "0") + " W no período.";
+            _dailySummary.Text = samples.Count + (samples.Count == 1 ? " registro" : " registros") + " · " + LiveChartMath.RangeLabel(_liveRange) + ".";
+        }
+        _dailyTip.Text = _dailyTipDefault;
+        DrawLiveChart();
+        DrawComponentDonut();
+    }
+
+    /// <summary>13.18: atualiza o gráfico em tempo real a cada 5 s (mesmo ritmo do painel), sem recarregar os outros cartões.</summary>
+    private async Task RefreshLiveChartsAsync()
+    {
+        if (!_wideLayout || !_insightsBuilt || _chartPeriod != "live") return;
+        await _insightsGate.WaitAsync();
+        try { await LoadLiveDataAsync(DateTime.Now); }
+        catch (Exception ex) { _insightsError = ex.Message; }
+        finally { _insightsGate.Release(); }
+    }
+
+    /// <summary>
+    /// Linha da potência na tomada (Polyline desenhada à mão, como os outros gráficos — sem biblioteca):
+    /// eixo Y em W (0 até o teto), eixo X em tempo relativo (terços da janela: -300s, -200s, -100s, 0s).
+    /// Com um ponto só, desenha um ponto; sem pontos, deixa o estado vazio do LoadLiveDataAsync.
+    /// </summary>
+    private void DrawLiveChart()
+    {
+        _dailyCanvas.Children.Clear();
+        _dailyLabels.Children.Clear();
+        var w = _dailyCanvas.ActualWidth;
+        var h = _dailyCanvas.ActualHeight;
+        if (_liveWindow.Count == 0 || w < 50 || h < 10) return;
+        var points = LiveChartMath.Downsample(_liveWindow);
+        var ticks = LiveChartMath.YTicks(points.Max(s => s.Watts));
+        var top = ticks[^1];
+        const double labelW = 34; // espaço para os rótulos do eixo Y (0 W, 20 W...)
+        var plotW = w - labelW;
+        var plotH = h - 4;
+        var spanSeconds = Math.Max(1, (_liveTo - _liveFrom).TotalSeconds);
+
+        foreach (var tick in ticks)
+        {
+            var y = plotH - tick / top * plotH;
+            var grid = new Line { X1 = labelW, X2 = w, Y1 = y, Y2 = y, StrokeThickness = 1, IsHitTestVisible = false };
+            grid.SetResourceReference(Shape.StrokeProperty, "Line");
+            _dailyCanvas.Children.Add(grid);
+            var label = InsightText(F(tick, "0") + " W", 10, "TextMuted");
+            Canvas.SetLeft(label, 0);
+            Canvas.SetTop(label, Math.Max(0, y - 6));
+            _dailyCanvas.Children.Add(label);
+        }
+
+        double X(DateTimeOffset ts) => labelW + (ts.LocalDateTime - _liveFrom).TotalSeconds / spanSeconds * plotW;
+        double Y(double watts) => plotH - watts / top * plotH;
+
+        if (points.Count == 1)
+        {
+            var dot = new Ellipse { Width = 5, Height = 5, IsHitTestVisible = false };
+            dot.SetResourceReference(Shape.FillProperty, "AccentText");
+            Canvas.SetLeft(dot, X(points[0].Timestamp) - 2.5);
+            Canvas.SetTop(dot, Y(points[0].Watts) - 2.5);
+            _dailyCanvas.Children.Add(dot);
+        }
+        else
+        {
+            var poly = new Polyline { StrokeThickness = 1.5, IsHitTestVisible = false };
+            poly.SetResourceReference(Shape.StrokeProperty, "AccentText");
+            poly.Points = new PointCollection(points.Select(s => new Point(X(s.Timestamp), Y(s.Watts))));
+            _dailyCanvas.Children.Add(poly);
+        }
+
+        foreach (var frac in new[] { 0.0, 1.0 / 3, 2.0 / 3, 1.0 })
+        {
+            var ago = TimeSpan.FromSeconds(spanSeconds * (1 - frac));
+            var label = InsightText(LiveChartMath.RelativeLabel(ago), 11, "TextMuted");
+            Canvas.SetLeft(label, Math.Min(labelW + frac * plotW, w - 34));
+            _dailyLabels.Children.Add(label);
+        }
+    }
+
+    /// <summary>
+    /// Rosca "Para onde vão os watts": mesma geometria da rosca por fonte (ArcTo, 72×72, primeira fatia no topo).
+    /// Fatias: Processador, Placa gráfica, Monitor, Restante, Perdas da fonte (média do período, W e % no tooltip).
+    /// Sem componentes registrados, mostra o estado vazio — nunca uma rosca zerada como se fosse dado.
+    /// </summary>
+    private void DrawComponentDonut()
+    {
+        _componentCanvas.Children.Clear();
+        _componentLegend.Children.Clear();
+        if (_liveSlices.Count == 0)
+        {
+            _componentLegend.Children.Add(InsightText("Sem dados ainda neste período.", 12, "TextMuted"));
+            return;
+        }
+
+        const double outer = 36, inner = 21, center = 36;
+        static Point P(double radius, double degrees) =>
+            new(center + radius * Math.Cos(degrees * Math.PI / 180), center + radius * Math.Sin(degrees * Math.PI / 180));
+
+        var start = -90.0; // a primeira fatia começa no topo, no sentido horário
+        for (var i = 0; i < _liveSlices.Count; i++)
+        {
+            var slice = _liveSlices[i];
+            var brush = new SolidColorBrush(ComponentPalette[i % ComponentPalette.Length]);
+            brush.Freeze();
+            var sweep = Math.Min(359.99, slice.Percent / 100.0 * 360.0);
+            if (sweep > 0.05)
+            {
+                var geometry = new StreamGeometry();
+                using (var ctx = geometry.Open())
+                {
+                    ctx.BeginFigure(P(outer, start), true, true);
+                    ctx.ArcTo(P(outer, start + sweep), new Size(outer, outer), 0, sweep > 180, SweepDirection.Clockwise, true, false);
+                    ctx.LineTo(P(inner, start + sweep), true, false);
+                    ctx.ArcTo(P(inner, start), new Size(inner, inner), 0, sweep > 180, SweepDirection.Counterclockwise, true, false);
+                }
+                geometry.Freeze();
+                _componentCanvas.Children.Add(new System.Windows.Shapes.Path
+                {
+                    Data = geometry,
+                    Fill = brush,
+                    ToolTip = $"{slice.Name}: média {F(slice.Watts, "0")} W ({F(slice.Percent, "0")}%)"
+                });
+            }
+            start += slice.Percent / 100.0 * 360.0;
+
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 1, 0, 1) };
+            row.Children.Add(LegendSquare(brush));
+            var name = InsightText(slice.Name, 12, "TextPrimary", 8, true);
+            name.TextTrimming = TextTrimming.CharacterEllipsis;
+            name.MaxWidth = 170;
+            row.Children.Add(name);
+            row.Children.Add(InsightText($"{F(slice.Watts, "0")} W · {F(slice.Percent, "0")}%", 12, "TextSecondary"));
+            _componentLegend.Children.Add(row);
+        }
+    }
+
+    /// <summary>
+    /// 13.18: CPU/GPU são "(estimativa)" quando a fonte do valor começa por "estimado" (mesma regra do diagnóstico).
+    /// Vale o breakdown ao vivo; sem ele, o dos fatos do diagnóstico; sem nenhum dos dois, estimado (o caso comum:
+    /// sem sensor de potência, o valor vem de uso × TDP).
+    /// </summary>
+    private (bool Cpu, bool Gpu) ComponentEstimatedFlags()
+    {
+        var b = _snapshot?.Breakdown;
+        var cpuSrc = b?.CpuSource ?? _lastFacts?.CpuSource;
+        var gpuSrc = b?.GpuSource ?? _lastFacts?.GpuSource;
+        return (IsEstimatedSource(cpuSrc), IsEstimatedSource(gpuSrc));
+    }
+
+    private static bool IsEstimatedSource(string? source) =>
+        source is null || source.StartsWith("estimado", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Perfil por hora: média de cada hora do dia nos 30 dias anteriores a hoje (só o tempo com registro em cada hora)
@@ -652,6 +904,11 @@ public partial class MainWindow
         if (!_insightsBuilt) return;
         _dailyCanvas.Children.Clear();
         _dailyLabels.Children.Clear();
+        if (_chartPeriod == "live")
+        {
+            DrawLiveChart();
+            return;
+        }
         if (_chartPeriod == "profile")
         {
             DrawProfileChart();

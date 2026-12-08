@@ -266,6 +266,12 @@ public partial class MainWindow : Window
         _snapshot = s;
         _lastOrigin = s.Origin;
         _lastWatts = s.TotalWatts;
+        // 13.18: amostras ao vivo para o gráfico em tempo real (faixas curtas) e a rosca por componente
+        var liveBreakdown = s.Breakdown;
+        _liveBuffer.Add(new PowerSample(new DateTimeOffset(s.Timestamp), s.TotalWatts, 2, s.Origin, s.SourceName,
+            liveBreakdown?.CpuW, liveBreakdown?.GpuW, liveBreakdown?.RestW, liveBreakdown?.LossW,
+            null, null, null, s.OnBattery, liveBreakdown?.ScreenW, s.InternalWatts));
+        if (_liveBuffer.Count > 1500) _liveBuffer.RemoveRange(0, _liveBuffer.Count - 1500);
         _liveWatts[GeneralId] = s.TotalWatts;
         foreach (var status in s.Plugs) _liveWatts[status.Plug.Id] = status.Watts;
 
@@ -486,6 +492,8 @@ public partial class MainWindow : Window
             UpdateWidget();
             UpdateNote();
             await RefreshHistoryAsync();
+            // 13.18: o gráfico em tempo real acompanha o tick de 5 s do painel (só no modo "live")
+            if (_wideLayout && _chartPeriod == "live") _ = RefreshLiveChartsAsync();
         }
         catch (Exception ex)
         {

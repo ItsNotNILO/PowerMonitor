@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Net.Http;
@@ -1733,6 +1733,121 @@ public partial class MainWindow
                 roleOtherDialog.TryBuild(out var builtOther, out _) && builtOther.Role == PlugRoles.Other && !builtOther.MeasuresPc
                 && rolePcDialog.TryBuild(out var builtPc, out _) && builtPc.Role == PlugRoles.Pc && builtPc.MeasuresPc);
 
+            // ----- 13.18: gráfico em tempo real e rosca "Para onde vão os watts" -----
+            // matemática pura (mesma cobertura do harness, sem depender de hardware)
+            Check("tempo real: 7 faixas (5m a 24h); as curtas usam o buffer em memória e as longas o banco",
+                LiveChartMath.Ranges.Length == 7 && LiveChartMath.RangeSpan("5m") == TimeSpan.FromMinutes(5)
+                && LiveChartMath.RangeSpan("24h") == TimeSpan.FromHours(24)
+                && LiveChartMath.RangeUsesBuffer("5m") && LiveChartMath.RangeUsesBuffer("30m") && !LiveChartMath.RangeUsesBuffer("1h"),
+                string.Join(",", LiveChartMath.Ranges));
+
+            var dsMany = Enumerable.Range(0, 500).Select(i => new PowerSample(
+                new DateTimeOffset(new DateTime(2026, 12, 7, 10, 0, 0).AddSeconds(i * 60)), 100, 60, PowerOrigin.Estimated, "teste",
+                CpuW: 40, GpuW: 30, RestW: 20, LossW: 10)).ToArray();
+            var dsDown = LiveChartMath.Downsample(dsMany);
+            Check("tempo real: downsample reduz 500 pontos para 200 sem mudar a média",
+                dsDown.Count == 200 && dsDown.All(s => Math.Abs(s.Watts - 100) < 1e-9) && Math.Abs((dsDown[0].CpuW ?? -1) - 40) < 1e-9,
+                dsDown.Count + " baldes");
+
+            var compDay = new DateTime(2026, 12, 7, 10, 0, 0);
+            var compSamples = new[]
+            {
+                new PowerSample(new DateTimeOffset(compDay), 120, 60, PowerOrigin.Estimated, "teste", CpuW: 50, GpuW: 30, RestW: 20, LossW: 10, ScreenW: 15),
+                new PowerSample(new DateTimeOffset(compDay.AddMinutes(1)), 100, 60, PowerOrigin.Estimated, "teste", CpuW: 30, GpuW: null, RestW: null, LossW: 5, ScreenW: null),
+                new PowerSample(new DateTimeOffset(compDay.AddMinutes(2)), 110, 60, PowerOrigin.Measured, "teste"),
+                new PowerSample(new DateTimeOffset(compDay.AddMinutes(3)), 90, 60, PowerOrigin.Estimated, "teste", CpuW: 40, GpuW: 20, RestW: 10, LossW: 5, ScreenW: 5, InternalWatts: 8),
+            };
+            var compAvg = LiveChartMath.Averages(compSamples);
+            var compSlices = LiveChartMath.MakeSlices(compAvg, cpuEstimated: true, gpuEstimated: false);
+            Check("rosca por componente: médias ignoram registros sem o componente e as fatias somam 100",
+                Math.Abs((compAvg.CpuW ?? -1) - 40) < 1e-9 && Math.Abs((compAvg.GpuW ?? -1) - 25) < 1e-9 && Math.Abs((compAvg.RestW ?? -1) - 19) < 1e-9
+                && compSlices.Count == 5 && Math.Abs(compSlices.Sum(s => s.Percent) - 100) < 1e-6,
+                "cpu " + F(compAvg.CpuW ?? -1, "0.0") + " gpu " + F(compAvg.GpuW ?? -1, "0.0") + " rest " + F(compAvg.RestW ?? -1, "0.0"));
+            Check("rosca por componente: '(estimativa)' só onde o valor é estimado; sem componentes não há fatias",
+                compSlices[0].Name == "Processador (estimativa)" && compSlices[1].Name == "Placa gráfica"
+                && LiveChartMath.MakeSlices(new ComponentAverages(null, null, null, null, null), true, true).Count == 0
+                && !LiveChartMath.Averages(new[] { new PowerSample(new DateTimeOffset(compDay), 100, 60, PowerOrigin.Measured, "teste") }).HasAny,
+                compSlices[0].Name + " / " + compSlices[1].Name);
+
+            // modo "Tempo real": botões e troca de modo (mesmo cartão do gráfico, sem altura nova)
+            _chartPeriod = "live";
+            StyleChartButtons();
+            UpdateChartLegend();
+            await RefreshInsightsAsync();
+            UpdateLayout();
+            Check("tempo real: modo e 7 botões de faixa no mesmo cartão do gráfico; no modo, as faixas aparecem e os botões de cor somem",
+                _periodButtons.Count == 4 && _liveRangeButtons.Count == 7 && _liveButton is not null
+                && _liveRangeButtons.All(b => b.Visibility == Visibility.Visible) && _colorButtons.All(b => b.Visibility == Visibility.Collapsed)
+                && _chartTitle.Text.StartsWith("Potência na tomada em tempo real", StringComparison.Ordinal),
+                _liveRangeButtons.Count + " faixas, título: " + _chartTitle.Text + (_insightsError is null ? "" : ", erro: " + _insightsError));
+
+            // caminho do buffer: 5 amostras medidas sem componentes, nos últimos 4 min
+            var bufBase = DateTime.Now.AddMinutes(-4);
+            var bufTimes = Enumerable.Range(0, 5).Select(i => bufBase.AddSeconds(i * 30)).ToArray();
+            for (var i = 0; i < bufTimes.Length; i++)
+                _liveBuffer.Add(new PowerSample(new DateTimeOffset(bufTimes[i]), 100 + i * 5, 2, PowerOrigin.Measured, "teste"));
+            _liveRange = "5m";
+            await RefreshInsightsAsync();
+            UpdateLayout();
+            var livePoly = _dailyCanvas.Children.OfType<System.Windows.Shapes.Polyline>().FirstOrDefault();
+            Check("tempo real: a linha desenha os pontos do buffer (5 min) com as amostras semeadas",
+                livePoly is not null && livePoly.Points.Count >= 5 && _liveWindow.Count(s => bufTimes.Contains(s.Timestamp.LocalDateTime)) == 5,
+                (livePoly?.Points.Count ?? 0) + " pontos, " + _liveWindow.Count + " amostras na janela");
+
+            // caminho do banco: 4 registros estimados com componentes (2h, 1h, 30min e 4min atrás)
+            var repoNow = DateTime.Now;
+            var repoSeeds = new[]
+            {
+                new PowerSample(new DateTimeOffset(repoNow.AddHours(-2)), 120, 60, PowerOrigin.Estimated, "teste", CpuW: 50, GpuW: 30, RestW: 20, LossW: 10, TariffRsKwh: 2.0),
+                new PowerSample(new DateTimeOffset(repoNow.AddHours(-1)), 110, 60, PowerOrigin.Estimated, "teste", CpuW: 40, GpuW: 25, RestW: 15, LossW: 8, TariffRsKwh: 2.0),
+                new PowerSample(new DateTimeOffset(repoNow.AddMinutes(-30)), 100, 60, PowerOrigin.Estimated, "teste", CpuW: 30, GpuW: 20, RestW: 10, LossW: 6, TariffRsKwh: 2.0),
+                new PowerSample(new DateTimeOffset(repoNow.AddMinutes(-4)), 130, 60, PowerOrigin.Estimated, "teste", CpuW: 20, GpuW: 15, RestW: 5, LossW: 4, TariffRsKwh: 2.0),
+            };
+            foreach (var s in repoSeeds) await _repo.AddAsync(s);
+            _liveBuffer.Clear(); // sem buffer, o 24h vem do banco
+            _liveRange = "24h";
+            await RefreshInsightsAsync();
+            UpdateLayout();
+            var win24 = _liveWindow;
+            var slices24 = _liveSlices;
+            var donutPaths24 = _componentCanvas.Children.OfType<System.Windows.Shapes.Path>().ToList();
+            var legend24 = string.Join(" | ", _componentLegend.Children.OfType<StackPanel>().SelectMany(sp => sp.Children.OfType<TextBlock>()).Select(tb => tb.Text));
+            var tip24 = donutPaths24.Count > 0 ? donutPaths24[0].ToolTip?.ToString() ?? "" : "";
+            Check("rosca por componente: as fatias do banco somam 100, a legenda mostra W e % e o tooltip tem média em W e %",
+                slices24.Count >= 4 && Math.Abs(slices24.Sum(s => s.Percent) - 100) < 1e-6 && donutPaths24.Count == slices24.Count
+                && legend24.Contains(F(slices24[0].Percent, "0") + "%", StringComparison.Ordinal) && legend24.Contains("W ·", StringComparison.Ordinal)
+                && tip24.Contains("W", StringComparison.Ordinal) && tip24.Contains("%", StringComparison.Ordinal),
+                legend24 + " || " + tip24);
+            var earliest24 = win24.Count > 0 ? win24.Min(s => s.Timestamp.LocalDateTime) : DateTime.Now;
+            _liveRange = "5m";
+            await RefreshInsightsAsync();
+            UpdateLayout();
+            var win5 = _liveWindow;
+            Check("tempo real: trocar a faixa muda a janela (24h tem amostras de 2h atrás; 5m só dos últimos 5 min)",
+                win24.Count >= 4 && earliest24 <= repoNow.AddHours(-1.5) && win5.Count >= 1
+                && win5.All(s => s.Timestamp.LocalDateTime >= DateTime.Now.AddMinutes(-6)),
+                "24h: " + win24.Count + " amostras desde " + earliest24.ToString("HH:mm", Pt) + "; 5m: " + win5.Count + " amostras");
+
+            // estado vazio da rosca (desenho direto, sem depender do banco): nenhuma fatia, só a mensagem
+            _liveSlices = Array.Empty<ComponentSlice>();
+            DrawComponentDonut();
+            var emptyPaths = _componentCanvas.Children.OfType<System.Windows.Shapes.Path>().Count();
+            var emptyText = string.Join(" ", _componentLegend.Children.OfType<TextBlock>().Select(tb => tb.Text));
+            Check("rosca por componente: sem componentes registrados, mostra 'Sem dados ainda neste período.' e não desenha fatias",
+                emptyPaths == 0 && emptyText.Contains("Sem dados ainda neste período.", StringComparison.Ordinal),
+                emptyText);
+            var (cpuEst, gpuEst) = ComponentEstimatedFlags();
+            _liveSlices = LiveChartMath.MakeSlices(_liveAverages, cpuEst, gpuEst);
+            DrawComponentDonut();
+
+            // volta ao modo normal e limpa as amostras semeadas no buffer
+            _liveBuffer.RemoveAll(s => s.Source == "teste");
+            _chartPeriod = "30d";
+            _liveRange = "5m";
+            StyleChartButtons();
+            UpdateChartLegend();
+            await RefreshInsightsAsync();
+
             // ----- Etapa 4a: diagnostico do historico da tomada -----
             var histCanned = new CannedRawSource();
             var histDialog = new HistoryDialog(histCanned, "Ryzen-PC");
@@ -1793,25 +1908,25 @@ public partial class MainWindow
                 buyOpened.Count > 2 ? buyOpened[2] : "(nada aberto)");
 
             // ----- 13.16: atualizador automático (GitHub Releases; os testes usam HTTP de mentira, nunca tocam na rede) -----
-            Check("atualizador: versão 13.17.1 é mais nova que a atual 13.17.0",
-                UpdateChecker.IsNewer(new Version(13, 17, 1), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão igual (13.17.0) não é atualização",
+            Check("atualizador: versão 13.18.1 é mais nova que a atual 13.18.0",
+                UpdateChecker.IsNewer(new Version(13, 18, 1), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão igual (13.18.0) não é atualização",
+                !UpdateChecker.IsNewer(new Version(13, 18, 0), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão mais antiga (13.17.0) não é atualização",
                 !UpdateChecker.IsNewer(new Version(13, 17, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão mais antiga (13.16.0) não é atualização",
-                !UpdateChecker.IsNewer(new Version(13, 16, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: a tag 'v13.17.0' é lida como 13.17.0",
-                UpdateChecker.TryParseVersion("v13.17.0", out var tagV) && tagV == new Version(13, 17, 0));
-            Check("atualizador: a tag '13.17' (sem patch) é lida como 13.17",
-                UpdateChecker.TryParseVersion("13.17", out var tag2) && tag2.Major == 13 && tag2.Minor == 17);
+            Check("atualizador: a tag 'v13.18.0' é lida como 13.18.0",
+                UpdateChecker.TryParseVersion("v13.18.0", out var tagV) && tagV == new Version(13, 18, 0));
+            Check("atualizador: a tag '13.18' (sem patch) é lida como 13.18",
+                UpdateChecker.TryParseVersion("13.18", out var tag2) && tag2.Major == 13 && tag2.Minor == 18);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
-            var releaseJson = "{\"tag_name\":\"v13.17.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.17.0/PowerMonitor-Setup.exe\"}]}";
+            var releaseJson = "{\"tag_name\":\"v13.18.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.18.0/PowerMonitor-Setup.exe\"}]}";
             Check("atualizador: o JSON da release traz a versão e o link do Setup.exe",
                 UpdateChecker.TryParseRelease(releaseJson, out var relV, out var relUrl)
-                && relV == new Version(13, 17, 0)
-                && relUrl == "https://github.com/x/y/releases/download/v13.17.0/PowerMonitor-Setup.exe",
+                && relV == new Version(13, 18, 0)
+                && relUrl == "https://github.com/x/y/releases/download/v13.18.0/PowerMonitor-Setup.exe",
                 relUrl ?? "(sem link)");
-            var releaseNoAsset = "{\"tag_name\":\"v13.17.0\",\"assets\":[]}";
+            var releaseNoAsset = "{\"tag_name\":\"v13.18.0\",\"assets\":[]}";
             Check("atualizador: release sem o Setup.exe não tem link para baixar",
                 UpdateChecker.TryParseRelease(releaseNoAsset, out _, out var noUrl) && noUrl is null);
             using var offlineClient = new HttpClient(new ThrowingHandler());

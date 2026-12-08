@@ -20,11 +20,11 @@ public static class UpdateChecker
     public const string GitHubOwner = "ItsNotNILO";
     public const string GitHubRepo = "PowerMonitor";
 
-    /// <summary>Versão desta instalação, comparável por número (a tag da release usa o mesmo formato: v13.23.0).</summary>
-    public static readonly Version CurrentVersion = new(13, 23, 0);
+    /// <summary>Versão desta instalação, comparável por número (a tag da release usa o mesmo formato: v13.24.0).</summary>
+    public static readonly Version CurrentVersion = new(13, 24, 0);
 
     /// <summary>Versão para mostrar na tela (rodapé, avisos de atualização).</summary>
-    public const string DisplayVersion = "13.23";
+    public const string DisplayVersion = "13.24";
 
     /// <summary>Nome do instalador anexado a cada release no GitHub.</summary>
     public const string SetupFileName = "PowerMonitor-Setup.exe";
@@ -32,7 +32,7 @@ public static class UpdateChecker
     /// <summary>URL da última release no GitHub (API pública, sem login).</summary>
     public static string LatestReleaseUrl => $"https://api.github.com/repos/{GitHubOwner}/{GitHubRepo}/releases/latest";
 
-    /// <summary>Lê uma tag de release ("v13.23.0" ou "13.23.0"; "13.23" vira 13.23.0). Devolve false para tags inválidas.</summary>
+    /// <summary>Lê uma tag de release ("v13.24.0" ou "13.24.0"; "13.24" vira 13.24.0). Devolve false para tags inválidas.</summary>
     public static bool TryParseVersion(string? tag, out Version version)
     {
         version = new Version(0, 0);

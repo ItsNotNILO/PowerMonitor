@@ -28,7 +28,9 @@ public sealed record EngineSnapshot(
 /// <summary>
 /// Lê todas as tomadas cadastradas (em paralelo) e grava uma série de registros para cada uma, com o nome dela.
 /// Cada tomada tem uma função: "Mede o PC" (padrão) ou "Outro aparelho". Total = PC + outros aparelhos, sem contar em dobro:
-/// - alguma tomada "Mede o PC" responde: o PC é medido (soma dessas tomadas) e NÃO é estimado;
+/// - alguma tomada "Mede o PC" responde: o PC é medido (soma dessas tomadas); o total NÃO é estimado, mas o estimador
+///   roda no mesmo ciclo só para detalhar os componentes do PC, reescalados para o total medido (13.24), e o selo
+///   continua Medido — é isso que alimenta a rosca "Para onde vão os watts" no desktop medido;
 /// - nenhuma tomada "Mede o PC" responde (não existe, ou todas ficaram sem resposta): estima o PC escaneado, mesmo com
 ///   outros aparelhos medidos, e o total é o PC estimado mais os outros aparelhos que respondem.
 /// Estimado e medido ficam sempre em registros separados.
@@ -147,6 +149,10 @@ public sealed class MeasurementEngine
         var due = _runtimes.Values.Where(r => DateTime.UtcNow >= r.NextTryUtc).ToList();
         var results = await Task.WhenAll(due.Select(async r => (Runtime: r, Reading: await SafeReadAsync(r.Source, ct))));
 
+        // Atualiza o estado das tomadas e guarda as leituras que responderam; a gravação nos agregadores
+        // acontece depois de decidir o ramo, porque no ramo medido a leitura da tomada do PC ganha o
+        // breakdown reescalado (13.24) antes de entrar no agregador.
+        var successful = new List<(PlugRuntime Runtime, PowerReading Reading)>();
         foreach (var (runtime, reading) in results)
         {
             if (reading is not null)
@@ -154,8 +160,7 @@ public sealed class MeasurementEngine
                 runtime.Failures = 0;
                 runtime.Online = true;
                 runtime.LastWatts = reading.Watts;
-                var closed = runtime.Aggregator.Add(reading with { Timestamp = now }, runtime.Config.Name);
-                if (closed is not null) await PersistAsync(closed with { PlugId = runtime.Config.Id, PlugName = runtime.Config.Name });
+                successful.Add((runtime, reading));
             }
             else
             {
@@ -174,13 +179,37 @@ public sealed class MeasurementEngine
             .ToList();
 
         var answering = statuses.Where(s => s.Online && s.Watts is not null).ToList();
-        if (answering.Any(s => s.Plug.MeasuresPc))
+        var pcMeasured = answering.Any(s => s.Plug.MeasuresPc);
+        PowerBreakdown? breakdown = null;
+        PlugRuntime? firstPcRuntime = null;
+        double? monitorWatts = null;
+        if (pcMeasured)
         {
-            // o PC está numa tomada: total = tomadas do PC + tomadas de outros aparelhos que respondem (o PC não é estimado)
+            // o PC está numa tomada: o total é a soma das tomadas do PC + outros aparelhos que respondem.
+            // O total continua sendo o medido; o estimador roda só para detalhar os componentes do PC.
             _pcFailedLoops = 0;
-            var monitorWatts = await AddMonitorAsync(now, onBattery: false);
+            var measuredPcWatts = answering.Where(s => s.Plug.MeasuresPc).Sum(s => s.Watts!.Value);
+            breakdown = await ReadMeasuredBreakdownAsync(measuredPcWatts, ct);
+            monitorWatts = await AddMonitorAsync(now, onBattery: false);
+            firstPcRuntime = successful.FirstOrDefault(x => x.Runtime.Config.MeasuresPc).Runtime;
+        }
+
+        foreach (var (runtime, reading) in successful)
+        {
+            // 13.24: o breakdown do PC inteiro vai só para a primeira tomada do PC que respondeu (na ordem
+            // das tomadas cadastradas) — anexar a cada uma contaria os componentes em dobro nas médias da
+            // rosca. As outras tomadas do PC e os outros aparelhos entram sem breakdown, como antes.
+            var withBreakdown = runtime == firstPcRuntime && breakdown is not null
+                ? reading with { Timestamp = now, Breakdown = breakdown }
+                : reading with { Timestamp = now };
+            var closed = runtime.Aggregator.Add(withBreakdown, runtime.Config.Name);
+            if (closed is not null) await PersistAsync(closed with { PlugId = runtime.Config.Id, PlugName = runtime.Config.Name });
+        }
+
+        if (pcMeasured)
+        {
             var total = answering.Sum(s => s.Watts!.Value) + (monitorWatts ?? 0);
-            return new EngineSnapshot(now, statuses, total, PowerOrigin.Measured, null, "Tomadas",
+            return new EngineSnapshot(now, statuses, total, PowerOrigin.Measured, breakdown, "Tomadas",
                 EstimatedMonitorWatts: monitorWatts);
         }
 
@@ -193,6 +222,23 @@ public sealed class MeasurementEngine
         // há tomada do PC, mas nenhuma responde: espera algumas falhas seguidas antes de passar a estimar o PC
         _pcFailedLoops++;
         return _pcFailedLoops >= _failuresBeforeOffline ? await EstimateAsync(now, statuses, ct) : null;
+    }
+
+    /// <summary>
+    /// 13.24: no ramo medido, roda o estimador no mesmo ciclo e reescala o breakdown estimado para o total
+    /// medido do PC (o total continua sendo o medido; o selo continua Medido). Null = o estimador falhou,
+    /// devolveu null ou não há o que reescalar — o snapshot sai com Breakdown null, como antes (rosca vazia,
+    /// sem regressão). O monitor estimado (13.8) fica fora do reescalonamento: a rosca é dos componentes do PC.
+    /// </summary>
+    private async Task<PowerBreakdown?> ReadMeasuredBreakdownAsync(double measuredPcWatts, CancellationToken ct)
+    {
+        PowerReading? estimated;
+        try { estimated = await _estimator.ReadAsync(ct); }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested) { return null; } // estourou o tempo: sem breakdown neste ciclo
+        catch (OperationCanceledException) { throw; }
+        catch { return null; } // o estimador falhou: o medido continua valendo, sem componentes
+        if (estimated is null) return null;
+        return MeasuredBreakdown.Rescale(measuredPcWatts, estimated);
     }
 
     private async Task<PowerReading?> SafeReadAsync(IPowerSource source, CancellationToken ct)

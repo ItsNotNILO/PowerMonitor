@@ -1910,25 +1910,25 @@ public partial class MainWindow
 
             // ----- 13.16: atualizador automático (GitHub Releases; os testes usam HTTP de mentira, nunca tocam na rede) -----
             // 13.19: verificação em toda abertura + a cada 4 h com o app rodando (a decisão é UpdateSchedule.ShouldCheck).
-            Check("atualizador: versão 13.23.1 é mais nova que a atual 13.23.0",
-                UpdateChecker.IsNewer(new Version(13, 23, 1), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão igual (13.23.0) não é atualização",
+            Check("atualizador: versão 13.24.1 é mais nova que a atual 13.24.0",
+                UpdateChecker.IsNewer(new Version(13, 24, 1), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão igual (13.24.0) não é atualização",
+                !UpdateChecker.IsNewer(new Version(13, 24, 0), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão mais antiga (13.23.0) não é atualização",
                 !UpdateChecker.IsNewer(new Version(13, 23, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão mais antiga (13.22.0) não é atualização",
-                !UpdateChecker.IsNewer(new Version(13, 22, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: a tag 'v13.23.0' é lida como 13.23.0",
-                UpdateChecker.TryParseVersion("v13.23.0", out var tagV) && tagV == new Version(13, 23, 0));
-            Check("atualizador: a tag '13.23' (sem patch) é lida como 13.23",
-                UpdateChecker.TryParseVersion("13.23", out var tag2) && tag2.Major == 13 && tag2.Minor == 23);
+            Check("atualizador: a tag 'v13.24.0' é lida como 13.24.0",
+                UpdateChecker.TryParseVersion("v13.24.0", out var tagV) && tagV == new Version(13, 24, 0));
+            Check("atualizador: a tag '13.24' (sem patch) é lida como 13.24",
+                UpdateChecker.TryParseVersion("13.24", out var tag2) && tag2.Major == 13 && tag2.Minor == 24);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
-            var releaseJson = "{\"tag_name\":\"v13.23.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.23.0/PowerMonitor-Setup.exe\"}]}";
+            var releaseJson = "{\"tag_name\":\"v13.24.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.24.0/PowerMonitor-Setup.exe\"}]}";
             Check("atualizador: o JSON da release traz a versão e o link do Setup.exe",
                 UpdateChecker.TryParseRelease(releaseJson, out var relV, out var relUrl)
-                && relV == new Version(13, 23, 0)
-                && relUrl == "https://github.com/x/y/releases/download/v13.23.0/PowerMonitor-Setup.exe",
+                && relV == new Version(13, 24, 0)
+                && relUrl == "https://github.com/x/y/releases/download/v13.24.0/PowerMonitor-Setup.exe",
                 relUrl ?? "(sem link)");
-            var releaseNoAsset = "{\"tag_name\":\"v13.23.0\",\"assets\":[]}";
+            var releaseNoAsset = "{\"tag_name\":\"v13.24.0\",\"assets\":[]}";
             Check("atualizador: release sem o Setup.exe não tem link para baixar",
                 UpdateChecker.TryParseRelease(releaseNoAsset, out _, out var noUrl) && noUrl is null);
             using var offlineClient = new HttpClient(new ThrowingHandler());
@@ -2461,6 +2461,74 @@ public partial class MainWindow
             _settings = savedSettings22;
             await LoadBillComparisonAsync();
             StyleChartButtons();
+
+            // ----- 13.24: rosca "Para onde vão os watts" no desktop medido por tomada -----
+            // matemática pura + caminho dos dados (mesma cobertura do harness, sem depender de hardware):
+            // o breakdown estimado é reescalado para o total medido e anexado à leitura medida.
+            var t0_24 = new DateTime(2026, 12, 8, 10, 0, 0);
+            var estMedido24 = WallPowerCalculator.Compute(t0_24, 60, "estimado (uso x TDP)", 40, "estimado (GPU sem sensor)", 20, 0.8);
+            var rescaled24 = MeasuredBreakdown.Rescale(300, estMedido24);
+            Check("rosca no medido: reescala soma o total medido (parede estimada 150 W → medido 300 W, fator 2)",
+                rescaled24 is not null
+                && Math.Abs(rescaled24.CpuW - 120) < 1e-9 && Math.Abs(rescaled24.GpuW - 80) < 1e-9
+                && Math.Abs(rescaled24.RestW - 40) < 1e-9 && Math.Abs(rescaled24.LossW - 60) < 1e-9
+                && Math.Abs(rescaled24.CpuW + rescaled24.GpuW + rescaled24.RestW + rescaled24.LossW + rescaled24.ScreenW + rescaled24.ChargeW - 300) < 1e-9,
+                "cpu " + F(rescaled24?.CpuW ?? -1, "0.0") + " gpu " + F(rescaled24?.GpuW ?? -1, "0.0") + " perda " + F(rescaled24?.LossW ?? -1, "0.0"));
+            var rescaledLow24 = MeasuredBreakdown.Rescale(100, estMedido24);
+            Check("rosca no medido: LossW é o resíduo (medido − componentes reescalados) e as fatias somam o medido",
+                rescaledLow24 is not null
+                && Math.Abs(rescaledLow24.LossW - (100 - (rescaledLow24.CpuW + rescaledLow24.GpuW + rescaledLow24.RestW + rescaledLow24.ScreenW + rescaledLow24.ChargeW))) < 1e-9
+                && Math.Abs(rescaledLow24.CpuW + rescaledLow24.GpuW + rescaledLow24.RestW + rescaledLow24.LossW + rescaledLow24.ScreenW + rescaledLow24.ChargeW - 100) < 1e-9
+                && Math.Abs(rescaledLow24.CpuW - 40) < 1e-9,
+                "perda " + F(rescaledLow24?.LossW ?? -1, "0.00") + " W de 100 W medidos");
+            Check("rosca no medido: o breakdown reescalado preserva as fontes 'estimado' (é o que marca '(estimativa)')",
+                rescaled24 is not null && rescaled24.CpuSource == "estimado (uso x TDP)" && rescaled24.GpuSource == "estimado (GPU sem sensor)",
+                (rescaled24?.CpuSource ?? "") + " / " + (rescaled24?.GpuSource ?? ""));
+            var snapMedido24 = new EngineSnapshot(t0_24, Array.Empty<PlugStatus>(), 300, PowerOrigin.Measured, rescaled24, "Tomadas");
+            var aggMedido24 = new SampleAggregator(10);
+            aggMedido24.Add(new PowerReading(t0_24, 300, PowerOrigin.Measured, rescaled24), "Tomada");
+            aggMedido24.Add(new PowerReading(t0_24.AddSeconds(2), 300, PowerOrigin.Measured, rescaled24), "Tomada");
+            var sampleMedido24 = aggMedido24.Flush();
+            Check("rosca no medido: breakdown anexado à leitura medida e ao snapshot vai para a amostra gravada (origem Medido)",
+                snapMedido24.Origin == PowerOrigin.Measured && snapMedido24.Breakdown is not null && snapMedido24.TotalWatts == 300
+                && sampleMedido24 is { Origin: PowerOrigin.Measured } && Math.Abs(sampleMedido24.Watts - 300) < 1e-9
+                && Math.Abs((sampleMedido24.CpuW ?? -1) - 120) < 1e-9 && Math.Abs((sampleMedido24.GpuW ?? -1) - 80) < 1e-9
+                && Math.Abs((sampleMedido24.RestW ?? -1) - 40) < 1e-9 && Math.Abs((sampleMedido24.LossW ?? -1) - 60) < 1e-9,
+                "amostra: " + F(sampleMedido24?.Watts ?? -1, "0") + " W, cpu " + F(sampleMedido24?.CpuW ?? -1, "0.0"));
+            var avgMedido24 = sampleMedido24 is null
+                ? new ComponentAverages(null, null, null, null, null)
+                : LiveChartMath.Averages(new[] { sampleMedido24 });
+            var slicesMedido24 = LiveChartMath.MakeSlices(avgMedido24, cpuEstimated: true, gpuEstimated: true);
+            Check("rosca no medido: fatias do medido com '(estimativa)' em CPU/GPU e percentuais somando 100",
+                slicesMedido24.Count == 4 && slicesMedido24[0].Name == "Processador (estimativa)"
+                && slicesMedido24[1].Name == "Placa gráfica (estimativa)"
+                && Math.Abs(slicesMedido24.Sum(s => s.Percent) - 100) < 1e-6,
+                string.Join(" | ", slicesMedido24.Select(s => s.Name + " " + F(s.Percent, "0") + "%")));
+            var noBreakdown24 = new PowerReading(t0_24, 150, PowerOrigin.Estimated);
+            Check("rosca no medido: estimador sem breakdown → sem componentes (rosca vazia, sem regressão)",
+                MeasuredBreakdown.Rescale(300, noBreakdown24) is null);
+            var emptyAvg24 = LiveChartMath.Averages(new[] { new PowerSample(new DateTimeOffset(t0_24), 300, 60, PowerOrigin.Measured, "teste") });
+            var emptySlices24 = LiveChartMath.MakeSlices(emptyAvg24, true, true);
+            Check("rosca no medido: amostras medidas sem componentes → rosca vazia como hoje",
+                emptyAvg24.HasAny == false && emptySlices24.Count == 0);
+            var aggA24 = new SampleAggregator(10);
+            var aggB24 = new SampleAggregator(10);
+            aggA24.Add(new PowerReading(t0_24, 200, PowerOrigin.Measured, rescaled24), "Tomada A");
+            aggA24.Add(new PowerReading(t0_24.AddSeconds(2), 200, PowerOrigin.Measured, rescaled24), "Tomada A");
+            aggB24.Add(new PowerReading(t0_24, 100, PowerOrigin.Measured), "Tomada B");
+            aggB24.Add(new PowerReading(t0_24.AddSeconds(2), 100, PowerOrigin.Measured), "Tomada B");
+            var sampleA24 = aggA24.Flush();
+            var sampleB24 = aggB24.Flush();
+            var avgMulti24 = sampleA24 is null || sampleB24 is null
+                ? new ComponentAverages(null, null, null, null, null)
+                : LiveChartMath.Averages(new[] { sampleA24, sampleB24 });
+            Check("rosca no medido: duas tomadas no PC — o breakdown vai só para a primeira e a média não dobra",
+                Math.Abs((sampleA24?.CpuW ?? -1) - 120) < 1e-9 && sampleB24?.CpuW is null
+                && Math.Abs((avgMulti24.CpuW ?? -1) - 120) < 1e-9,
+                "tomada A cpu " + F(sampleA24?.CpuW ?? -1, "0.0") + ", média cpu " + F(avgMulti24.CpuW ?? -1, "0.0"));
+            var battEst24 = WallPowerCalculator.Compute(t0_24, 60, "estimado (uso x TDP)", 40, "estimado (GPU sem sensor)", 20, 0.8) with { OnBattery = true };
+            Check("rosca no medido: estimador na bateria não vira breakdown (a estimativa é de descarga, não de parede)",
+                MeasuredBreakdown.Rescale(300, battEst24) is null);
 
             // ----- Etapa 4b: recuperar o historico da tomada -----
             var recRepo = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-recuperar-" + Guid.NewGuid().ToString("N")[..8] + ".db"));

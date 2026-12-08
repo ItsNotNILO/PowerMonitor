@@ -4,7 +4,9 @@ namespace PowerMonitor.Core.Models;
 public enum PowerOrigin { Estimated, Measured }
 
 /// <summary>
-/// Detalhamento de uma leitura estimada (só existe quando a origem é Estimated).
+/// Detalhamento dos componentes do PC numa leitura. Na origem Estimated vem do estimador; na origem Measured
+/// é o breakdown estimado reescalado para o total medido (13.24) — as fatias continuam marcadas "(estimativa)"
+/// e o total continua sendo o medido. Null = sem detalhamento (a rosca fica vazia, como antes).
 /// ScreenW e ChargeW só existem no modo Notebook (0 no desktop). LossW é a perda na fonte/carregador:
 /// parede − (CPU + GPU + resto + tela + carga). Na bateria não há perda de carregador (LossW = 0) e Watts é 0
 /// quando o consumo na bateria não entra na conta — o consumo interno fica em InternalWatts, na leitura.

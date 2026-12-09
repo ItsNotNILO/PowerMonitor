@@ -12,8 +12,6 @@ public sealed record ComponentAverages(double? CpuW, double? GpuW, double? Scree
 public sealed record ComponentSlice(string Name, double Watts, double Percent, bool IsEstimated);
 
 /// <summary>Uma fatia da rosca por origem do gráfico em tempo real: nome ("Medido"/"Estimado"), energia em Wh e %.</summary>
-public sealed record OriginSlice(string Name, double Wh, double Percent);
-
 /// <summary>
 /// Matemática dos gráficos da 13.18 (tempo real + para onde vão os watts): pura, sem depender de UI.
 /// A rosca usa as colunas de componentes que o banco já grava por registro (cpu_w, gpu_w, screen_w, rest_w,
@@ -141,32 +139,6 @@ public static class LiveChartMath
     {
         var top = NiceMax(max);
         return new[] { 0, top / 4, top / 2, top * 3 / 4, top };
-    }
-
-    /// <summary>
-    /// Participação por origem no período (13.20, para a rosca "Circular" do gráfico em tempo real):
-    /// energia em Wh de cada origem — Wh = soma(Watts × IntervalSeconds) / 3600 — e % sobre o total.
-    /// Medido primeiro, Estimado depois; uma origem só é 100%. Sem energia no período (lista vazia, watts
-    /// zero ou intervalos zero), devolve vazio — nunca fatias zeradas. Amostras com energia não positiva
-    /// não entram na soma (não há watts negativos no motor, mas dado estranho não pode corromper a rosca).
-    /// </summary>
-    public static IReadOnlyList<OriginSlice> OriginShares(IReadOnlyList<PowerSample> samples)
-    {
-        var measuredWh = 0.0;
-        var estimatedWh = 0.0;
-        foreach (var s in samples)
-        {
-            var wh = s.Watts * s.IntervalSeconds / 3600.0;
-            if (wh <= 0) continue;
-            if (s.Origin == PowerOrigin.Measured) measuredWh += wh;
-            else estimatedWh += wh;
-        }
-        var total = measuredWh + estimatedWh;
-        if (total <= 0) return Array.Empty<OriginSlice>();
-        var slices = new List<OriginSlice>();
-        if (measuredWh > 0) slices.Add(new OriginSlice("Medido", measuredWh, measuredWh / total * 100));
-        if (estimatedWh > 0) slices.Add(new OriginSlice("Estimado", estimatedWh, estimatedWh / total * 100));
-        return slices;
     }
 
     /// <summary>

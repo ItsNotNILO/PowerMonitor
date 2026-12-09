@@ -148,14 +148,14 @@ public sealed record AppSettings
     /// <summary>Transparência do fundo do widget limitada a 0,20–1,00 (abaixo de 20% o fundo some e o cartão fica impossível de achar para clicar; o texto não é afetado).</summary>
     public double WidgetOpacityClamped => Math.Clamp(WidgetOpacity, 0.0, 1.0);
 
-    // Gráfico em tempo real (13.20): tipo do gráfico — "line" (linha, padrão), "bar" (barras) ou "donut" (rosca por origem).
+    // Gráfico em tempo real (13.20): tipo do gráfico — "line" (linha, padrão) ou "bar" (barras).
+    // O "donut" (rosca por origem) saiu na 13.24 Corrigido: quem tinha "donut" salvo cai para "line".
     public string LiveChartType { get; init; } = "line";
 
-    /// <summary>Tipo do gráfico em tempo real normalizado: "line", "bar" ou "donut" (qualquer outro valor vira "line").</summary>
+    /// <summary>Tipo do gráfico em tempo real normalizado: "line" ou "bar" (qualquer outro valor, incluindo o antigo "donut", vira "line").</summary>
     public string NormalizedLiveChartType => LiveChartType?.Trim().ToLowerInvariant() switch
     {
         "bar" => "bar",
-        "donut" => "donut",
         _ => "line"
     };
 
@@ -170,25 +170,10 @@ public sealed record AppSettings
         _ => "bar"
     };
 
-    // Cor da linha do tempo real (13.21): chaves de recurso do tema — todas existem nos dois temas (claro e
-    // escuro), então a cor se adapta ao tema. "AccentText" é o azul padrão (comportamento até a 13.20).
-    public static readonly string[] LiveLineColorKeys =
-        { "AccentText", "OkText", "WarnText", "ErrText", "HybridText", "BarRec" };
-
-    /// <summary>Cor da linha (e das barras) do gráfico em tempo real: a chave do recurso — padrão "AccentText".</summary>
+    // Cor da linha do tempo real (13.21): a escolha ficava salva aqui, mas as amostras de cor saíram da
+    // barra do tempo real na 13.24 Corrigido — o desenho usa sempre "AccentText" (o azul padrão). A chave
+    // continua no banco (live_line_color) para não perder o dado de quem escolheu, sem uso na UI.
     public string LiveLineColor { get; init; } = "AccentText";
-
-    /// <summary>Cor da linha normalizada: uma das chaves de LiveLineColorKeys (qualquer outro valor vira "AccentText").</summary>
-    public string NormalizedLiveLineColor => LiveLineColor?.Trim() switch
-    {
-        "AccentText" => "AccentText",
-        "OkText" => "OkText",
-        "WarnText" => "WarnText",
-        "ErrText" => "ErrText",
-        "HybridText" => "HybridText",
-        "BarRec" => "BarRec",
-        _ => "AccentText"
-    };
 
     /// <summary>Modo do aparelho normalizado: "auto", "desktop" ou "notebook" (qualquer outro valor vira "auto").</summary>
     public string NormalizedDeviceMode => DeviceMode?.Trim().ToLowerInvariant() switch

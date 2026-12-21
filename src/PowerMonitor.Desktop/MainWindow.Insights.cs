@@ -455,6 +455,10 @@ public partial class MainWindow
 
             // 5) 13.22: comparação com a conta importada (só com conta guardada)
             await LoadBillComparisonAsync();
+
+            // 6) rosca por componente: fora do tempo real ela também carrega (antes ficava em branco
+            // até abrir o gráfico ao vivo); no tempo real, o passo 1 já desenhou com as mesmas amostras.
+            if (_chartPeriod != "live") await LoadComponentDataAsync(now);
         }
         catch (Exception ex)
         {
@@ -762,10 +766,10 @@ public partial class MainWindow
     /// Sem pontos no buffer curto, cai para o banco na mesma janela (o app recém-aberto também mostra algo).
     /// A rosca usa as mesmas amostras da linha, no mesmo período. Sem dados, estado vazio — nunca valores inventados.
     /// </summary>
-    private async Task LoadLiveDataAsync(DateTime now)
+    /// <summary>Amostras da faixa ao vivo escolhida: buffer em memória nas faixas curtas, banco nas longas.</summary>
+    private async Task<IReadOnlyList<PowerSample>> GetLiveSamplesAsync(DateTime now)
     {
-        var span = LiveChartMath.RangeSpan(_liveRange);
-        var from = now - span;
+        var from = now - LiveChartMath.RangeSpan(_liveRange);
         IReadOnlyList<PowerSample> samples;
         if (LiveChartMath.RangeUsesBuffer(_liveRange))
         {
@@ -779,6 +783,25 @@ public partial class MainWindow
         _liveWindow = samples;
         _liveFrom = from;
         _liveTo = now;
+        return samples;
+    }
+
+    /// <summary>
+    /// Rosca por componente fora do gráfico em tempo real: mesma faixa ao vivo, sem mexer no cartão do gráfico.
+    /// Sem amostras com breakdown, desenha o estado vazio em vez de deixar o cartão em branco.
+    /// </summary>
+    private async Task LoadComponentDataAsync(DateTime now)
+    {
+        var samples = await GetLiveSamplesAsync(now);
+        _liveAverages = LiveChartMath.Averages(samples);
+        var (cpuEst, gpuEst) = ComponentEstimatedFlags();
+        _liveSlices = LiveChartMath.MakeSlices(_liveAverages, cpuEst, gpuEst);
+        DrawComponentDonut();
+    }
+
+    private async Task LoadLiveDataAsync(DateTime now)
+    {
+        var samples = await GetLiveSamplesAsync(now);
         _liveAverages = LiveChartMath.Averages(samples);
         var (cpuEst, gpuEst) = ComponentEstimatedFlags();
         _liveSlices = LiveChartMath.MakeSlices(_liveAverages, cpuEst, gpuEst);

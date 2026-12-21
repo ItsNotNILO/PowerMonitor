@@ -601,7 +601,7 @@ public partial class MainWindow : Window
 
     private async void OnPlugClick(object sender, RoutedEventArgs e)
     {
-        var dialog = new PlugsDialog(_settings.Plugs) { Owner = this };
+        var dialog = new PlugsDialog(_settings.Plugs, RestorePlugHistoryManuallyAsync) { Owner = this };
         if (dialog.ShowDialog() == true && dialog.Result is { } list)
         {
             _settings = _settings with { Plugs = list };
@@ -609,6 +609,7 @@ public partial class MainWindow : Window
             RebuildTabs();
             await RefreshAsync();
             await MaybeAskEstimatedMonitorAsync();
+            RequestHistoryCheck(); // tomada nova online: detecta o histórico e pergunta uma única vez
         }
     }
 
@@ -773,7 +774,7 @@ public partial class MainWindow : Window
             await RefreshAsync();
             if (welcome.OpenPlugDialog)
             {
-                var dialog = new PlugsDialog(_settings.Plugs) { Owner = this };
+                var dialog = new PlugsDialog(_settings.Plugs, RestorePlugHistoryManuallyAsync) { Owner = this };
                 if (dialog.ShowDialog() == true && dialog.Result is { } list)
                 {
                     _settings = _settings with { Plugs = list };
@@ -781,6 +782,7 @@ public partial class MainWindow : Window
                     RebuildTabs();
                     await RefreshAsync();
                     await MaybeAskEstimatedMonitorAsync();
+                    RequestHistoryCheck(); // tomada nova online: detecta o histórico e pergunta uma única vez
                 }
             }
             if (showTourAfter) StartTour();

@@ -16,7 +16,11 @@
     <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
       <Button x:Name="AddButton" Content="Adicionar" Style="{StaticResource SoftButton}" Margin="0,0,8,0" Click="OnAdd"/>
       <Button x:Name="EditButton" Content="Editar" Style="{StaticResource SoftButton}" Margin="0,0,8,0" Click="OnEdit"/>
-      <Button x:Name="RemoveButton" Content="Remover" Style="{StaticResource SoftButton}" Margin="0,0,8,0" Click="OnRemove"/>
+      <Button x:Name="RemoveButton" Content="Remover" Style="{StaticResource SoftButton}" Click="OnRemove"/>
+    </StackPanel>
+
+    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+      <Button x:Name="RestoreHistoryButton" Content="Restaurar histórico" Style="{StaticResource SoftButton}" Margin="0,0,8,0" Click="OnRestoreHistory"/>
       <Button x:Name="HistoryButton" Content="Diagnóstico do histórico" Style="{StaticResource SoftButton}" Click="OnHistory"/>
     </StackPanel>
 

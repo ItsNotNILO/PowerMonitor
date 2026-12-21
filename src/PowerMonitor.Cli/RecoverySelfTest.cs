@@ -3,12 +3,14 @@ using PowerMonitor.Core.Abstractions;
 using PowerMonitor.Core.Billing;
 using PowerMonitor.Core.Models;
 using PowerMonitor.Core.Plugs;
+using PowerMonitor.Core.Settings;
 using PowerMonitor.Data;
 
 /// <summary>
 /// Autoteste da recuperação do histórico da tomada (sem hardware e sem internet), com banco temporário e uma tomada Tapo de mentira:
 /// completar horas em que o programa estava fechado, hora parcial, rodar de novo sem duplicar, ruído de medição, estimativa do PC,
-/// hora em andamento, recusa da tomada, relógio diferente e quantidade de horas errada.
+/// hora em andamento, recusa da tomada, relógio diferente, quantidade de horas errada, detecção sem gravar, dias antigos até
+/// 3 meses, trimestres/ano, recuperação parcial e consentimento por tomada.
 /// </summary>
 internal static class RecoverySelfTest
 {
@@ -19,19 +21,42 @@ internal static class RecoverySelfTest
     private sealed class FakeTapo : IRawQuerySource
     {
         public Func<int, double> Hour { get; init; } = _ => 0;
+        public Func<DateTime, double> Day { get; init; } = _ => 0;
         public string? ClockText { get; init; }
         public string? Raw { get; init; }
+        public DateTime? RefuseDailyQuarter { get; init; }
+        public DateTime? MalformedDailyQuarter { get; init; }
         public Exception? Throw { get; init; }
         public int Calls { get; private set; }
+        public int DailyCalls { get; private set; }
 
         public Task<string> QueryAsync(string method, object? parameters, CancellationToken ct = default)
         {
             Calls++;
             if (Throw is not null) throw Throw;
-            if (Raw is not null) return Task.FromResult(Raw);
-            var start = (long)((Dictionary<string, object?>)parameters!)["start_timestamp"]!;
-            var values = string.Join(",", Enumerable.Range(0, 168).Select(i => Hour(i).ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            var args = (Dictionary<string, object?>)parameters!;
+            var start = (long)args["start_timestamp"]!;
+            var end = (long)args["end_timestamp"]!;
+            var interval = (int)args["interval"]!;
+            if (Raw is not null && interval == 60) return Task.FromResult(Raw);
+
             var clock = ClockText ?? NowLocal.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
+            if (interval == 1440)
+            {
+                DailyCalls++;
+                var startDate = DateTimeOffset.FromUnixTimeSeconds(start).LocalDateTime.Date;
+                if (RefuseDailyQuarter == startDate) return Task.FromResult("{\"error_code\":-1008}");
+                if (MalformedDailyQuarter == startDate)
+                    return Task.FromResult("{\"error_code\":0,\"result\":{\"local_time\":\"" + clock
+                        + "\",\"data\":[\"x\"],\"start_timestamp\":" + start + ",\"interval\":1440}}");
+                var dayCount = (DateTimeOffset.FromUnixTimeSeconds(end).LocalDateTime.Date - startDate).Days;
+                var dailyValues = string.Join(",", Enumerable.Range(0, dayCount)
+                    .Select(i => Day(startDate.AddDays(i)).ToString(System.Globalization.CultureInfo.InvariantCulture)));
+                return Task.FromResult("{\"error_code\":0,\"result\":{\"local_time\":\"" + clock + "\",\"data\":["
+                    + dailyValues + "],\"start_timestamp\":" + start + ",\"interval\":1440}}");
+            }
+
+            var values = string.Join(",", Enumerable.Range(0, 168).Select(i => Hour(i).ToString(System.Globalization.CultureInfo.InvariantCulture)));
             return Task.FromResult("{\"error_code\":0,\"result\":{\"local_time\":\"" + clock + "\",\"data\":[" + values + "],\"start_timestamp\":" + start + ",\"interval\":60}}");
         }
     }
@@ -65,8 +90,10 @@ internal static class RecoverySelfTest
         var dir = Path.Combine(Path.GetTempPath(), "powermonitor-recovery-" + Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(dir);
         var now = At(NowLocal);
-        var fridge = PlugConfig.Create("Geladeira", "tapo", "192.168.0.9", "senha", "conta@exemplo.com", PlugRoles.Other);
-        var pcPlug = PlugConfig.Create("Ryzen-PC", "tapo", "192.168.0.5", "senha", "conta@exemplo.com");
+        var fridge = PlugConfig.Create("Geladeira", "tapo", "192.168.0.9", "senha", "conta@exemplo.com", PlugRoles.Other)
+            .WithHistoryRecoveryChoice(PlugHistoryChoices.Accepted);
+        var pcPlug = PlugConfig.Create("Ryzen-PC", "tapo", "192.168.0.5", "senha", "conta@exemplo.com")
+            .WithHistoryRecoveryChoice(PlugHistoryChoices.Accepted);
 
         try
         {
@@ -183,6 +210,143 @@ internal static class RecoverySelfTest
             Check("conta por hora: tomadas no mesmo instante somam a energia (10h: 0,4 + 0,5 + 0,5) mas contam o tempo uma vez so",
                 Math.Abs(slots[10].Kwh - 1.4) < 1e-9 && Math.Abs(slots[10].CoveredSeconds - 3600) < 1e-6,
                 $"{slots[10].Kwh:0.000} kWh em {slots[10].CoveredSeconds:0} s");
+
+            // ---------- 9) 13.25: detectar nao grava; importar traz 7 dias por hora + dias antigos ate 3 meses ----------
+            var repo9 = await NewRepoAsync(dir, "tres-meses");
+            var threeMonths = new FakeTapo
+            {
+                Hour = i => i == Slot(0, 8) ? 50 : 0,
+                Day = day => day == new DateTime(2026, 9, 10) ? 1200
+                    : day == new DateTime(2026, 11, 10) ? 800
+                    : day == new DateTime(2026, 11, 16) ? 600
+                    : day == new DateTime(2026, 11, 17) ? 999 // ja esta na janela hora a hora: nao entra em dobro
+                    : 0
+            };
+            var detection9 = await PlugHistoryImporter.DetectAsync(repo9, fridge, threeMonths, now);
+            var rowsBefore9 = await repo9.GetRangeAsync(new DateTime(2026, 8, 23), new DateTime(2026, 11, 24));
+            Check("13.25 detectar: encontra 1 hora e 3 dias antigos (2,65 kWh, 10/09 a 17/11) sem gravar nada",
+                detection9.Ok && detection9.HasMissing && detection9.Hours == 1 && detection9.Days == 3
+                && Math.Abs(detection9.Kwh - 2.65) < 1e-9
+                && detection9.FirstMissing == new DateTime(2026, 9, 10) && detection9.LastMissing == new DateTime(2026, 11, 17)
+                && rowsBefore9.Count == 0,
+                $"{detection9.Hours} h, {detection9.Days} dias, {detection9.Kwh:0.000} kWh");
+            var imported9 = await PlugHistoryImporter.ImportAsync(repo9, fridge, threeMonths, now, 2.0);
+            var rows9 = await repo9.GetRangeAsync(new DateTime(2026, 8, 23), new DateTime(2026, 11, 24));
+            var sep10 = UsageCalculator.Daily(rows9, new DateTime(2026, 9, 10), 1, 2.0)[0];
+            var sep10Hours = UsageCalculator.Hourly(rows9, new DateTime(2026, 9, 10), 2.0);
+            var sep10Daily = UsageCalculator.DailyRecovered(rows9, new DateTime(2026, 9, 10), 2.0);
+            Check("13.25 importar: dia antigo entra no total do dia como recuperado, sem ser espalhado pelas horas",
+                imported9.Ok && imported9.Hours == 1 && imported9.Days == 3 && Math.Abs(imported9.Kwh - 2.65) < 1e-9
+                && rows9.Count(r => r.Source == PlugHistoryImporter.DailySourceName) == 3
+                && Math.Abs(sep10.MeasuredKwh - 1.2) < 1e-9 && Math.Abs(sep10.RecoveredKwh - 1.2) < 1e-9
+                && sep10Hours.All(h => h.TotalKwh == 0)
+                && Math.Abs(sep10Daily.Kwh - 1.2) < 1e-9 && Math.Abs(sep10Daily.CostRs - 2.4) < 1e-9);
+            var imported9Again = await PlugHistoryImporter.ImportAsync(repo9, fridge, threeMonths, now, 2.0);
+            Check("13.25 importar de novo: horas e dias antigos nao duplicam",
+                imported9Again.Ok && imported9Again.Hours == 0 && imported9Again.Days == 0
+                && (await repo9.GetRangeAsync(new DateTime(2026, 8, 23), new DateTime(2026, 11, 24))).Count == rows9.Count);
+
+            // ---------- 10) janela de 3 meses atravessando trimestre e ano ----------
+            var repo10 = await NewRepoAsync(dir, "virada-ano");
+            var janNow = At(new DateTime(2027, 1, 15, 12, 0, 0));
+            var yearTurn = new FakeTapo
+            {
+                ClockText = "2027-01-15 12:00:00",
+                Day = day => day == new DateTime(2026, 12, 31) ? 700
+                    : day == new DateTime(2027, 1, 1) ? 900
+                    : day == new DateTime(2027, 1, 8) ? 500
+                    : 0
+            };
+            var detection10 = await PlugHistoryImporter.DetectAsync(repo10, fridge, yearTurn, janNow);
+            Check("13.25 virada de ano: consulta os dois trimestres e encontra 31/12, 01/01 e 08/01 (2,1 kWh)",
+                detection10.Ok && detection10.Days == 3 && Math.Abs(detection10.Kwh - 2.1) < 1e-9
+                && detection10.FirstMissing == new DateTime(2026, 12, 31)
+                && detection10.LastMissing == new DateTime(2027, 1, 8) && yearTurn.DailyCalls == 2,
+                $"{detection10.Days} dias, {yearTurn.DailyCalls} trimestres");
+
+            // ---------- 11) trimestre anterior recusado ou malformado: parcial, sem bloquear o resto ----------
+            var repo11 = await NewRepoAsync(dir, "parcial-trimestre");
+            var refusedQuarter = new FakeTapo
+            {
+                RefuseDailyQuarter = new DateTime(2026, 7, 1),
+                Day = day => day == new DateTime(2026, 9, 10) || day == new DateTime(2026, 10, 10) ? 1000 : 0
+            };
+            var imported11 = await PlugHistoryImporter.ImportAsync(repo11, fridge, refusedQuarter, now, 2.0);
+            Check("13.25 trimestre recusado: importa o trimestre atual e avisa que foi parcial",
+                imported11.Ok && imported11.Days == 1 && Math.Abs(imported11.Kwh - 1.0) < 1e-9
+                && imported11.PartialProblem is not null && imported11.PartialProblem.Contains("07/2026", StringComparison.Ordinal),
+                imported11.PartialProblem ?? "(sem aviso)");
+            var repo11b = await NewRepoAsync(dir, "malformado-trimestre");
+            var malformedQuarter = new FakeTapo
+            {
+                Hour = i => i == Slot(0, 8) ? 50 : 0,
+                MalformedDailyQuarter = new DateTime(2026, 10, 1)
+            };
+            var imported11b = await PlugHistoryImporter.ImportAsync(repo11b, fridge, malformedQuarter, now, 2.0);
+            Check("13.25 dia malformado: nao grava aquele trimestre, mas a hora dos 7 dias entra e o parcial e avisado",
+                imported11b.Ok && imported11b.Hours == 1 && imported11b.Days == 0
+                && imported11b.PartialProblem is not null && imported11b.PartialProblem.Contains("10/2026", StringComparison.Ordinal),
+                imported11b.PartialProblem ?? "(sem aviso)");
+
+            // ---------- 12) dia antigo com parte ja gravada, estimativa do PC e ruido de dia cheio ----------
+            var repo12 = await NewRepoAsync(dir, "dia-parcial");
+            await repo12.AddAsync(Row(new DateTime(2026, 11, 10, 12, 0, 0), 400, 3600, PowerOrigin.Measured, fridge.Id, "Geladeira"));
+            await repo12.AddAsync(Row(new DateTime(2026, 11, 11, 12, 0, 0), 300, 3600, PowerOrigin.Estimated));
+            for (var h = 0; h < 24; h++)
+                await repo12.AddAsync(Row(new DateTime(2026, 11, 12).AddHours(h + 1), 100, 3600, PowerOrigin.Measured, fridge.Id, "Geladeira"));
+            var dailyPartial = new FakeTapo
+            {
+                Day = day => day == new DateTime(2026, 11, 10) || day == new DateTime(2026, 11, 11) ? 1000
+                    : day == new DateTime(2026, 11, 12) ? 2410
+                    : 0
+            };
+            var imported12 = await PlugHistoryImporter.ImportAsync(repo12, fridge, dailyPartial, now, 2.0);
+            Check("13.25 outro aparelho: dia parcial completa so a diferenca, estimativa do PC nao desconta e ruido de dia cheio fica fora",
+                imported12.Ok && imported12.Days == 2 && Math.Abs(imported12.Kwh - 1.6) < 1e-9,
+                $"{imported12.Days} dias, {imported12.Kwh:0.000} kWh");
+            var repo12b = await NewRepoAsync(dir, "dia-estimativa-pc");
+            await repo12b.AddAsync(Row(new DateTime(2026, 11, 10, 12, 0, 0), 300, 3600, PowerOrigin.Estimated));
+            await repo12b.AddAsync(Row(new DateTime(2026, 11, 11, 12, 0, 0), 1200, 3600, PowerOrigin.Estimated));
+            var dailyEstimate = new FakeTapo
+            {
+                Day = day => day == new DateTime(2026, 11, 10) || day == new DateTime(2026, 11, 11) ? 1000 : 0
+            };
+            var imported12b = await PlugHistoryImporter.ImportAsync(repo12b, pcPlug, dailyEstimate, now, 2.0);
+            Check("13.25 mede o PC: estimativa do dia e descontada e estimativa maior que a tomada nao gera registro",
+                imported12b.Ok && imported12b.Days == 1 && Math.Abs(imported12b.Kwh - 0.7) < 1e-9,
+                $"{imported12b.Days} dias, {imported12b.Kwh:0.000} kWh");
+
+            // ---------- 13) consentimento: automatico so para quem aceitou ----------
+            var repo13 = await NewRepoAsync(dir, "consentimento");
+            var unknownPlug = PlugConfig.Create("Nova", "tapo", "192.168.0.20", "senha", "conta@exemplo.com", PlugRoles.Other);
+            var declinedPlug = PlugConfig.Create("Recusou", "tapo", "192.168.0.21", "senha", "conta@exemplo.com", PlugRoles.Other)
+                .WithHistoryRecoveryChoice(PlugHistoryChoices.Declined);
+            var consentSource = new FakeTapo { Hour = i => i == Slot(0, 8) ? 50 : 0 };
+            var consentRecover = await PlugHistoryImporter.RecoverAsync(repo13,
+                new[] { unknownPlug, declinedPlug, fridge }, _ => consentSource, now, 2.0);
+            var consentRows = await RowsAsync(repo13);
+            Check("13.25 consentimento: rodada automatica ignora nao perguntada e recusada, importa so a aceita",
+                consentRecover.Plugs.Count == 1 && consentRecover.Hours == 1
+                && consentRows.Count == 1 && consentRows[0].PlugId == fridge.Id);
+
+            // ---------- 14) escolha persiste no banco e sobrevive a edicao do cadastro ----------
+            var repo14 = await NewRepoAsync(dir, "escolha");
+            var editedPlug = fridge with { Name = "Geladeira nova", Host = "192.168.0.99", Pinned = true, Token = null, Entity = null };
+            await repo14.SaveAsync(new AppSettings
+            {
+                Plugs = new[]
+                {
+                    editedPlug,
+                    declinedPlug with { Token = null, Entity = null },
+                    unknownPlug with { Token = null, Entity = null }
+                }
+            });
+            var loaded14 = await repo14.LoadAsync();
+            Check("13.25 escolha: aceita, recusada e nao perguntada voltam do banco e editar a tomada preserva a escolha",
+                loaded14.Plugs.Count == 3
+                && loaded14.Plugs[0].HistoryRecoveryAccepted && loaded14.Plugs[0].Name == "Geladeira nova" && loaded14.Plugs[0].Pinned
+                && loaded14.Plugs[1].HistoryRecoveryDeclined
+                && loaded14.Plugs[2].NormalizedHistoryRecoveryChoice is null);
         }
         finally
         {

@@ -94,8 +94,8 @@ Como o total é calculado: se alguma tomada "Mede o PC" responde, o PC é medido
 Uma tomada removida some da linha de tomadas, mas o que ela gravou continua somado no Geral.
 
 ### Histórico guardado na tomada (Tapo)
-A Tapo guarda o consumo hora a hora na memória dela. Por isso, **pouco depois de abrir o programa e depois a cada 3 horas**, o PowerMonitor pergunta à tomada os últimos 7 dias e completa no banco só o que ele não gravou (por exemplo, enquanto estava fechado). Esses registros ficam marcados como "recuperado" (bolinha e barras azuis, e a dica do mês).
-Regras: só horas já encerradas; compara hora a hora com o que já existe e grava só a diferença (rodar de novo não duplica nem apaga nada); tomada que mede o PC desconta a estimativa do PC naquela hora; diferenças menores que 3 Wh e horas quase inteiras já gravadas são ignoradas; se a tomada recusar, vier com horas erradas ou tiver o relógio mais de 10 minutos diferente do computador, nada é gravado. Só se recupera até 7 dias para trás.
+A Tapo guarda na memória dela os últimos 7 dias hora a hora e os totais diários dos últimos 3 meses. Ao cadastrar uma tomada Tapo — ou na primeira vez em que uma tomada já cadastrada responde depois de atualizar — o PowerMonitor primeiro só detecta o que falta no banco e pergunta uma única vez se você quer restaurar, mostrando o período e o total encontrados. Nada é gravado antes do sim. Se você recusar, a opção continua em *Tomadas > [nome da tomada] > Restaurar histórico* e o programa não pergunta de novo nem importa escondido. Quem aceitou entra nas recuperações automáticas seguintes (pouco depois de abrir o programa e depois a cada 3 horas).
+Regras: só horas e dias já encerrados; os últimos 7 dias vêm hora a hora e os dias anteriores pelo total diário, sem inventar detalhe por hora; compara com o que já existe e grava só a diferença (rodar de novo não duplica nem apaga nada); tomada que mede o PC desconta a estimativa do PC no mesmo período; diferenças de ruído são ignoradas; se um trimestre do histórico diário falhar, o restante pode entrar e o programa avisa que a restauração foi parcial. Esses registros ficam marcados como recuperados (bolinha e barras azuis, e a dica do mês).
 
 **Diagnóstico do histórico:** em *Tomadas*, selecione uma tomada Tapo e clique em **Diagnóstico do histórico** para ver o que ela devolve (contadores, horas, dias e meses). Só leitura. Também por linha de comando: `--tapo-history`.
 
@@ -167,4 +167,4 @@ Compila tudo, roda os autotestes do núcleo (ciclo, curva da fonte, bandeiras, t
 ## Avisos
 - Sem tomada, o valor é uma **estimativa aproximada**. Só a tomada inteligente dá o valor exato.
 - A tomada informa Wh inteiros por hora, então o consumo de espera do PC desligado (1 a 2 Wh por hora) não entra no histórico recuperado.
-- O histórico guardado na tomada só alcança 7 dias para trás; um buraco maior que isso não é recuperado.
+- O histórico guardado na tomada alcança 7 dias hora a hora e até 3 meses pelo total diário; um buraco maior que isso não é recuperado. Nos dias antigos só há o total do dia, sem detalhe por hora.

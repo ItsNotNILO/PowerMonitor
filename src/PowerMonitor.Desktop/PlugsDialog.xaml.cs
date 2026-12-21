@@ -35,11 +35,13 @@ public partial class PlugsDialog : Window
     private bool _buyButtonsBuilt;
 
     private readonly List<PlugConfig> _plugs;
+    private readonly Func<PlugConfig, Window, Task<PlugConfig?>>? _restoreHistory;
 
-    public PlugsDialog(IReadOnlyList<PlugConfig> current)
+    public PlugsDialog(IReadOnlyList<PlugConfig> current, Func<PlugConfig, Window, Task<PlugConfig?>>? restoreHistory = null)
     {
         InitializeComponent();
         _plugs = current.ToList();
+        _restoreHistory = restoreHistory;
         Refresh(null);
     }
 
@@ -70,6 +72,7 @@ public partial class PlugsDialog : Window
     {
         EditButton.IsEnabled = Selected is not null;
         RemoveButton.IsEnabled = Selected is not null;
+        RestoreHistoryButton.IsEnabled = Selected is { Type: "tapo" };
         HistoryButton.IsEnabled = Selected is { Type: "tapo" };
     }
 
@@ -100,6 +103,43 @@ public partial class PlugsDialog : Window
             var index = _plugs.FindIndex(p => p.Id == selected.Id);
             _plugs[index] = edited;
             Refresh(edited.Id);
+        }
+    }
+
+    /// <summary>
+    /// Restaura manualmente o histórico da Tapo selecionada (13.25): detecta, pede confirmação e só grava
+    /// depois do sim. É o caminho de quem recusou a pergunta inicial.
+    /// </summary>
+    private async void OnRestoreHistory(object sender, RoutedEventArgs e)
+    {
+        var selected = Selected;
+        if (selected is null) return;
+        if (_restoreHistory is null)
+        {
+            MessageBox.Show(this, "Salve as tomadas primeiro e depois use Restaurar histórico.",
+                "Histórico da tomada", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        RestoreHistoryButton.IsEnabled = false;
+        try
+        {
+            var updated = await _restoreHistory(selected, this);
+            if (updated is not null)
+            {
+                var index = _plugs.FindIndex(p => p.Id == updated.Id);
+                if (index >= 0) _plugs[index] = updated;
+                Refresh(updated.Id);
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, "Erro ao restaurar o histórico: " + ex.Message,
+                "Histórico da tomada", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        finally
+        {
+            UpdateButtons();
         }
     }
 

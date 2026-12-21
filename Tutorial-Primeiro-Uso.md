@@ -47,6 +47,7 @@ As duas formas nunca se misturam: um dia é estimado, medido ou parte de cada (d
    - **Home Assistant:** informe o endereço do Home Assistant (por exemplo, `http://IP:8123`), o **Token de acesso do Home Assistant** (no Home Assistant: seu perfil, no canto inferior esquerdo, aba **Segurança**, **Tokens de acesso de longa duração**, **Criar token**) e a **Entidade do sensor de potência** (por exemplo, `sensor.tomada_pc_current_consumption` — é o sensor em W, "Consumo atual", da sua tomada, em **Configurações → Dispositivos e serviços**). O token também fica criptografado neste PC.
 6. Clique em **Testar leitura**. Se a leitura voltar com watts, está funcionando. Clique em **Salvar**.
 7. A tomada aparece na **linha de tomadas** do painel, com uma bolinha: **verde** = respondendo; **cinza** = sem resposta. A partir daí o PC passa a ser medido, e o selo do painel muda para **Medido** (verde).
+8. Se for uma **Tapo** e ela tiver histórico guardado que o PowerMonitor ainda não tem, o programa mostra o período e o total encontrados e pergunta se você quer restaurar. Os últimos 7 dias vêm hora a hora; os dias anteriores, até 3 meses atrás, vêm pelo total do dia. Se escolher **Agora não**, dá para restaurar depois em **Tomadas**, selecionando a tomada e clicando em **Restaurar histórico**.
 
 
 ### O monitor: medido, estimado ou sem medir
@@ -143,7 +144,7 @@ Abaixo do painel, a seção **Histórico** mostra o calendário com os botões *
 
 - **laranja** = estimado pelo programa;
 - **verde** = medido pela tomada;
-- **azul** = recuperado da tomada (a Tapo guarda o histórico nela por até 7 dias, e o programa completa o que faltou enquanto estava fechado);
+- **azul** = recuperado da tomada (a Tapo guarda 7 dias hora a hora e até 3 meses pelo total diário; o programa só restaura depois do seu sim e completa o que faltou enquanto estava fechado);
 - **vazia** = sem medição.
 
 Clique em um dia para ver o consumo **hora a hora**. Em janela larga (1320 px ou mais) aparecem também os cartões de **Consumo por dia**, **Comparação com o período anterior**, **Simulação da conta por bandeira** e **Consumo por fonte**.
@@ -198,4 +199,4 @@ Se todos os 5 itens estão marcados, está pronto: deixe o programa medindo e vo
 
 ---
 
-*PowerMonitor 13.24 Corrigido2 (Etapas B e C). Se algum nome de botão ou campo estiver diferente na sua versão, vale o que está na tela — e avise, para o tutorial ser corrigido.*
+*PowerMonitor 13.25 (Etapas B e C). Se algum nome de botão ou campo estiver diferente na sua versão, vale o que está na tela — e avise, para o tutorial ser corrigido.*

@@ -11,14 +11,19 @@ namespace PowerMonitor.Desktop;
 public partial class DayDialog : Window
 {
     private readonly HourBucket[] _hours;
+    private readonly double _dailyRecoveredKwh;
+    private readonly double _dailyRecoveredCostRs;
     private string _tipDefault;
     private string _chartType; // "bar" (barras, padrão) ou "line" (linha) — 13.21
     private readonly Action<string>? _onChartTypeChanged;
 
-    public DayDialog(DateTime day, HourBucket[] hours, string chartType = "bar", Action<string>? onChartTypeChanged = null)
+    public DayDialog(DateTime day, HourBucket[] hours, string chartType = "bar", Action<string>? onChartTypeChanged = null,
+        double dailyRecoveredKwh = 0, double dailyRecoveredCostRs = 0)
     {
         InitializeComponent();
         _hours = hours;
+        _dailyRecoveredKwh = Math.Max(0, dailyRecoveredKwh);
+        _dailyRecoveredCostRs = Math.Max(0, dailyRecoveredCostRs);
         _chartType = chartType?.Trim().ToLowerInvariant() == "line" ? "line" : "bar";
         _onChartTypeChanged = onChartTypeChanged;
 
@@ -26,15 +31,18 @@ public partial class DayDialog : Window
         TitleText.Text = char.ToUpper(title[0], Fmt.Pt) + title[1..];
 
         var est = hours.Sum(h => h.EstimatedKwh);
-        var mea = hours.Sum(h => h.MeasuredKwh);
+        var mea = hours.Sum(h => h.MeasuredKwh) + _dailyRecoveredKwh;
         var recovered = hours.Sum(h => h.RecoveredKwh);
         OriginText.Text = (mea > 0 && est > 0 ? "Parte medida pela tomada, parte estimada pelo programa"
             : mea > 0 ? "Medido pela tomada"
             : est > 0 ? "Estimado pelo programa"
             : "Sem medição neste dia")
-            + (recovered > 0 ? " (" + Fmt.F(recovered, "0.000") + " kWh recuperados do histórico da tomada)" : "");
+            + (recovered > 0 ? " (" + Fmt.F(recovered, "0.000") + " kWh recuperados do histórico da tomada)" : "")
+            + (_dailyRecoveredKwh > 0
+                ? " (" + Fmt.F(_dailyRecoveredKwh, "0.000") + " kWh recuperados pelo total do dia, sem detalhe por hora)"
+                : "");
         KwhText.Text = Fmt.F(TotalKwh, "0.000") + " kWh";
-        CostText.Text = Fmt.Money(hours.Sum(h => h.CostRs));
+        CostText.Text = Fmt.Money(hours.Sum(h => h.CostRs) + _dailyRecoveredCostRs);
 
         var peak = -1;
         for (var i = 0; i < hours.Length; i++)
@@ -43,7 +51,9 @@ public partial class DayDialog : Window
         }
         _tipDefault = peak >= 0
             ? "Maior consumo: " + peak + "h (" + Fmt.F(hours[peak].TotalKwh, "0.000") + " kWh). " + TipHint
-            : "Sem consumo registrado neste dia.";
+            : _dailyRecoveredKwh > 0
+                ? "Este dia foi recuperado pelo total diário da tomada; não há detalhe por hora para desenhar."
+                : "Sem consumo registrado neste dia.";
         TipText.Text = _tipDefault;
         StyleTypeButtons();
     }
@@ -62,10 +72,13 @@ public partial class DayDialog : Window
     /// <summary>Polylines desenhadas (1 no modo Linha, 0 no modo Barras).</summary>
     public int LineCount => ChartCanvas.Children.OfType<Polyline>().Count();
 
-    public double TotalKwh => _hours.Sum(h => h.TotalKwh);
+    public double TotalKwh => _hours.Sum(h => h.TotalKwh) + _dailyRecoveredKwh;
 
-    /// <summary>Parte do consumo do dia que veio da recuperação do histórico da tomada.</summary>
-    public double RecoveredKwh => _hours.Sum(h => h.RecoveredKwh);
+    /// <summary>Parte do consumo do dia que veio da recuperação do histórico da tomada (hora a hora + total diário).</summary>
+    public double RecoveredKwh => _hours.Sum(h => h.RecoveredKwh) + _dailyRecoveredKwh;
+
+    /// <summary>Parte recuperada só pelo total do dia, sem detalhe por hora.</summary>
+    public double DailyRecoveredKwh => _dailyRecoveredKwh;
 
     public int HoursWithData => _hours.Count(h => h.TotalKwh > 0);
 
@@ -105,7 +118,9 @@ public partial class DayDialog : Window
         }
         _tipDefault = peak >= 0
             ? "Maior consumo: " + peak + "h (" + Fmt.F(_hours[peak].TotalKwh, "0.000") + " kWh). " + TipHint
-            : "Sem consumo registrado neste dia.";
+            : _dailyRecoveredKwh > 0
+                ? "Este dia foi recuperado pelo total diário da tomada; não há detalhe por hora para desenhar."
+                : "Sem consumo registrado neste dia.";
         TipText.Text = _tipDefault;
     }
 

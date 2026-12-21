@@ -1847,7 +1847,13 @@ public partial class MainWindow
             _liveRange = "5m";
             StyleChartButtons();
             UpdateChartLegend();
+            _componentLegend.Children.Clear();
             await RefreshInsightsAsync();
+            var compLegend30 = string.Join(" | ", _componentLegend.Children.OfType<StackPanel>()
+                .SelectMany(sp => sp.Children.OfType<TextBlock>()).Select(tb => tb.Text));
+            Check("13.25 Corrigido rosca por componente: fora do tempo real o cartao carrega e nao fica em branco",
+                _componentLegend.Children.Count > 0 && compLegend30.Contains("W ·", StringComparison.Ordinal),
+                compLegend30);
 
             // ----- Etapa 4a: diagnostico do historico da tomada -----
             var histCanned = new CannedRawSource();
@@ -1869,6 +1875,31 @@ public partial class MainWindow
             var historyOnShelly = histPlugsDialog.HistoryButton.IsEnabled;
             Check("diagnostico do historico: o botao so vale para tomada Tapo (ligado na Tapo, desligado na Shelly)",
                 historyOnTapo && !historyOnShelly, "Tapo " + historyOnTapo + ", Shelly " + historyOnShelly);
+
+            // ----- 13.25: restaurar historico pelo menu, pergunta unica e escolha preservada na edicao -----
+            histPlugsDialog.PlugList.SelectedIndex = 0;
+            var restoreOnTapo = histPlugsDialog.RestoreHistoryButton.IsEnabled;
+            histPlugsDialog.PlugList.SelectedIndex = 1;
+            var restoreOnShelly = histPlugsDialog.RestoreHistoryButton.IsEnabled;
+            Check("13.25 restaurar historico: o botao so vale para tomada Tapo (ligado na Tapo, desligado na Shelly)",
+                restoreOnTapo && !restoreOnShelly, "Tapo " + restoreOnTapo + ", Shelly " + restoreOnShelly);
+            var restoreDetection25 = new HistoryDetectionResult("Ryzen-PC", 12, 40, 18.5,
+                new DateTime(2026, 9, 20), new DateTime(2026, 12, 19), null);
+            var restoreDialog25 = new HistoryRestoreDialog("Ryzen-PC", restoreDetection25) { Owner = this };
+            Check("13.25 pergunta unica: mostra total, periodo, horas/dias e os botoes Restaurar agora e Agora nao",
+                restoreDialog25.MessageText.Text.Contains("18,500 kWh", StringComparison.Ordinal)
+                && restoreDialog25.MessageText.Text.Contains("20/09/2026", StringComparison.Ordinal)
+                && restoreDialog25.MessageText.Text.Contains("19/12/2026", StringComparison.Ordinal)
+                && restoreDialog25.MessageText.Text.Contains("sem detalhe por hora", StringComparison.Ordinal)
+                && (string)restoreDialog25.RestoreButton.Content == "Restaurar agora"
+                && (string)restoreDialog25.LaterButton.Content == "Agora não",
+                restoreDialog25.MessageText.Text);
+            var acceptedPlug25 = histTapo.WithHistoryRecoveryChoice(PlugHistoryChoices.Accepted);
+            var editPlugDialog25 = new PlugDialog(acceptedPlug25, Array.Empty<string>(), acceptedPlug25.Name) { Owner = this };
+            var editBuilt25 = editPlugDialog25.TryBuild(out var editedPlug25, out var editError25);
+            Check("13.25 escolha: editar nome, IP, senha ou funcao preserva o sim da restauracao",
+                editBuilt25 && editedPlug25.Id == acceptedPlug25.Id && editedPlug25.HistoryRecoveryAccepted,
+                editError25);
 
             // ----- 13.15 Corrigido: botão Comprar tomada (links de afiliado, só o nome, sem preço) -----
             var buyDialog = new PlugsDialog(Array.Empty<PlugConfig>());
@@ -1910,25 +1941,25 @@ public partial class MainWindow
 
             // ----- 13.16: atualizador automático (GitHub Releases; os testes usam HTTP de mentira, nunca tocam na rede) -----
             // 13.19: verificação em toda abertura + a cada 4 h com o app rodando (a decisão é UpdateSchedule.ShouldCheck).
-            Check("atualizador: versão 13.24.1 é mais nova que a atual 13.24.0",
-                UpdateChecker.IsNewer(new Version(13, 24, 1), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão igual (13.24.0) não é atualização",
+            Check("atualizador: versão 13.25.1 é mais nova que a atual 13.25.0",
+                UpdateChecker.IsNewer(new Version(13, 25, 1), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão igual (13.25.0) não é atualização",
+                !UpdateChecker.IsNewer(new Version(13, 25, 0), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão mais antiga (13.24.0) não é atualização",
                 !UpdateChecker.IsNewer(new Version(13, 24, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão mais antiga (13.23.0) não é atualização",
-                !UpdateChecker.IsNewer(new Version(13, 23, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: a tag 'v13.24.0' é lida como 13.24.0",
-                UpdateChecker.TryParseVersion("v13.24.0", out var tagV) && tagV == new Version(13, 24, 0));
-            Check("atualizador: a tag '13.24' (sem patch) é lida como 13.24",
-                UpdateChecker.TryParseVersion("13.24", out var tag2) && tag2.Major == 13 && tag2.Minor == 24);
+            Check("atualizador: a tag 'v13.25.0' é lida como 13.25.0",
+                UpdateChecker.TryParseVersion("v13.25.0", out var tagV) && tagV == new Version(13, 25, 0));
+            Check("atualizador: a tag '13.25' (sem patch) é lida como 13.25",
+                UpdateChecker.TryParseVersion("13.25", out var tag2) && tag2.Major == 13 && tag2.Minor == 25);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
-            var releaseJson = "{\"tag_name\":\"v13.24.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.24.0/PowerMonitor-Setup.exe\"}]}";
+            var releaseJson = "{\"tag_name\":\"v13.25.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.25.0/PowerMonitor-Setup.exe\"}]}";
             Check("atualizador: o JSON da release traz a versão e o link do Setup.exe",
                 UpdateChecker.TryParseRelease(releaseJson, out var relV, out var relUrl)
-                && relV == new Version(13, 24, 0)
-                && relUrl == "https://github.com/x/y/releases/download/v13.24.0/PowerMonitor-Setup.exe",
+                && relV == new Version(13, 25, 0)
+                && relUrl == "https://github.com/x/y/releases/download/v13.25.0/PowerMonitor-Setup.exe",
                 relUrl ?? "(sem link)");
-            var releaseNoAsset = "{\"tag_name\":\"v13.24.0\",\"assets\":[]}";
+            var releaseNoAsset = "{\"tag_name\":\"v13.25.0\",\"assets\":[]}";
             Check("atualizador: release sem o Setup.exe não tem link para baixar",
                 UpdateChecker.TryParseRelease(releaseNoAsset, out _, out var noUrl) && noUrl is null);
             using var offlineClient = new HttpClient(new ThrowingHandler());
@@ -2470,7 +2501,8 @@ public partial class MainWindow
             // ----- Etapa 4b: recuperar o historico da tomada -----
             var recRepo = new SqlitePowerRepository(Path.Combine(Path.GetTempPath(), "pm-recuperar-" + Guid.NewGuid().ToString("N")[..8] + ".db"));
             await recRepo.InitializeAsync();
-            var recPlug = PlugConfig.Create("Geladeira", "tapo", "192.168.0.9", "senha", "conta@exemplo.com", PlugRoles.Other);
+            var recPlug = PlugConfig.Create("Geladeira", "tapo", "192.168.0.9", "senha", "conta@exemplo.com", PlugRoles.Other)
+                .WithHistoryRecoveryChoice(PlugHistoryChoices.Accepted);
             var recNow = DateTimeOffset.Now;
             var recSource = new HourlyRawSource(recNow);
             var recFirst = await PlugHistoryImporter.RecoverAsync(recRepo, new[] { recPlug }, id => id == recPlug.Id ? recSource : null, recNow, 2.0);
@@ -2482,7 +2514,7 @@ public partial class MainWindow
                 && recSecond.Hours == 0 && recRows.Count == recExpectedHours
                 && recRows.All(r => r.Source == "recuperado" && r.PlugId == recPlug.Id && r.Origin == PowerOrigin.Measured),
                 recFirst.Hours + " horas (esperado " + recExpectedHours + "), segunda rodada " + recSecond.Hours + ", " + recRows.Count + " registros");
-            var recNote = RecoveryNote(recFirst.Hours, recFirst.Kwh);
+            var recNote = RecoveryNote(recFirst.Hours, recFirst.Days, recFirst.Kwh);
             var recOffline = await PlugHistoryImporter.RecoverAsync(recRepo, new[] { recPlug }, _ => null, recNow, 2.0);
             Check("recuperar historico: o aviso mostra os kWh e as horas recuperadas e a tomada sem resposta fica marcada para tentar de novo",
                 recNote.Contains(F(recFirst.Kwh, "0.00") + " kWh", StringComparison.Ordinal) && recNote.Contains(recFirst.Hours + " h", StringComparison.Ordinal)
@@ -2516,6 +2548,14 @@ public partial class MainWindow
                 && recDialog.OriginText.Text.Contains("0,040 kWh recuperados", StringComparison.Ordinal) && recDialog.ChartElementCount > 0,
                 recDialog.OriginText.Text);
             recDialog.Close();
+
+            var dailyRecHours25 = Enumerable.Range(0, 24).Select(_ => new HourBucket(0, 0, 0)).ToArray();
+            var dailyRecDialog25 = new DayDialog(new DateTime(2026, 9, 10), dailyRecHours25, "bar", null, 1.2, 2.4) { Owner = this };
+            Check("13.25 janela do dia: total diario recuperado entra no total e avisa que nao ha detalhe por hora",
+                Math.Abs(dailyRecDialog25.TotalKwh - 1.2) < 1e-9 && Math.Abs(dailyRecDialog25.RecoveredKwh - 1.2) < 1e-9
+                && Math.Abs(dailyRecDialog25.DailyRecoveredKwh - 1.2) < 1e-9
+                && dailyRecDialog25.OriginText.Text.Contains("sem detalhe por hora", StringComparison.Ordinal),
+                dailyRecDialog25.OriginText.Text);
 
             var emptyPrevBlock = BuildCompareBlock(new CompareRow("Teste", 3, new UsageTotals(1, 0, 2, 1, 5, 300), new UsageTotals(0, 0, 0, 0, 0, 0)));
             Check("comparacao: periodo anterior sem registros mostra um aviso em vez de zeros",

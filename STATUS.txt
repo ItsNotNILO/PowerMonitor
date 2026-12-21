@@ -1,4 +1,4 @@
-﻿POWERMONITOR - STATUS (atualizado em 08/12/2026 - versao 13.24 Corrigido2: corrige o erro de aspas na linha 338 do testar-tudo.ps1 (a 13.24 Corrigido foi validada no desktop 1036/1036, ainda nao publicada)
+﻿POWERMONITOR - STATUS (atualizado em 20/12/2026 - versao 13.25 Corrigido validada no desktop, 1051/1051: restaura o historico da Tapo com pergunta unica e o cartao Para onde vao os watts carrega fora do tempo real)
 ==================================================
 
 Este arquivo acompanha cada entrega: diz o que foi feito, o que falta e o que fazer a seguir.
@@ -1096,6 +1096,18 @@ ESTADO ANTERIOR (projeto base, fechado em 25/11/2026)
 LISTA DE RESERVA (sem data)
 - Conferir modelo a modelo os TDPs dos Xeon que nao foram verificados na web.
 - Densidade confortavel em telas muito altas.
-- Recuperar mais de 7 dias de atraso (a tomada guarda por dia no trimestre e por mes no ano): so se precisar.
 - Mostrar o recuperado tambem no grafico "Consumo por hora, hoje" e na tabela do Ano (hoje so calendario e janela do dia).
 - Cadastrar a tomada Tapo tambem pela linha de comando (hoje so pelo painel).
+
+13.25 - RESTAURACAO DO HISTORICO DA TAPO COM CONSENTIMENTO (20/12/2026); aguardando validacao no Windows
+- O que mudou: ao cadastrar uma Tapo, ou na primeira vez em que uma Tapo antiga responde depois da atualizacao, o programa detecta sem gravar o historico faltando e pergunta uma unica vez, com periodo e total. Restaurar agora importa os ultimos 7 dias hora a hora e os dias encerrados anteriores ate 3 meses atras pelo total diario. Agora nao grava a recusa, nao pergunta de novo e nao importa escondido; a opcao fica em Tomadas > nome da tomada > Restaurar historico. Quem aceitou entra nas recuperacoes automaticas seguintes. Tomada offline ou com credencial recusada nao gera pergunta nem marca recusa.
+- Sem duplicar: compara hora/dia com o banco, desconta a estimativa do PC quando a tomada mede o PC, grava so a diferenca positiva e rodar de novo nao muda os totais. Dia antigo entra no total do dia/mes com a marca recuperado-dia, sem ser espalhado pelas horas; a janela do dia avisa que nao ha detalhe por hora. Serie diaria pedida por trimestre; trimestre recusado ou malformado vira restauracao parcial avisada, sem bloquear o resto.
+- Fora desta versao: meta do ciclo e backup manual local continuam como proposta; backup em Google Drive/nuvem foi descartado pelo Danilo. Tarifa Hora Certa ficou como desenho futuro, nao entrou na 13.25.
+- Arquivos: Core/Plugs/PlugConfig.cs (escolha por tomada), Core/Plugs/PlugHistoryImporter.cs (detectar/importar), Core/Billing/UsageCalculator.cs (dia recuperado fora do grafico por hora), Desktop/HistoryRestoreDialog.cs (novo), Desktop/MainWindow.Recovery.cs (pergunta unica e automatico so para aceitas), Desktop/PlugsDialog.xaml/.cs (botao Restaurar historico), Desktop/DayDialog.xaml.cs e MainWindow.History.cs (total diario sem detalhe por hora), Desktop/UpdateChecker.cs (13.25.0), Cli/RecoverySelfTest.cs (+10 checks), Desktop/MainWindow.SmokeTest.cs (+4 checks), testar-tudo.ps1 (secoes 4f/4k e INFO), README.md e Tutorial-Primeiro-Uso.md.
+- Testes: +14 verificacoes no total (+10 CLI, +4 painel). Esperado: 1050 no Desktop (1049 a 1051) e 1041 no Notebook (1040 a 1042). Validado no desktop do Danilo em 20/12/2026: relatorio relatorio-teste-20261220-225431.txt, 1050/1050, 0 falhas, 0 avisos (SDK 10.0.405; a primeira rodada da noite foi invalida porque o PC recem-formatado nao tinha o SDK). A restauracao real na P110 deu certo: dezembro voltou com os dias marcados como recuperados.
+- Como confirmar: fechar o programa, extrair o zip por cima da pasta do projeto e rodar testar-tudo.cmd. Depois abrir o PowerMonitor com a Tapo online: deve aparecer a pergunta uma unica vez com periodo/total; conferir novembro/dezembro contra o app Tapo e rodar Restaurar historico de novo para confirmar que nao duplica. Nao publicar tag/release antes dessa validacao e da autorizacao do Danilo.
+
+13.25 CORRIGIDO - CARTAO "PARA ONDE VAO OS WATTS" EM BRANCO (20/12/2026); validado no desktop
+- O que era: a rosca por componente (Processador, Placa grafica, Monitor, Restante e Perdas da fonte, media da faixa ao vivo) so carregava quando o grafico principal estava em Tempo real. Fora dele, o cartao ficava em branco, sem fatias e sem a mensagem de estado vazio - foi o que o Danilo viu depois da restauracao.
+- Correcao: RefreshInsightsAsync agora carrega a rosca tambem fora do tempo real, na mesma faixa ao vivo, sem mexer no cartao do grafico; sem amostras com breakdown, mostra "Sem dados ainda neste periodo.". Arquivo: Desktop/MainWindow.Insights.cs. +1 check no painel (cartao carrega fora do tempo real).
+- Testes: validado no desktop do Danilo em 20/12/2026: relatorio relatorio-teste-20261220-230445.txt, 1051/1051, 0 falhas. Danilo autorizou atualizar o GitHub; tag v13.25.0 publica a release pelo workflow.

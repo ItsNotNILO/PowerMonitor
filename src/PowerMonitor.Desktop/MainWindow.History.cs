@@ -214,12 +214,14 @@ public partial class MainWindow
         var rate = _settings.EffectiveRateRsKwh;
         var rows = await _repo.GetRangeAsync(date.Date, date.Date.AddDays(1).AddHours(1));
         var hours = UsageCalculator.Hourly(rows, date.Date, rate);
+        var dailyRecovered = UsageCalculator.DailyRecovered(rows, date.Date, rate);
         // 13.21: a janela abre com o tipo salvo e avisa de volta quando o usuário troca (só salva; o gráfico principal não muda).
+        // 13.25: dia antigo recuperado só pelo total diário entra no total, sem ser espalhado pelas horas.
         return new DayDialog(date.Date, hours, _settings.DayChartType, type =>
         {
             _settings = _settings with { DayChartType = type };
             _ = SaveSettingsAsync();
-        });
+        }, dailyRecovered.Kwh, dailyRecovered.CostRs);
     }
 
     /// <summary>Cor do consumo do dia em relação à média dos dias completos do mês: -1 abaixo (verde), 0 normal, 1 acima (âmbar), 2 bem acima (vermelho). Com menos de 3 dias de referência não há cor.</summary>

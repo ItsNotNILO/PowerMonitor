@@ -100,7 +100,7 @@ public static class UsageCalculator
                         {
                             mea[index] += part;
                             hasMea[index] = true;
-                            if (s.Source == PlugHistoryImporter.SourceName) rec[index] += part;
+                            if (s.Source == PlugHistoryImporter.SourceName || s.Source == PlugHistoryImporter.DailySourceName) rec[index] += part;
                         }
                         else
                         {
@@ -165,7 +165,9 @@ public static class UsageCalculator
 
         foreach (var s in samples)
         {
-            if (s.OnBattery || s.IntervalSeconds <= 0) continue; // Etapa B: na bateria não entra na conta
+            // Etapa B: na bateria não entra na conta. Dia recuperado só pelo total diário também não entra
+            // em nenhuma hora: a tomada não guardou a distribuição, e inventar uma seria mentir no gráfico.
+            if (s.OnBattery || s.IntervalSeconds <= 0 || s.Source == PlugHistoryImporter.DailySourceName) continue;
             var end = s.Timestamp.LocalDateTime;
             var cursor = end.AddSeconds(-s.IntervalSeconds);
             var rate = s.TariffRsKwh ?? fallbackRate;
@@ -195,6 +197,23 @@ public static class UsageCalculator
     }
 
     /// <summary>
+    /// Total recuperado só pelo fechamento diário da tomada num dia (kWh e custo), sem detalhe por hora.
+    /// A janela do dia soma isso ao total e avisa o usuário, em vez de espalhar o valor pelas 24 horas.
+    /// </summary>
+    public static (double Kwh, double CostRs) DailyRecovered(IEnumerable<PowerSample> samples, DateTime day, double fallbackRate)
+    {
+        double kwh = 0, cost = 0;
+        foreach (var s in samples)
+        {
+            if (s.OnBattery || s.Source != PlugHistoryImporter.DailySourceName) continue;
+            if (s.Timestamp.LocalDateTime.Date != day.Date) continue;
+            kwh += s.EnergyKwh;
+            cost += s.EnergyKwh * (s.TariffRsKwh ?? fallbackRate);
+        }
+        return (kwh, cost);
+    }
+
+    /// <summary>
     /// Perfil por hora do dia: para cada hora (0 a 23), soma a energia e o custo dos <paramref name="days"/> dias a partir de
     /// <paramref name="firstDay"/> e o tempo coberto por registros. Várias séries (tomadas) que cobrem o mesmo instante contam o
     /// tempo uma vez só (união dos intervalos); a energia de todas as séries é somada. Registro que atravessa a virada de hora é dividido.
@@ -211,7 +230,8 @@ public static class UsageCalculator
 
         foreach (var s in samples)
         {
-            if (s.OnBattery || s.IntervalSeconds <= 0) continue; // Etapa B: na bateria não entra na conta
+            // Na bateria e dia recuperado só pelo total diário não entram no perfil por hora.
+            if (s.OnBattery || s.IntervalSeconds <= 0 || s.Source == PlugHistoryImporter.DailySourceName) continue;
             var end = s.Timestamp.LocalDateTime;
             var cursor = end.AddSeconds(-s.IntervalSeconds);
             var rate = s.TariffRsKwh ?? fallbackRate;
@@ -312,7 +332,8 @@ public static class UsageCalculator
 
         foreach (var s in samples)
         {
-            if (s.OnBattery || s.IntervalSeconds <= 0) continue; // Etapa B: hora na bateria não conta como coberta
+            // Hora na bateria não conta como coberta; dia recuperado só pelo total também não cobre hora nenhuma.
+            if (s.OnBattery || s.IntervalSeconds <= 0 || s.Source == PlugHistoryImporter.DailySourceName) continue;
             var end = s.Timestamp.LocalDateTime;
             var cursor = end.AddSeconds(-s.IntervalSeconds);
             while (cursor < end)

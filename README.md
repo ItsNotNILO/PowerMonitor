@@ -2,6 +2,8 @@
 
 Programa de Windows (.NET 10, WPF) que **mede** (com tomada inteligente) ou **estima** (por software) o consumo de energia do PC e de outros aparelhos, guarda o histórico em um banco local (SQLite) e mostra consumo, custo em reais com os impostos da conta de luz, projeção do mês, calendário de consumo e simulação da conta por bandeira tarifária.
 
+🌐 **Site do programa:** https://itsnotnilo.github.io/PowerMonitor/ — apresentação, como funciona e download da versão mais recente.
+
 ## Requisitos
 - Windows 10 ou 11 (64 bits).
 - **.NET 10 SDK** (https://dotnet.microsoft.com/download/dotnet/10.0): o `instalar.cmd` e o `testar-tudo.cmd` compilam o projeto.

@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
+using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace PowerMonitor.Desktop;
@@ -10,6 +11,10 @@ namespace PowerMonitor.Desktop;
 /// (PowerMonitor-Setup.exe) e roda ele por cima — o Inno Setup fecha o programa, troca os arquivos e
 /// mantém o histórico. A verificação nunca trava o programa: sem internet, sem repositório ou com
 /// resposta inválida, ela só falha em silêncio (a automática) ou com uma mensagem curta (a manual).
+/// Endurecido na 13.26: só o asset com nome exato, só download https de host do GitHub (inclusive
+/// depois do redirect) e só executa com o SHA256 da release conferindo — sem o arquivo .sha256,
+/// ou com hash divergente, não baixa nem executa. O hash vem na mesma release: é prova de
+/// integridade do download, não assinatura de quem publicou.
 /// </summary>
 public static class UpdateChecker
 {
@@ -20,19 +25,34 @@ public static class UpdateChecker
     public const string GitHubOwner = "ItsNotNILO";
     public const string GitHubRepo = "PowerMonitor";
 
-    /// <summary>Versão desta instalação, comparável por número (a tag da release usa o mesmo formato: v13.25.0).</summary>
-    public static readonly Version CurrentVersion = new(13, 25, 0);
+    /// <summary>Versão desta instalação, comparável por número (a tag da release usa o mesmo formato: v13.26.0).</summary>
+    public static readonly Version CurrentVersion = new(13, 26, 0);
 
     /// <summary>Versão para mostrar na tela (rodapé, avisos de atualização).</summary>
-    public const string DisplayVersion = "13.25";
+    public const string DisplayVersion = "13.26";
 
     /// <summary>Nome do instalador anexado a cada release no GitHub.</summary>
     public const string SetupFileName = "PowerMonitor-Setup.exe";
 
+    /// <summary>Nome do arquivo com o SHA256 do instalador, anexado junto em cada release (13.26).</summary>
+    public const string Sha256FileName = SetupFileName + ".sha256";
+
+    /// <summary>Hosts de onde o instalador pode vir: o GitHub e o armazenamento das releases dele.
+    /// Qualquer outro host — mesmo vindo no JSON da API ou num redirect — é recusado.</summary>
+    private static readonly string[] AllowedDownloadHosts =
+        { "github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com" };
+
+    /// <summary>True só para URL https de host do GitHub, sem usuário/senha embutidos.</summary>
+    public static bool IsAllowedDownloadUrl(string? url) =>
+        Uri.TryCreate(url, UriKind.Absolute, out var uri)
+        && uri.Scheme == Uri.UriSchemeHttps
+        && string.IsNullOrEmpty(uri.UserInfo)
+        && AllowedDownloadHosts.Contains(uri.Host, StringComparer.OrdinalIgnoreCase);
+
     /// <summary>URL da última release no GitHub (API pública, sem login).</summary>
     public static string LatestReleaseUrl => $"https://api.github.com/repos/{GitHubOwner}/{GitHubRepo}/releases/latest";
 
-    /// <summary>Lê uma tag de release ("v13.25.0" ou "13.25.0"; "13.25" vira 13.25.0). Devolve false para tags inválidas.</summary>
+    /// <summary>Lê uma tag de release ("v13.26.0" ou "13.26.0"; "13.26" vira 13.26.0). Devolve false para tags inválidas.</summary>
     public static bool TryParseVersion(string? tag, out Version version)
     {
         version = new Version(0, 0);
@@ -50,12 +70,14 @@ public static class UpdateChecker
     /// <summary>True quando a versão da release é mais nova que a instalada.</summary>
     public static bool IsNewer(Version latest, Version current) => latest > current;
 
-    /// <summary>Lê o JSON da release do GitHub (tag_name + assets[].browser_download_url do Setup.exe).
-    /// Sem o Setup.exe anexado, DownloadUrl fica null (a release existe, mas não dá para instalar por ela).</summary>
-    public static bool TryParseRelease(string json, out Version? version, out string? downloadUrl)
+    /// <summary>Lê o JSON da release do GitHub (tag_name + assets do instalador e do .sha256 dele).
+    /// Só valem os assets com nome exato e link https de host do GitHub; qualquer outro .exe da
+    /// release é ignorado. Sem o instalador ou sem o .sha256, a URL correspondente fica null.</summary>
+    public static bool TryParseRelease(string json, out Version? version, out string? downloadUrl, out string? sha256Url)
     {
         version = null;
         downloadUrl = null;
+        sha256Url = null;
         try
         {
             using var doc = JsonDocument.Parse(json);
@@ -68,12 +90,11 @@ public static class UpdateChecker
                 foreach (var asset in assets.EnumerateArray())
                 {
                     if (!asset.TryGetProperty("name", out var name) || name.ValueKind != JsonValueKind.String) continue;
-                    if (!name.GetString()!.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) continue;
-                    if (asset.TryGetProperty("browser_download_url", out var url) && url.ValueKind == JsonValueKind.String)
-                    {
-                        downloadUrl = url.GetString();
-                        break;
-                    }
+                    if (!asset.TryGetProperty("browser_download_url", out var url) || url.ValueKind != JsonValueKind.String) continue;
+                    var assetUrl = url.GetString();
+                    if (!IsAllowedDownloadUrl(assetUrl)) continue;
+                    if (name.GetString() == SetupFileName) downloadUrl ??= assetUrl;
+                    else if (name.GetString() == Sha256FileName) sha256Url ??= assetUrl;
                 }
             }
             return true;
@@ -94,7 +115,7 @@ public static class UpdateChecker
         Failed
     }
 
-    public sealed record CheckResult(CheckStatus Status, Version? LatestVersion, string? DownloadUrl, string? Error);
+    public sealed record CheckResult(CheckStatus Status, Version? LatestVersion, string? DownloadUrl, string? Error, string? Sha256Url = null);
 
     /// <summary>Consulta a última release no GitHub. Nunca lança exceção: qualquer falha devolve Failed
     /// (a verificação automática ignora; a manual mostra a mensagem). O cliente é do chamador.</summary>
@@ -109,13 +130,16 @@ public static class UpdateChecker
             if (!response.IsSuccessStatusCode)
                 return new CheckResult(CheckStatus.Failed, null, null, "o GitHub respondeu " + (int)response.StatusCode);
             var json = await response.Content.ReadAsStringAsync(token).ConfigureAwait(false);
-            if (!TryParseRelease(json, out var version, out var url) || version is null)
+            if (!TryParseRelease(json, out var version, out var url, out var shaUrl) || version is null)
                 return new CheckResult(CheckStatus.Failed, null, null, "a resposta do GitHub não trouxe uma versão válida");
+            if (!IsNewer(version, CurrentVersion))
+                return new CheckResult(CheckStatus.UpToDate, version, null, null);
             if (url is null)
-                return new CheckResult(CheckStatus.Failed, version, null, "a versão " + version + " não tem o instalador (Setup.exe) na release");
-            return IsNewer(version, CurrentVersion)
-                ? new CheckResult(CheckStatus.Available, version, url, null)
-                : new CheckResult(CheckStatus.UpToDate, version, null, null);
+                return new CheckResult(CheckStatus.Failed, version, null, "a versão " + version + " não tem o instalador (" + SetupFileName + ") na release");
+            if (shaUrl is null)
+                return new CheckResult(CheckStatus.Failed, version, null,
+                    "a versão " + version + " não tem o arquivo de conferência (" + Sha256FileName + ") na release; por segurança, a atualização não foi baixada");
+            return new CheckResult(CheckStatus.Available, version, url, null, shaUrl);
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException)
         {
@@ -123,33 +147,72 @@ public static class UpdateChecker
         }
     }
 
-    /// <summary>Baixa o Setup.exe para o destino (pasta temporária). Devolve false em qualquer falha e,
-    /// se o download quebrou no meio, apaga o arquivo parcial. Nunca apaga nada do usuário.</summary>
-    public static async Task<bool> DownloadSetupAsync(HttpClient client, string url, string destination, IProgress<double>? progress = null, CancellationToken token = default)
+    /// <summary>Baixa o instalador e o .sha256 dele, confere o SHA256 e só então deixa o arquivo
+    /// no destino. Devolve null se deu certo; senão o motivo, pronto para a tela. Em qualquer falha
+    /// apaga o arquivo parcial/divergente — instalador sem conferência nunca é executado (13.26).</summary>
+    public static async Task<string?> DownloadAndVerifyAsync(HttpClient client, string url, string sha256Url,
+        string destination, IProgress<double>? progress = null, CancellationToken token = default)
     {
+        if (!IsAllowedDownloadUrl(url) || !IsAllowedDownloadUrl(sha256Url))
+            return "o link de download não é do GitHub; por segurança, nada foi baixado";
         try
         {
+            var expectedHash = await DownloadExpectedHashAsync(client, sha256Url, token).ConfigureAwait(false);
+            if (expectedHash is null)
+                return "não foi possível ler o arquivo de conferência (" + Sha256FileName + ") da release; por segurança, nada foi instalado";
+
             using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
-            if (!response.IsSuccessStatusCode) return false;
+            if (!response.IsSuccessStatusCode) return "o GitHub respondeu " + (int)response.StatusCode + " ao baixar o instalador";
+            // o link do GitHub redireciona para o armazenamento dele; se o destino final sair
+            // dos hosts do GitHub, recusa mesmo com o link inicial certo (o handler real sempre
+            // preenche o RequestMessage final; null só acontece em handler de mentira do teste)
+            if (response.RequestMessage?.RequestUri is { } finalUri && !IsAllowedDownloadUrl(finalUri.ToString()))
+                return "o download foi redirecionado para fora do GitHub; por segurança, nada foi instalado";
+
             var total = response.Content.Headers.ContentLength;
             await using var stream = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
-            await using var file = new FileStream(destination, FileMode.Create, FileAccess.Write, FileShare.None);
-            var buffer = new byte[81920];
-            long read = 0;
-            int n;
-            while ((n = await stream.ReadAsync(buffer, token).ConfigureAwait(false)) > 0)
+            await using (var file = new FileStream(destination, FileMode.Create, FileAccess.Write, FileShare.None))
             {
-                await file.WriteAsync(buffer.AsMemory(0, n), token).ConfigureAwait(false);
-                read += n;
-                if (total is > 0) progress?.Report((double)read / total.Value * 100);
+                var buffer = new byte[81920];
+                long read = 0;
+                int n;
+                while ((n = await stream.ReadAsync(buffer, token).ConfigureAwait(false)) > 0)
+                {
+                    await file.WriteAsync(buffer.AsMemory(0, n), token).ConfigureAwait(false);
+                    read += n;
+                    if (total is > 0) progress?.Report((double)read / total.Value * 100);
+                }
             }
-            return true;
+
+            byte[] actualHash;
+            await using (var file = File.OpenRead(destination))
+                actualHash = await SHA256.HashDataAsync(file, token).ConfigureAwait(false);
+            if (!CryptographicOperations.FixedTimeEquals(actualHash, expectedHash))
+            {
+                try { File.Delete(destination); } catch { }
+                return "o instalador baixado não confere com o SHA256 da release (download corrompido ou trocado); ele foi apagado e nada foi instalado";
+            }
+            return null;
         }
-        catch
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException or IOException)
         {
             try { File.Delete(destination); } catch { }
-            return false;
+            return "falha ao baixar a atualização (" + ex.Message + ")";
         }
+    }
+
+    /// <summary>Baixa e lê o .sha256 da release: primeira palavra do arquivo, 64 hex. Null se não der.</summary>
+    private static async Task<byte[]?> DownloadExpectedHashAsync(HttpClient client, string sha256Url, CancellationToken token)
+    {
+        using var response = await client.GetAsync(sha256Url, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode) return null;
+        if (response.RequestMessage?.RequestUri is { } finalUri && !IsAllowedDownloadUrl(finalUri.ToString())) return null;
+        var text = await response.Content.ReadAsStringAsync(token).ConfigureAwait(false);
+        if (text.Length > 4096) return null;
+        var first = text.Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+        if (first is null || first.Length != 64) return null;
+        try { return Convert.FromHexString(first); }
+        catch (FormatException) { return null; }
     }
 
     /// <summary>Roda o instalador elevado (o Inno Setup fecha o programa, troca os arquivos e mantém o histórico).</summary>

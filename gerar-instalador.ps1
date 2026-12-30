@@ -67,10 +67,18 @@ $setup = Join-Path $PSScriptRoot 'installer\saida\PowerMonitor-Setup.exe'
 if (-not (Test-Path $setup)) { Falhar "Nao encontrei $setup depois de gerar." }
 $tam = [math]::Round((Get-Item $setup).Length / 1MB, 1)
 
+# --- 3. arquivo de conferencia (13.26): o atualizador exige o .sha256 na release e
+# confere o instalador baixado antes de executar. Formato: "<hash>  PowerMonitor-Setup.exe"
+$hash = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
+$shaFile = "$setup.sha256"
+[System.IO.File]::WriteAllText($shaFile, "$hash  PowerMonitor-Setup.exe`n", [System.Text.Encoding]::ASCII)
+Write-Host "Conferencia SHA256: $shaFile"
+
 Write-Host ''
 Write-Host 'Instalador gerado.' -ForegroundColor Green
 Write-Host "  Arquivo:  $setup ($tam MB)"
 Write-Host ''
+Write-Host 'Para publicar: suba o PowerMonitor-Setup.exe E o PowerMonitor-Setup.exe.sha256 juntos na release (sem o .sha256 o atualizador recusa a atualizacao).'
 Write-Host 'Para testar: copie o PowerMonitor-Setup.exe para um PC (ou maquina virtual) SEM .NET, rode como administrador e abra o programa.'
 Write-Host 'Para atualizar um PC que ja tem o programa: rode o instalador novo por cima (ele fecha o programa, troca os arquivos e mantem o historico).'
 try { Stop-Transcript | Out-Null } catch { }

@@ -1570,7 +1570,7 @@ public partial class MainWindow : Window
     /// roda o instalador elevado e fecha o programa para o Inno Setup trocar os arquivos (o histórico é mantido).</summary>
     private void OfferUpdate(UpdateChecker.CheckResult result)
     {
-        if (result.LatestVersion is null || result.DownloadUrl is null) return;
+        if (result.LatestVersion is null || result.DownloadUrl is null || result.Sha256Url is null) return;
         var answer = MessageBox.Show(this,
             $"Nova versão disponível: {result.LatestVersion} (você está na {UpdateChecker.DisplayVersion}).\n\nBaixar e instalar agora? O instalador fecha o programa, atualiza os arquivos e mantém o histórico.",
             "PowerMonitor — atualização disponível", MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -1584,11 +1584,13 @@ public partial class MainWindow : Window
         var tempPath = Path.Combine(Path.GetTempPath(), UpdateChecker.SetupFileName);
         var progress = new Progress<double>(p => UpdateStatusText.Text = $"Baixando atualização… {p:0}%");
         using var client = UpdateChecker.CreateClient();
-        var ok = await UpdateChecker.DownloadSetupAsync(client, result.DownloadUrl!, tempPath, progress);
-        if (!ok)
+        // 13.26: baixa e confere o SHA256 da release antes de executar qualquer coisa
+        var downloadError = await UpdateChecker.DownloadAndVerifyAsync(
+            client, result.DownloadUrl!, result.Sha256Url!, tempPath, progress);
+        if (downloadError is not null)
         {
             UpdateStatusText.Text = "Não foi possível baixar a atualização. Tente de novo mais tarde.";
-            MessageBox.Show(this, "Não foi possível baixar a atualização. Verifique a internet e tente de novo.",
+            MessageBox.Show(this, "Não foi possível baixar a atualização: " + downloadError + ".",
                 "PowerMonitor", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }

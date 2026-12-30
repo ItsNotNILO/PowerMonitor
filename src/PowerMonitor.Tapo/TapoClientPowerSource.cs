@@ -11,13 +11,15 @@ namespace PowerMonitor.Tapo;
 public static class TapoSupport
 {
     public static void Register() =>
-        PlugFactory.TapoSourceFactory = (host, email, password) => new TapoClientPowerSource(host, email, password);
+        PlugFactory.TapoSourceFactory = (host, email, password, allowLegacy) =>
+            new TapoClientPowerSource(host, email, password, allowLegacy);
 }
 
 /// <summary>
 /// Lê a potência de uma tomada TP-Link Tapo P110/P115 pela rede local usando a biblioteca KasaTapoClient, que fala o
-/// protocolo TPAP (firmware 1.4 em diante, o que dava HTTP 403). Se a biblioteca falhar, tenta o protocolo interno
-/// (KLAP e securePassthrough), que funciona em firmware que ainda aceita a chave de compatibilidade com terceiros.
+/// protocolo TPAP (firmware 1.4 em diante, o que dava HTTP 403), sempre com transporte explícito: sem descoberta
+/// automática e sem credenciais padrão (13.26, desenho do Mini). Se a biblioteca falhar, tenta o protocolo interno
+/// KLAP. O protocolo antigo (securePassthrough) só entra com permissão explícita por tomada, nos dois caminhos.
 /// A conexão fica aberta entre as leituras.
 /// </summary>
 public sealed class TapoClientPowerSource : IPowerSource, IPowerSourceDiagnostics, IRawQuerySource, IDisposable
@@ -27,34 +29,27 @@ public sealed class TapoClientPowerSource : IPowerSource, IPowerSourceDiagnostic
     private readonly string _email;
     private readonly string _password;
     private readonly TapoPowerSource _builtIn;
+    private readonly bool _allowLegacyProtocol;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private Task<KasaDevice>? _connecting;
 
-    public TapoClientPowerSource(string host, string email, string password)
+    public TapoClientPowerSource(string host, string email, string password, bool allowLegacyProtocol = false)
     {
-        (_host, _port) = SplitHost(host);
+        // defesa em profundidade: só IP privado literal, conferido de novo ao conectar,
+        // mesmo se um cadastro antigo/importado tiver nome ou endereço público.
+        // Cadastro antigo com ":80" é normalizado para o IP limpo.
+        _host = TapoHost.NormalizeLocal(host)
+            ?? throw new ArgumentException(TapoHost.ValidateLocal(host) ?? "Endereço da tomada inválido.");
+        _port = 80;
         _email = email.Trim();
         _password = password;
-        _builtIn = new TapoPowerSource(host, email, password);
+        _allowLegacyProtocol = allowLegacyProtocol;
+        _builtIn = new TapoPowerSource(_host, _email, password, allowLegacyProtocol);
     }
 
     public string Name => "Tomada Tapo (" + _host + ")";
     public PowerOrigin Origin => PowerOrigin.Measured;
     public string? LastError { get; private set; }
-
-    /// <summary>Aceita "192.168.1.50", "192.168.1.50:80" ou "http://192.168.1.50".</summary>
-    private static (string Host, int Port) SplitHost(string input)
-    {
-        var text = input.Trim();
-        if (text.StartsWith("http://", StringComparison.OrdinalIgnoreCase)) text = text[7..];
-        else if (text.StartsWith("https://", StringComparison.OrdinalIgnoreCase)) text = text[8..];
-        var slash = text.IndexOf('/');
-        if (slash >= 0) text = text[..slash];
-        var colon = text.LastIndexOf(':');
-        if (colon > 0 && int.TryParse(text[(colon + 1)..], out var port) && port is > 0 and < 65536)
-            return (text[..colon], port);
-        return (text, 80);
-    }
 
     public async Task<PowerReading?> ReadAsync(CancellationToken ct = default)
     {
@@ -142,7 +137,12 @@ public sealed class TapoClientPowerSource : IPowerSource, IPowerSourceDiagnostic
             request["terminal_uuid"] = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
 
             var task = (Task<string>)send.Invoke(transport, new object[] { JsonSerializer.Serialize(request), ct })!;
-            return await task;
+            var response = await task;
+            // A biblioteca já bufferizou a resposta, mas nada gigante segue para o parser:
+            // teto antes de qualquer JSON (13.26).
+            if (response.Length > 256 * 1024)
+                throw new InvalidOperationException("a tomada respondeu com dados demais — não parece uma Tapo");
+            return response;
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -171,44 +171,33 @@ public sealed class TapoClientPowerSource : IPowerSource, IPowerSourceDiagnostic
     private async Task<KasaDevice> ConnectAsync()
     {
         var credentials = new DeviceCredentials(_email, _password);
-        try
-        {
-            // protocolo TPAP, porta e HTTP informados (é o que a tomada P110 com firmware 1.4 usa)
-            var parameters = new DeviceConnectionParameters(
-                deviceFamily: DeviceFamilyKind.SmartTapoPlug,
-                encryptionKind: DeviceEncryptionKind.Tpap,
-                loginVersion: null,
-                useHttps: false,
-                httpPort: _port);
-            var options = new DeviceConnectionOptions(
-                transportKind: DeviceTransportKind.HttpToken,
-                connectionParameters: parameters,
-                useSsl: false,
-                useDefaultCredentials: false,
-                defaultCredentialProfile: DefaultCredentialProfile.None,
-                applicationPath: "/",
-                useSecurePassthrough: true,
-                tpapKeepAliveInterval: null);
-            var configuration = new DeviceConfiguration(
-                host: _host,
-                port: _port,
-                credentials: credentials,
-                connectionOptions: options,
-                timeout: TimeSpan.FromSeconds(10));
-            return await Discover.ConnectAsync(configuration);
-        }
-        catch (Exception tpapError)
-        {
-            // outro protocolo: deixa a biblioteca descobrir qual a tomada usa
-            try
-            {
-                return await Discover.DiscoverSingleAsync(_host, credentials: credentials, timeout: TimeSpan.FromSeconds(10));
-            }
-            catch (Exception discoveryError)
-            {
-                throw new InvalidOperationException(tpapError.Message + " / " + discoveryError.Message);
-            }
-        }
+        // Transporte explícito TPAP/HTTP na porta 80: é o que a P110 com firmware novo usa, e o
+        // transporte explícito impede a descoberta automática da biblioteca — ela podia escolher
+        // outro protocolo sozinha, inclusive o antigo sem permissão (13.26). Credenciais padrão
+        // desligadas explicitamente. Limite honesto: a API da biblioteca não expõe redirect/teto
+        // de resposta internos dela; o que dá para fechar por aqui está fechado.
+        var parameters = new DeviceConnectionParameters(
+            deviceFamily: DeviceFamilyKind.SmartTapoPlug,
+            encryptionKind: DeviceEncryptionKind.Tpap,
+            loginVersion: null,
+            useHttps: false,
+            httpPort: _port);
+        var options = new DeviceConnectionOptions(
+            transportKind: DeviceTransportKind.HttpToken,
+            connectionParameters: parameters,
+            useSsl: false,
+            useDefaultCredentials: false,
+            defaultCredentialProfile: DefaultCredentialProfile.None,
+            applicationPath: "/",
+            useSecurePassthrough: _allowLegacyProtocol,
+            tpapKeepAliveInterval: null);
+        var configuration = new DeviceConfiguration(
+            host: _host,
+            port: _port,
+            credentials: credentials,
+            connectionOptions: options,
+            timeout: TimeSpan.FromSeconds(10));
+        return await Discover.ConnectAsync(configuration);
     }
 
     private void DropDevice()

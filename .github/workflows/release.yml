@@ -51,5 +51,9 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: ${{ steps.ver.outputs.release_name }}
           body: |
-            PowerMonitor ${{ github.ref_name }} — baixe o PowerMonitor-Setup.exe e execute. Não precisa instalar o .NET separadamente: o instalador já leva o .NET junto. O instalador fecha o programa, atualiza os arquivos e mantém o histórico.
-          files: installer/saida/PowerMonitor-Setup.exe
+            PowerMonitor ${{ github.ref_name }} — baixe o PowerMonitor-Setup.exe e execute. O PowerMonitor-Setup.exe.sha256 é o arquivo de conferência que o atualizador do programa usa para validar o download. Não precisa instalar o .NET separadamente: o instalador já leva o .NET junto. O instalador fecha o programa, atualiza os arquivos e mantém o histórico.
+          # 13.26: o .sha256 vai junto; o atualizador do programa exige ele e confere
+          # o instalador baixado antes de executar (integridade do download)
+          files: |
+            installer/saida/PowerMonitor-Setup.exe
+            installer/saida/PowerMonitor-Setup.exe.sha256

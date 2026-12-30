@@ -28,6 +28,7 @@ public partial class PlugDialog : Window
         {
             TapoEmailBox.Text = existing.Entity ?? "";
             TapoPasswordBox.Password = existing.Token ?? "";
+            LegacyCheck.IsChecked = existing.AllowLegacyProtocol;
         }
         SelectType(existing?.Type ?? "shelly");
         SelectRole(existing?.Role ?? PlugRoles.Pc);
@@ -77,7 +78,7 @@ public partial class PlugDialog : Window
         else if (type == "tapo")
         {
             HostLabel.Text = "Endereço IP da tomada";
-            HostHint.Text = "Exemplo: 192.168.1.50. No app Tapo: toque na tomada, Configurações (engrenagem), Informações do dispositivo. Reserve esse IP no roteador para ele não mudar.";
+            HostHint.Text = "Exemplo: 192.168.1.50 — só o IP da rede de casa, sem porta e sem nome. No app Tapo: toque na tomada, Configurações (engrenagem), Informações do dispositivo. Reserve esse IP no roteador para ele não mudar.";
         }
         else
         {
@@ -126,11 +127,20 @@ public partial class PlugDialog : Window
             token = TapoPasswordBox.Password;
             if (entity.Length == 0) { error = "Informe o e-mail da conta TP-Link (o mesmo do app Tapo)."; return false; }
             if (token.Length == 0) { error = "Informe a senha da conta TP-Link."; return false; }
+            // 13.26: o login da TP-Link só vai para IP privado da rede de casa, na porta padrão.
+            var normalizedHost = TapoHost.NormalizeLocal(host);
+            if (normalizedHost is null) { error = TapoHost.ValidateLocal(host) ?? "Endereço da tomada inválido."; return false; }
+            host = normalizedHost;
         }
 
+        var allowLegacy = type == "tapo" && LegacyCheck.IsChecked == true;
         result = _existing is null
-            ? PlugConfig.Create(name, type, host, token, entity, SelectedRole)
-            : _existing with { Name = name, Type = type, Host = host, Token = token, Entity = entity, Role = PlugRoles.Normalize(SelectedRole) };
+            ? PlugConfig.Create(name, type, host, token, entity, SelectedRole, allowLegacy)
+            : _existing with
+            {
+                Name = name, Type = type, Host = host, Token = token, Entity = entity,
+                Role = PlugRoles.Normalize(SelectedRole), AllowLegacyProtocol = allowLegacy
+            };
         return true;
     }
 

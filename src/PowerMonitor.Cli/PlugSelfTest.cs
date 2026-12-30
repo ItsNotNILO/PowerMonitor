@@ -1,6 +1,8 @@
 using System.Net;
 using System.Net.Sockets;
+using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 using PowerMonitor.Core.Abstractions;
 using PowerMonitor.Core.Collection;
 using PowerMonitor.Core.Models;
@@ -48,16 +50,58 @@ internal static class PlugSelfTest
         // tomada TP-Link Tapo (protocolo KLAP, com uma tomada de mentira)
         using var tapoDevice = new FakeTapoDevice(FakeDevice.FreePort(), "conta@exemplo.com", "senha-123");
         tapoDevice.Start();
-        var tapo = new TapoPowerSource(tapoDevice.Host, "conta@exemplo.com", "senha-123");
+        // construtor interno do autoteste: a tomada de mentira mora em loopback, porta livre;
+        // cadastro de verdade só aceita IP privado na porta 80 (13.26)
+        var tapo = new TapoPowerSource("http://" + tapoDevice.Host, "conta@exemplo.com", "senha-123", allowLegacyProtocol: false, testEndpoint: true);
         var tapo1 = await tapo.ReadAsync();
         Check("Tapo (KLAP): le a potencia", tapo1 is { Origin: PowerOrigin.Measured } && Near(tapo1.Watts, 87.5), (tapo1?.Watts.ToString("0.0") ?? "sem leitura") + " " + tapo.LastError);
         tapoDevice.Watts = 150.25;
         var tapo2 = await tapo.ReadAsync();
         Check("Tapo (KLAP): segunda leitura na mesma sessao", Near(tapo2?.Watts, 150.25), tapo2?.Watts.ToString("0.00"));
-        var tapoBad = new TapoPowerSource(tapoDevice.Host, "conta@exemplo.com", "senha-errada");
+        var tapoBad = new TapoPowerSource("http://" + tapoDevice.Host, "conta@exemplo.com", "senha-errada", allowLegacyProtocol: false, testEndpoint: true);
         Check("Tapo com senha errada nao vira leitura", await tapoBad.ReadAsync() is null && tapoBad.LastError is { Length: > 0 }, tapoBad.LastError);
-        var tapoFactory = PlugFactory.Create(PlugConfig.Create("Tapo", "tapo", tapoDevice.Host, "senha-123", "conta@exemplo.com"));
+        var tapoFactory = PlugFactory.Create(PlugConfig.Create("Tapo", "tapo", "192.168.1.50", "senha-123", "conta@exemplo.com"));
         Check("Cadastro de tomada Tapo cria a fonte de leitura", tapoFactory is IPowerSource);
+
+        // ----- 13.26: segurança da Tapo (IP privado, protocolo antigo só com permissão) -----
+        Check("13.26 Tapo: IP privado aceito e cadastro antigo com :80/http:// normalizado",
+            TapoHost.NormalizeLocal("192.168.1.50") == "192.168.1.50"
+            && TapoHost.NormalizeLocal("192.168.1.50:80") == "192.168.1.50"
+            && TapoHost.NormalizeLocal("http://10.0.0.7") == "10.0.0.7"
+            && TapoHost.NormalizeLocal("172.16.0.9") == "172.16.0.9");
+        Check("13.26 Tapo: IP publico, nome e .local recusados (login nao sai da rede de casa)",
+            TapoHost.NormalizeLocal("8.8.8.8") is null
+            && TapoHost.NormalizeLocal("tomada.local") is null
+            && TapoHost.NormalizeLocal("minha-tomada") is null
+            && PlugFactory.Create(PlugConfig.Create("Tapo", "tapo", "8.8.8.8", "senha-123", "conta@exemplo.com")) is null);
+        Check("13.26 Tapo: loopback, CGNAT, link-local e porta diferente de 80 recusados",
+            TapoHost.NormalizeLocal("127.0.0.1") is null
+            && TapoHost.NormalizeLocal("100.64.0.1") is null
+            && TapoHost.NormalizeLocal("169.254.1.1") is null
+            && TapoHost.NormalizeLocal("192.168.1.50:8080") is null);
+        var oldPlugJson = "{\"Id\":\"abc\",\"Name\":\"Tapo\",\"Type\":\"tapo\",\"Host\":\"192.168.1.50\",\"Token\":\"x\",\"Entity\":\"a@b.com\"}";
+        var oldPlug = JsonSerializer.Deserialize<PlugConfig>(oldPlugJson);
+        var legacyPlug = PlugConfig.Create("Tapo", "tapo", "192.168.1.50", "senha-123", "conta@exemplo.com", allowLegacyProtocol: true);
+        var legacyRoundTrip = JsonSerializer.Deserialize<PlugConfig>(JsonSerializer.Serialize(legacyPlug));
+        Check("13.26 Tapo: cadastro antigo sem o campo le protocolo antigo desligado; ligado persiste",
+            oldPlug is { AllowLegacyProtocol: false } && legacyRoundTrip is { AllowLegacyProtocol: true });
+        // tomada antiga de mentira em memoria (sem rede): KLAP responde 404, so o securePassthrough
+        var legacyHandler = new LegacyTapoHandler("senha-123");
+        using var legacyClient = new HttpClient(legacyHandler);
+        var legacyOff = new TapoPowerSource("http://192.168.1.50", "conta@exemplo.com", "senha-123",
+            allowLegacyProtocol: false, testEndpoint: true, http: legacyClient);
+        var legacyOffReading = await legacyOff.ReadAsync();
+        Check("13.26 Tapo: sem permissao, protocolo antigo nao recebe a senha e o erro diz onde ligar",
+            legacyOffReading is null
+            && legacyHandler.LoginAttempts == 0
+            && legacyOff.LastError is not null && legacyOff.LastError.Contains("Permitir protocolo antigo"),
+            legacyOff.LastError);
+        var legacyOn = new TapoPowerSource("http://192.168.1.50", "conta@exemplo.com", "senha-123",
+            allowLegacyProtocol: true, testEndpoint: true, http: legacyClient);
+        var legacyOnReading = await legacyOn.ReadAsync();
+        Check("13.26 Tapo: com permissao explicita, o protocolo antigo le a potencia",
+            Near(legacyOnReading?.Watts, 87.5) && legacyHandler.LoginAttempts >= 1,
+            (legacyOnReading?.Watts.ToString("0.0") ?? "sem leitura") + " " + legacyOn.LastError);
 
         // descoberta na rede
         dev.Mode = "gen2";
@@ -90,5 +134,82 @@ internal static class PlugSelfTest
 
         Console.WriteLine(failures == 0 ? "RESULTADO: TUDO OK" : $"RESULTADO: {failures} falha(s)");
         return failures == 0 ? 0 : 1;
+    }
+
+    /// <summary>Tomada Tapo antiga de mentira, em memória (sem rede): o KLAP responde 404 e só o
+    /// securePassthrough funciona, com RSA/AES de verdade. Conta os logins recebidos para provar
+    /// que, sem a permissão do protocolo antigo, a senha nem é enviada (13.26).</summary>
+    private sealed class LegacyTapoHandler : HttpMessageHandler
+    {
+        private readonly string _password;
+        private byte[]? _key;
+        private byte[]? _iv;
+
+        public LegacyTapoHandler(string password) => _password = password;
+
+        public int LoginAttempts { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            var path = request.RequestUri!.AbsolutePath;
+            if (path == "/app/handshake1")
+                return new HttpResponseMessage(HttpStatusCode.NotFound); // firmware antigo: KLAP não suportado
+            if (path != "/app")
+                return new HttpResponseMessage(HttpStatusCode.NotFound);
+
+            var body = request.Content is null ? "" : await request.Content.ReadAsStringAsync(ct);
+            using var doc = JsonDocument.Parse(body);
+            var method = doc.RootElement.GetProperty("method").GetString();
+            if (method == "handshake")
+            {
+                var pem = doc.RootElement.GetProperty("params").GetProperty("key").GetString()!;
+                using var rsa = RSA.Create();
+                rsa.ImportFromPem(pem);
+                var secret = RandomNumberGenerator.GetBytes(32);
+                _key = secret[..16];
+                _iv = secret[16..];
+                var encrypted = rsa.Encrypt(secret, RSAEncryptionPadding.Pkcs1);
+                var handshakeReply = new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(
+                        "{\"error_code\":0,\"result\":{\"key\":\"" + Convert.ToBase64String(encrypted) + "\"}}",
+                        Encoding.UTF8, "application/json")
+                };
+                handshakeReply.Headers.TryAddWithoutValidation("Set-Cookie", "TP_SESSIONID=ABC123TESTE;TIMEOUT=86400");
+                return handshakeReply;
+            }
+            if (method == "securePassthrough" && _key is not null && _iv is not null)
+            {
+                using var aes = Aes.Create();
+                aes.Key = _key;
+                var inner = Encoding.UTF8.GetString(aes.DecryptCbc(
+                    Convert.FromBase64String(doc.RootElement.GetProperty("params").GetProperty("request").GetString()!),
+                    _iv, PaddingMode.PKCS7));
+                string innerReply;
+                if (inner.Contains("login_device"))
+                {
+                    LoginAttempts++;
+                    innerReply = inner.Contains(Convert.ToBase64String(Encoding.UTF8.GetBytes(_password)))
+                        ? "{\"error_code\":0,\"result\":{\"token\":\"TOKEN123\"}}"
+                        : "{\"error_code\":-1501}";
+                }
+                else if (inner.Contains("get_energy_usage"))
+                {
+                    innerReply = "{\"error_code\":0,\"result\":{\"current_power\":87500}}";
+                }
+                else innerReply = "{\"error_code\":-1}";
+                var encryptedReply = aes.EncryptCbc(Encoding.UTF8.GetBytes(innerReply), _iv, PaddingMode.PKCS7);
+                return new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(
+                        "{\"error_code\":0,\"result\":{\"response\":\"" + Convert.ToBase64String(encryptedReply) + "\"}}",
+                        Encoding.UTF8, "application/json")
+                };
+            }
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("{\"error_code\":-1}", Encoding.UTF8, "application/json")
+            };
+        }
     }
 }

@@ -43,7 +43,7 @@ As duas formas nunca se misturam: um dia é estimado, medido ou parte de cada (d
 4. Em **Função da tomada**, deixe **Mede o PC** se a tomada alimenta o computador. Se ela alimenta outro aparelho (monitor, roteador, geladeira…), escolha **Outro aparelho (monitor, roteador, geladeira...)** — o consumo soma ao do PC, sem contar em dobro.
 5. Preencha os dados conforme o tipo:
    - **Shelly ou Tasmota:** informe o **Endereço IP da tomada**. Não sabe o IP? Clique em **Detectar na rede** e escolha a tomada na lista que aparecer.
-   - **Tapo P110:** informe o **Endereço IP da tomada**, o **E-mail da conta TP-Link (o mesmo do app Tapo)** e a **Senha da conta TP-Link**. A leitura é pela rede local, sem nuvem. O e-mail e a senha ficam criptografados neste PC — só o seu usuário do Windows consegue abrir.
+   - **Tapo P110:** informe o **Endereço IP da tomada** (só o IP da rede de casa, ex.: 192.168.1.50, sem porta e sem nome), o **E-mail da conta TP-Link (o mesmo do app Tapo)** e a **Senha da conta TP-Link**. A leitura é pela rede local, sem nuvem. O e-mail e a senha ficam criptografados neste PC — só o seu usuário do Windows consegue abrir. Se a tomada for antiga e o programa avisar que ela só responde pelo protocolo antigo, a leitura para por segurança: edite a tomada e marque **Permitir protocolo antigo** só se ela for antiga mesmo e você confiar na sua rede.
    - **Home Assistant:** informe o endereço do Home Assistant (por exemplo, `http://IP:8123`), o **Token de acesso do Home Assistant** (no Home Assistant: seu perfil, no canto inferior esquerdo, aba **Segurança**, **Tokens de acesso de longa duração**, **Criar token**) e a **Entidade do sensor de potência** (por exemplo, `sensor.tomada_pc_current_consumption` — é o sensor em W, "Consumo atual", da sua tomada, em **Configurações → Dispositivos e serviços**). O token também fica criptografado neste PC.
 6. Clique em **Testar leitura**. Se a leitura voltar com watts, está funcionando. Clique em **Salvar**.
 7. A tomada aparece na **linha de tomadas** do painel, com uma bolinha: **verde** = respondendo; **cinza** = sem resposta. A partir daí o PC passa a ser medido, e o selo do painel muda para **Medido** (verde).
@@ -199,4 +199,4 @@ Se todos os 5 itens estão marcados, está pronto: deixe o programa medindo e vo
 
 ---
 
-*PowerMonitor 13.25 (Etapas B e C). Se algum nome de botão ou campo estiver diferente na sua versão, vale o que está na tela — e avise, para o tutorial ser corrigido.*
+*PowerMonitor 13.26 (Etapas B e C). Se algum nome de botão ou campo estiver diferente na sua versão, vale o que está na tela — e avise, para o tutorial ser corrigido.*

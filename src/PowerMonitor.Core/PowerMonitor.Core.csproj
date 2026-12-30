@@ -5,6 +5,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <!-- O autoteste (Cli) usa o construtor interno da fonte Tapo para a tomada de mentira em
+         loopback; cadastro de verdade só aceita IP privado na porta 80 (13.26). -->
+    <InternalsVisibleTo Include="PowerMonitor.Cli" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Leitura do texto do PDF da conta de luz (importação da tarifa): só extração de texto, sem escrita.
          Versão exata e pré-lançamento de propósito: o PdfPig NÃO tem nenhuma versão estável publicada no
          NuGet (só 0.1.9-alpha001-patch1 e 1.7.0-custom-5), e a versão flutuante "0.1.*" só resolve versões

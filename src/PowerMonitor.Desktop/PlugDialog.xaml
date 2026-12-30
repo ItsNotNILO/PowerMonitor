@@ -53,6 +53,10 @@
       <PasswordBox x:Name="TapoPasswordBox" Style="{StaticResource PasswordField}" Margin="0,6,0,0"/>
       <TextBlock Text="A TP-Link não tem token: a tomada confere o e-mail e a senha da conta em que ela foi cadastrada. A leitura é pela rede local, sem nuvem. O e-mail e a senha ficam salvos neste PC, criptografados (só este usuário do Windows consegue abrir)."
                  FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+      <CheckBox x:Name="LegacyCheck" Margin="0,12,0,0" Foreground="{DynamicResource TextPrimary}"
+                Content="Permitir protocolo antigo (só tomada com firmware antigo)"/>
+      <TextBlock Text="Desligado é o seguro: se a tomada só responder pelo protocolo antigo, a leitura para e a senha não é enviada. Ligue só se a tomada for antiga mesmo e você confiar na sua rede de casa — nesse protocolo, um aparelho falso no IP da tomada poderia colher o login."
+                 FontSize="{DynamicResource Fs11}" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
     </StackPanel>
 
     <StackPanel Orientation="Horizontal" Margin="0,14,0,0">

@@ -52,6 +52,10 @@ public static class CsvExport
     private static string Text(string? value)
     {
         if (string.IsNullOrEmpty(value)) return "";
+        // Fórmula de planilha (13.26): nome de tomada começando com = + - @ (mesmo depois de
+        // espaços) viraria fórmula ao abrir no Excel. O apóstrofo na frente força texto.
+        var first = value.TrimStart();
+        if (first.Length > 0 && first[0] is '=' or '+' or '-' or '@') value = "'" + value;
         return value.Contains(';') || value.Contains('"') || value.Contains('\n') || value.Contains('\r')
             ? "\"" + value.Replace("\"", "\"\"") + "\""
             : value;

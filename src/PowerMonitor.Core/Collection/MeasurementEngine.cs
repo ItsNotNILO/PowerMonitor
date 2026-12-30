@@ -295,7 +295,9 @@ public sealed class MeasurementEngine
 
         foreach (var config in configured)
         {
-            var signature = $"{config.Type}|{config.Host}|{config.Token}|{config.Entity}";
+            // AllowLegacyProtocol entra na assinatura: ligar/desligar a permissão do protocolo antigo
+            // (13.26) reinicia a leitura com a regra nova, sem precisar fechar o programa.
+            var signature = $"{config.Type}|{config.Host}|{config.Token}|{config.Entity}|{config.AllowLegacyProtocol}";
             if (_runtimes.TryGetValue(config.Id, out var existing))
             {
                 if (existing.Signature == signature)

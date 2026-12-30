@@ -69,3 +69,19 @@ $RECYCLE.BIN/
 
 # Relatorios de teste locais
 relatorio-teste-*.txt
+
+# Banco local, segredos e chaves (13.26): o .db tem histórico de consumo e senhas
+# cifradas; nunca sobe para o GitHub, nem por um "git add ." descuidado
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.pem
+*.key
+.keystore-pass

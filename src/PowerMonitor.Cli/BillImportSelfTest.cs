@@ -2375,6 +2375,14 @@ internal static class BillImportSelfTest
         Check("importacao: PDF sem texto (conta escaneada) avisa para baixar o PDF original",
             !BillPdfReader.TryExtractText(emptyPdf, out _, out var emptyError)
             && emptyError.Contains("foto", StringComparison.OrdinalIgnoreCase), emptyError);
+        // Tetos contra PDF malicioso/adulterado (31/12/2026, portados do Mini):
+        // arquivo acima de 20 MB é recusado antes de abrir o parser.
+        Check("importacao: PDF acima de 20 MB e recusado pelo teto, sem abrir o parser",
+            !BillPdfReader.TryExtractText(new byte[BillPdfReader.MaxPdfBytes + 1], out _, out var bigError)
+            && bigError.Contains("20 MB"), bigError);
+        Check("importacao: tetos de paginas, palavras e texto extraido definidos (50, 20000, 400000)",
+            BillPdfReader.MaxPages == 50 && BillPdfReader.MaxWordsPerPage == 20_000
+            && BillPdfReader.MaxExtractedChars == 400_000);
 
         // ---------- lembrete de fim de ciclo ----------
         var today = new DateTime(2026, 12, 5);

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -25,11 +25,11 @@ public static class UpdateChecker
     public const string GitHubOwner = "ItsNotNILO";
     public const string GitHubRepo = "PowerMonitor";
 
-    /// <summary>Versão desta instalação, comparável por número (a tag da release usa o mesmo formato: v13.26.0).</summary>
-    public static readonly Version CurrentVersion = new(13, 26, 0);
+    /// <summary>Versão desta instalação, comparável por número (a tag da release usa o mesmo formato: v13.27.0).</summary>
+    public static readonly Version CurrentVersion = new(13, 27, 0);
 
     /// <summary>Versão para mostrar na tela (rodapé, avisos de atualização).</summary>
-    public const string DisplayVersion = "13.26";
+    public const string DisplayVersion = "13.27";
 
     /// <summary>Nome do instalador anexado a cada release no GitHub.</summary>
     public const string SetupFileName = "PowerMonitor-Setup.exe";

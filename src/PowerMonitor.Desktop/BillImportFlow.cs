@@ -30,7 +30,22 @@ internal static class BillImportFlow
         byte[] bytes;
         try
         {
-            bytes = File.ReadAllBytes(fileDialog.FileName);
+            // Teto DURANTE a leitura (mesmo do Mini): antes lia o arquivo inteiro para a
+            // memória e só depois conferia — PDF gigante derrubava o programa antes do aviso.
+            using var stream = File.OpenRead(fileDialog.FileName);
+            using var memory = new MemoryStream();
+            var buffer = new byte[81920];
+            int read;
+            while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
+            {
+                if (memory.Length + read > BillPdfReader.MaxPdfBytes)
+                {
+                    error = "Este PDF passa de 20 MB — conta de luz não é isso tudo. Confira se escolheu o arquivo certo.";
+                    return false;
+                }
+                memory.Write(buffer, 0, read);
+            }
+            bytes = memory.ToArray();
         }
         catch (Exception ex)
         {

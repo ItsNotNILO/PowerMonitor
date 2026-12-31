@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Net.Http;
@@ -1952,35 +1952,35 @@ public partial class MainWindow
             // ----- 13.16: atualizador automático (GitHub Releases; os testes usam HTTP de mentira, nunca tocam na rede) -----
             // 13.19: verificação em toda abertura + a cada 4 h com o app rodando (a decisão é UpdateSchedule.ShouldCheck).
             // 13.26: só asset com nome exato, só host do GitHub e só executa com o SHA256 conferindo.
-            Check("atualizador: versão 13.26.1 é mais nova que a atual 13.26.0",
-                UpdateChecker.IsNewer(new Version(13, 26, 1), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão igual (13.26.0) não é atualização",
+            Check("atualizador: versão 13.27.1 é mais nova que a atual 13.27.0",
+                UpdateChecker.IsNewer(new Version(13, 27, 1), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão igual (13.27.0) não é atualização",
+                !UpdateChecker.IsNewer(new Version(13, 27, 0), UpdateChecker.CurrentVersion));
+            Check("atualizador: versão mais antiga (13.26.0) não é atualização",
                 !UpdateChecker.IsNewer(new Version(13, 26, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: versão mais antiga (13.25.0) não é atualização",
-                !UpdateChecker.IsNewer(new Version(13, 25, 0), UpdateChecker.CurrentVersion));
-            Check("atualizador: a tag 'v13.26.0' é lida como 13.26.0",
-                UpdateChecker.TryParseVersion("v13.26.0", out var tagV) && tagV == new Version(13, 26, 0));
-            Check("atualizador: a tag '13.26' (sem patch) é lida como 13.26",
-                UpdateChecker.TryParseVersion("13.26", out var tag2) && tag2.Major == 13 && tag2.Minor == 26);
+            Check("atualizador: a tag 'v13.27.0' é lida como 13.27.0",
+                UpdateChecker.TryParseVersion("v13.27.0", out var tagV) && tagV == new Version(13, 27, 0));
+            Check("atualizador: a tag '13.27' (sem patch) é lida como 13.27",
+                UpdateChecker.TryParseVersion("13.27", out var tag2) && tag2.Major == 13 && tag2.Minor == 27);
             Check("atualizador: tag inválida ('abc') não é lida como versão",
                 !UpdateChecker.TryParseVersion("abc", out _));
-            var releaseJson = "{\"tag_name\":\"v13.26.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.26.0/PowerMonitor-Setup.exe\"},{\"name\":\"PowerMonitor-Setup.exe.sha256\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.26.0/PowerMonitor-Setup.exe.sha256\"}]}";
+            var releaseJson = "{\"tag_name\":\"v13.27.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.27.0/PowerMonitor-Setup.exe\"},{\"name\":\"PowerMonitor-Setup.exe.sha256\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.27.0/PowerMonitor-Setup.exe.sha256\"}]}";
             Check("atualizador: o JSON da release traz a versão, o link do Setup.exe e o do .sha256",
                 UpdateChecker.TryParseRelease(releaseJson, out var relV, out var relUrl, out var relShaUrl)
-                && relV == new Version(13, 26, 0)
-                && relUrl == "https://github.com/x/y/releases/download/v13.26.0/PowerMonitor-Setup.exe"
-                && relShaUrl == "https://github.com/x/y/releases/download/v13.26.0/PowerMonitor-Setup.exe.sha256",
+                && relV == new Version(13, 27, 0)
+                && relUrl == "https://github.com/x/y/releases/download/v13.27.0/PowerMonitor-Setup.exe"
+                && relShaUrl == "https://github.com/x/y/releases/download/v13.27.0/PowerMonitor-Setup.exe.sha256",
                 relUrl ?? "(sem link)");
-            var releaseNoAsset = "{\"tag_name\":\"v13.26.0\",\"assets\":[]}";
+            var releaseNoAsset = "{\"tag_name\":\"v13.27.0\",\"assets\":[]}";
             Check("atualizador: release sem o Setup.exe não tem link para baixar",
                 UpdateChecker.TryParseRelease(releaseNoAsset, out _, out var noUrl, out _) && noUrl is null);
-            var releaseWrongName = "{\"tag_name\":\"v13.26.0\",\"assets\":[{\"name\":\"outro-instalador.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.26.0/outro-instalador.exe\"}]}";
+            var releaseWrongName = "{\"tag_name\":\"v13.27.0\",\"assets\":[{\"name\":\"outro-instalador.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.27.0/outro-instalador.exe\"}]}";
             Check("13.26 atualizador: asset .exe com nome diferente do Setup e ignorado",
                 UpdateChecker.TryParseRelease(releaseWrongName, out _, out var wrongNameUrl, out _) && wrongNameUrl is null);
-            var releaseBadHost = "{\"tag_name\":\"v13.26.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://exemplo.invalid/PowerMonitor-Setup.exe\"}]}";
+            var releaseBadHost = "{\"tag_name\":\"v13.27.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://exemplo.invalid/PowerMonitor-Setup.exe\"}]}";
             Check("13.26 atualizador: link de download fora dos hosts do GitHub e ignorado",
                 UpdateChecker.TryParseRelease(releaseBadHost, out _, out var badHostUrl, out _) && badHostUrl is null);
-            var releaseNoSha = "{\"tag_name\":\"v13.26.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.26.0/PowerMonitor-Setup.exe\"}]}";
+            var releaseNoSha = "{\"tag_name\":\"v13.27.0\",\"assets\":[{\"name\":\"PowerMonitor-Setup.exe\",\"browser_download_url\":\"https://github.com/x/y/releases/download/v13.27.0/PowerMonitor-Setup.exe\"}]}";
             Check("13.26 atualizador: release sem o .sha256 nao tem link de conferencia (nao instala)",
                 UpdateChecker.TryParseRelease(releaseNoSha, out _, out var noShaSetupUrl, out var noShaUrl)
                 && noShaSetupUrl is not null && noShaUrl is null);
@@ -1994,8 +1994,8 @@ public partial class MainWindow
             var fakeDownloadPath = Path.Combine(Path.GetTempPath(), "pm-update-test-" + Guid.NewGuid().ToString("N")[..8] + ".exe");
             using var updateClient = new HttpClient(new UpdateFakeHandler(fakeBytes, fakeShaText));
             var downloadError26 = await UpdateChecker.DownloadAndVerifyAsync(updateClient,
-                "https://github.com/x/y/releases/download/v13.26.0/PowerMonitor-Setup.exe",
-                "https://github.com/x/y/releases/download/v13.26.0/PowerMonitor-Setup.exe.sha256",
+                "https://github.com/x/y/releases/download/v13.27.0/PowerMonitor-Setup.exe",
+                "https://github.com/x/y/releases/download/v13.27.0/PowerMonitor-Setup.exe.sha256",
                 fakeDownloadPath);
             var downloadedSize = downloadError26 is null && File.Exists(fakeDownloadPath) ? new FileInfo(fakeDownloadPath).Length : -1;
             try { File.Delete(fakeDownloadPath); } catch { }
@@ -2005,8 +2005,8 @@ public partial class MainWindow
             var wrongHashPath = Path.Combine(Path.GetTempPath(), "pm-update-test-" + Guid.NewGuid().ToString("N")[..8] + ".exe");
             using var wrongHashClient = new HttpClient(new UpdateFakeHandler(fakeBytes, new string('0', 64) + "  PowerMonitor-Setup.exe"));
             var wrongHashError = await UpdateChecker.DownloadAndVerifyAsync(wrongHashClient,
-                "https://github.com/x/y/releases/download/v13.26.0/PowerMonitor-Setup.exe",
-                "https://github.com/x/y/releases/download/v13.26.0/PowerMonitor-Setup.exe.sha256",
+                "https://github.com/x/y/releases/download/v13.27.0/PowerMonitor-Setup.exe",
+                "https://github.com/x/y/releases/download/v13.27.0/PowerMonitor-Setup.exe.sha256",
                 wrongHashPath);
             Check("13.26 atualizador: SHA256 divergente recusa e apaga o instalador baixado",
                 wrongHashError is not null && wrongHashError.Contains("SHA256") && !File.Exists(wrongHashPath),
